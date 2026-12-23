@@ -4,23 +4,20 @@ import org.bukkit.Location;
 import org.bukkit.util.Vector;
 
 /**
- * Caminho percorrido de {@code t = 0} até {@code t = 1}.
+ * Posição em função de {@code t}, de 0 a 1.
  */
 @FunctionalInterface
 public interface Path {
 
     Location at(double t);
 
-    /**
-     * Reta de {@code from} até {@code to}.
-     */
     static Path line(Location from, Location to) {
         Location a = from.clone(), b = to.clone();
         return t -> a.clone().add((b.getX() - a.getX()) * t, (b.getY() - a.getY()) * t, (b.getZ() - a.getZ()) * t);
     }
 
     /**
-     * Arco (bézier quadrática) que sobe {@code height} blocos acima do ponto médio.
+     * Bézier quadrática com {@code height} blocos de altura.
      */
     static Path arc(Location from, Location to, double height) {
         Location a = from.clone(), b = to.clone();
@@ -34,15 +31,12 @@ public interface Path {
         };
     }
 
-    /**
-     * O mesmo caminho percorrido com outra aceleração.
-     */
     default Path eased(Ease ease) {
         return t -> at(ease.apply(t));
     }
 
     /**
-     * Vetor horizontal de tamanho {@code distance} no ângulo dado (radianos).
+     * Ângulo em radianos.
      */
     static Vector horizontal(double angle, double distance) {
         return new Vector(Math.cos(angle) * distance, 0, Math.sin(angle) * distance);

@@ -28,12 +28,12 @@ class ConfigTest {
         File file = folder.resolve("fx.yml").toFile();
         FxConfig.load(file);
 
-        FxParams params = FxConfig.params("bed.meteor");
+        FxParams params = FxConfig.params("demo.meteor");
         assertEquals(26, params.num("height", 26));
         assertEquals(Color.fromRGB(255, 110, 0), params.color("fire", Color.fromRGB(255, 110, 0)));
 
         String written = Files.readString(file.toPath());
-        assertTrue(written.contains("bed_meteor"), written);
+        assertTrue(written.contains("demo_meteor"), written);
         assertTrue(written.contains("height: 26.0"), written);
         assertTrue(written.contains("particles-per-scene"), written);
     }
@@ -42,20 +42,20 @@ class ConfigTest {
     void reloadPicksUpEditedValues() throws Exception {
         File file = folder.resolve("fx.yml").toFile();
         FxConfig.load(file);
-        assertEquals(20, FxConfig.params("bed.meteor").integer("fall-ticks", 20));
+        assertEquals(20, FxConfig.params("demo.meteor").integer("fall-ticks", 20));
 
         Files.writeString(file.toPath(), """
                 budget:
                   particles-per-scene: 123
                 effects:
-                  bed_meteor:
+                  demo_meteor:
                     fall-ticks: 35
                     fire: '#00FF00'
                 """);
         FxConfig.reload();
 
-        assertEquals(35, FxConfig.params("bed.meteor").integer("fall-ticks", 20));
-        assertEquals(Color.LIME, FxConfig.params("bed.meteor").color("fire", Color.RED));
+        assertEquals(35, FxConfig.params("demo.meteor").integer("fall-ticks", 20));
+        assertEquals(Color.LIME, FxConfig.params("demo.meteor").color("fire", Color.RED));
         assertEquals(123, FxBudget.particlesPerScene());
     }
 
@@ -63,7 +63,7 @@ class ConfigTest {
     void setKeepsTheTypeOfEachValue() throws Exception {
         File file = folder.resolve("fx.yml").toFile();
         FxConfig.load(file);
-        FxParams params = FxConfig.params("bed.meteor");
+        FxParams params = FxConfig.params("demo.meteor");
         params.num("height", 26);
         params.integer("fall-ticks", 20);
         params.bool("shake", true);
@@ -85,7 +85,6 @@ class ConfigTest {
         assertThrows(IllegalArgumentException.class, () -> params.set("fall-ticks", "1.5"));
         assertThrows(IllegalArgumentException.class, () -> params.set("fire", "verde"));
         assertThrows(IllegalArgumentException.class, () -> params.set("missing", "1"));
-        // Gravação nossa não conta como edição de fora.
         assertFalse(FxConfig.changedOnDisk());
     }
 
@@ -93,16 +92,16 @@ class ConfigTest {
     void brokenFileKeepsPreviousValuesAndIsNotOverwritten() throws Exception {
         File file = folder.resolve("fx.yml").toFile();
         FxConfig.load(file);
-        FxConfig.params("bed.meteor").integer("fall-ticks", 20);
-        FxConfig.params("bed.meteor").set("fall-ticks", "35");
+        FxConfig.params("demo.meteor").integer("fall-ticks", 20);
+        FxConfig.params("demo.meteor").set("fall-ticks", "35");
 
-        String broken = "effects:\n  bed_meteor:\n    fall-ticks: [35\n";
+        String broken = "effects:\n  demo_meteor:\n    fall-ticks: [35\n";
         Files.writeString(file.toPath(), broken);
         file.setLastModified(file.lastModified() + 2000);
         assertTrue(FxConfig.changedOnDisk());
 
         assertFalse(FxConfig.reload());
-        assertEquals(35, FxConfig.params("bed.meteor").integer("fall-ticks", 20));
+        assertEquals(35, FxConfig.params("demo.meteor").integer("fall-ticks", 20));
         assertEquals(broken, Files.readString(file.toPath()));
         assertFalse(FxConfig.changedOnDisk());
     }

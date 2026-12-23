@@ -7,16 +7,13 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Formas como listas de pontos relativos ao centro; somar ao centro e emitir partícula em cada um.
+ * Pontos relativos ao centro de cada forma.
  */
 public final class Shapes {
 
     private Shapes() {
     }
 
-    /**
-     * Círculo deitado (plano XZ).
-     */
     public static List<Vector> ring(double radius, int points) {
         List<Vector> result = new ArrayList<>(points);
         for (int i = 0; i < points; i++) {
@@ -27,7 +24,7 @@ public final class Shapes {
     }
 
     /**
-     * Esfera aproximada (espiral de Fibonacci), com pontos bem distribuídos.
+     * Espiral de Fibonacci.
      */
     public static List<Vector> sphere(double radius, int points) {
         List<Vector> result = new ArrayList<>(points);
@@ -41,9 +38,6 @@ public final class Shapes {
         return result;
     }
 
-    /**
-     * Hélice subindo: {@code turns} voltas até a altura {@code height}.
-     */
     public static List<Vector> helix(double radius, double height, double turns, int points) {
         List<Vector> result = new ArrayList<>(points);
         for (int i = 0; i < points; i++) {
@@ -68,8 +62,7 @@ public final class Shapes {
     }
 
     /**
-     * Raio em zigue-zague de {@code from} até {@code to}: {@code segments} trechos, cada quebra desviada até
-     * {@code jitter} blocos para os lados. Devolve os pontos das quebras (incluindo as pontas).
+     * Cada quebra é desviada em até {@code jitter} blocos.
      */
     public static List<Vector> bolt(Vector from, Vector to, int segments, double jitter, Random random) {
         List<Vector> points = new ArrayList<>(segments + 1);
@@ -83,9 +76,6 @@ public final class Shapes {
         return points;
     }
 
-    /**
-     * Espiral plana de {@code arms} braços (deitada no plano XZ), do centro até {@code radius}.
-     */
     public static List<Vector> spiral(double radius, int arms, double turns, int pointsPerArm, double rotation) {
         List<Vector> result = new ArrayList<>(arms * pointsPerArm);
         for (int arm = 0; arm < arms; arm++) {
@@ -99,7 +89,7 @@ public final class Shapes {
     }
 
     /**
-     * Cabeças para um modelo redondo (meteoro, bola): centro, 6 nos eixos e 8 nas diagonais.
+     * Centro, 6 pontos nos eixos e 8 nas diagonais.
      */
     public static double[][] headBall(double axis, double corner) {
         return new double[][]{

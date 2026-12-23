@@ -20,7 +20,6 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Roda cada efeito do começo ao fim, sem servidor. */
 class ExampleEffectsTest {
 
     private FxContext context;

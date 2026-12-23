@@ -13,7 +13,7 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 
 /**
- * Mundo e jogador de mentira para testar a engine sem servidor.
+ * Mundo e jogador simulados.
  */
 final class Fakes {
 
@@ -32,8 +32,7 @@ final class Fakes {
     }
 
     /**
-     * O {@code Player} do Bukkit 1.8.8 não aceita proxy (tem dois {@code getLastDamage()} com retornos diferentes),
-     * então usa o jogador sem servidor, sem trocar o backend que o teste escolheu.
+     * O Player da 1.8.8 não aceita proxy: tem dois {@code getLastDamage()} com retornos diferentes.
      */
     static Player player(World world, Location at) {
         FxBackend chosen = FxEngine.backend();
@@ -54,9 +53,6 @@ final class Fakes {
         return 0;
     }
 
-    /**
-     * Efeito montado na hora a partir de uma função.
-     */
     static FxAnimation animation(String id, BiConsumer<Timeline, FxContext> build, String... signals) {
         return new FxAnimation() {
             @Override
@@ -77,7 +73,7 @@ final class Fakes {
     }
 
     /**
-     * Roda a cena até acabar (no máximo {@code limit} ticks) e devolve quantos ticks do servidor levou.
+     * Devolve quantos ticks a cena levou.
      */
     static int runToEnd(Scene scene, int limit) {
         int ticks = 0;

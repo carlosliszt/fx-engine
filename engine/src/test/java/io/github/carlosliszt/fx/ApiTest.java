@@ -15,9 +15,6 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Estado nomeado, easing no {@code during}, fases com nome e pontos do corpo no contexto.
- */
 class ApiTest {
 
     private World world;
@@ -90,7 +87,6 @@ class ApiTest {
         }
 
         assertEquals("carga", charge[0].name());
-        // Cada update roda um tick (0, 1, 2...); phases() fala do tick que acabou de rodar.
         assertEquals(List.of("carga"), phases.get(0));
         assertEquals(List.of("carga"), phases.get(1));
         assertEquals(List.of("carga", "feixe"), phases.get(2));

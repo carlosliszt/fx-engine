@@ -130,7 +130,7 @@ class SceneTest {
     void legacyRepeatRunsOnSceneClockAndStopsWithScene() {
         AtomicInteger steps = new AtomicInteger();
         Scene scene = scene(Fakes.animation("legacy", (t, c) -> {
-            // Efeito antigo: cria o próprio Effects e usa repeat, sem linha do tempo.
+            // Usa repeat, sem linha do tempo.
             Effects fx = Effects.of(c.viewers());
             fx.repeat(1, 1000, step -> {
                 steps.incrementAndGet();

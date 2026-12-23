@@ -6,10 +6,7 @@ import lombok.experimental.Accessors;
 import java.util.function.UnaryOperator;
 
 /**
- * Valor com nome guardado na cena, para os passos da linha do tempo trocarem informação sem arrays de um elemento
- * ({@code Location[] origin = new Location[1]}): um passo grava ({@code origin.set(...)}) e os seguintes leem
- * ({@code origin.get()}). Criado por {@link Timeline#ref(String)} ou pela própria cena; o nome e o valor aparecem
- * no {@code /fx stats}.
+ * Valor compartilhado entre os passos da cena, visível no {@code /fx stats}.
  */
 public final class Ref<T> {
 
@@ -23,9 +20,6 @@ public final class Ref<T> {
         this.value = initial;
     }
 
-    /**
-     * Valor atual; {@code null} enquanto ninguém gravou.
-     */
     public T get() {
         return value;
     }

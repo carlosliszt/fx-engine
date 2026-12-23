@@ -13,11 +13,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
 
-/** Servidor mínimo para criar jogadores de pacote, sem iniciar rede ou carregar um mundo do disco. */
 final class HeadlessServer {
 
     private static final Logger LOGGER = Logger.getLogger("headless");
-    // O CraftEntity assina permissões no carregamento. Não há plugins no fixture.
+    // Usado pelo CraftEntity ao carregar.
     private static final PluginManager PLUGINS = (PluginManager) Proxy.newProxyInstance(
             HeadlessServer.class.getClassLoader(), new Class<?>[]{PluginManager.class},
             (manager, method, args) -> Headless.defaultValue(method));

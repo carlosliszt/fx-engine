@@ -34,20 +34,13 @@ import java.util.UUID;
 import java.util.function.IntConsumer;
 
 /**
- * Mundo, jogador e servidor de mentira para rodar efeitos sem servidor, com o {@link RecordingBackend} no lugar dos
- * pacotes. O mundo é um {@link CraftWorld} de verdade criado sem construtor (os atores falsos precisam de um): uma
- * ilha quadrada de pedra (topo de grama em {@link #GROUND}, meia largura {@link #ISLAND}) no meio do void, como um
- * minigame; o {@code WorldServer} por trás só tem o mínimo para criar entidades NMS.
- * <p>
- * Uso: {@link #install()} uma vez, depois {@link #run} para cada efeito.
+ * Executa efeitos sem servidor, em uma ilha de pedra, com o {@link RecordingBackend}. Chame {@link #install()}
+ * antes de {@link #run}.
  */
 public final class Headless {
 
-    /** Altura do chão: o topo da ilha (grama) fica em {@code y = GROUND}. */
     public static final int GROUND = 63;
-    /** Meia largura da ilha quadrada em volta da origem; fora dela é void. */
     public static final int ISLAND = 24;
-    /** Espessura da ilha. */
     public static final int DEPTH = 6;
 
     private static RecordingBackend backend;
@@ -55,14 +48,11 @@ public final class Headless {
     private Headless() {
     }
 
-    /**
-     * Liga o backend de gravação, o {@code fx.yml} em memória e um servidor mínimo no {@link Bukkit}.
-     */
     public static synchronized RecordingBackend install() {
         if (backend == null) {
             backend = new RecordingBackend();
             if (Bukkit.getServer() == null) Bukkit.setServer(HeadlessServer.create());
-            // Registros de blocos e itens do NMS (o que o servidor faz ao ligar); sem isso, o WorldServer nem carrega.
+            // O WorldServer depende dos registros de blocos e itens.
             DispenserRegistry.c();
         }
         backend.clear();
@@ -71,11 +61,7 @@ public final class Headless {
         return backend;
     }
 
-    /* Execução ---------------------------------------------------------------------------------------------- */
-
     /**
-     * Resultado de rodar um efeito até o fim.
-     *
      * @param ticks    ticks do servidor que a cena levou
      * @param finished {@code true} se a cena acabou dentro do limite
      * @param errors   exceções que o efeito jogou (a engine as pega e para a cena)
@@ -84,14 +70,12 @@ public final class Headless {
     }
 
     /**
-     * Monta e roda a cena como a {@link FxEngine} faria (o tick 0 na montagem, um tick por vez depois), até ela
-     * acabar ou passar de {@code limit} ticks. A cena é parada no fim, para os atores serem desfeitos.
+     * Para a cena se ela passar de {@code limit} ticks.
      */
     public static Run run(FxAnimation animation, FxContext context, int limit) {
         return run(animation, context, limit, tick -> {});
     }
 
-    /** Observa a saída depois de cada atualização, incluindo a montagem no tick zero. */
     public static Run run(FxAnimation animation, FxContext context, int limit, IntConsumer afterTick) {
         List<Throwable> errors = new ArrayList<>();
         FxEngine.onError(errors::add);
@@ -126,11 +110,6 @@ public final class Headless {
         }
     }
 
-    /* Mundo ------------------------------------------------------------------------------------------------- */
-
-    /**
-     * Mundo com uma ilha de pedra (grama no topo, em {@link #GROUND}) em volta da origem e void no resto.
-     */
     public static World world() {
         try {
             HeadlessWorld world = (HeadlessWorld) allocate(HeadlessWorld.class);
@@ -152,7 +131,7 @@ public final class Headless {
     }
 
     /**
-     * {@link CraftWorld} criado sem construtor (ver {@link Headless#world()}): só o que os efeitos usam.
+     * Implementa só o que os efeitos usam.
      */
     static final class HeadlessWorld extends CraftWorld {
 
@@ -207,7 +186,7 @@ public final class Headless {
 
         @Override
         public Chunk getChunkAt(int x, int z) {
-            // Sem pedaços de mapa: quem monta fatias cai para o envio bloco a bloco.
+            // Força o envio bloco a bloco.
             throw new UnsupportedOperationException("mundo sem servidor não tem pedaços");
         }
 
@@ -332,17 +311,9 @@ public final class Headless {
         return block(world, x + (int) args[0], y + (int) args[1], z + (int) args[2]);
     }
 
-    /* Jogador ----------------------------------------------------------------------------------------------- */
-
-    /**
-     * Jogador online parado em {@code at} (olhos 1,62 acima), que recebe pacotes pelo backend. É um
-     * {@code CraftPlayer} sem entidade por trás (ver {@link HeadlessPlayer}).
-     */
     public static Player player(Location at) {
         return HeadlessPlayer.create(at);
     }
-
-    /* Reflexão ---------------------------------------------------------------------------------------------- */
 
     static Object defaultValue(Method method) {
         Class<?> type = method.getReturnType();
@@ -362,8 +333,7 @@ public final class Headless {
     }
 
     /**
-     * Instância de {@code type} sem rodar construtor nenhum (campos zerados), para montar peças do servidor que os
-     * testes só precisam que existam.
+     * Cria uma instância sem chamar o construtor.
      */
     public static Object blank(Class<?> type) {
         try {

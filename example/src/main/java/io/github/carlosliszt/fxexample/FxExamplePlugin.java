@@ -20,7 +20,6 @@ public final class FxExamplePlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        // Remove do cliente tudo o que ainda estiver tocando.
         FxEngine.shutdown();
     }
 }

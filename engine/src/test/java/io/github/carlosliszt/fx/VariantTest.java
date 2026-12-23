@@ -18,9 +18,6 @@ import java.util.function.Predicate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Variantes por público ({@link Effects#only} e {@link Effects#except}): cada jogador recebe só a sua.
- */
 class VariantTest {
 
     private RecordingBackend backend;
@@ -88,7 +85,7 @@ class VariantTest {
         assertEquals(1, sentTo(modern, PacketPlayOutSpawnEntityLiving.class));
         assertEquals(0, sentTo(legacy, PacketPlayOutSpawnEntityLiving.class));
 
-        // A cena persistente manda os atores de novo a quem está perto: o jogador antigo continua sem o stand.
+        // O jogador filtrado continua sem o stand.
         PersistentActors.refresh();
         assertEquals(0, sentTo(legacy, PacketPlayOutSpawnEntityLiving.class));
         scene.stop();

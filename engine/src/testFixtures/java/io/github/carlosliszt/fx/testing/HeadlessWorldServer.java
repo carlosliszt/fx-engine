@@ -16,8 +16,7 @@ import java.lang.reflect.Proxy;
 import java.util.Random;
 
 /**
- * O {@code WorldServer} por trás do mundo do {@link Headless}: só o mínimo para criar entidades NMS, com o tipo de
- * bloco tirado do mesmo chão.
+ * Mínimo necessário para criar entidades NMS.
  */
 final class HeadlessWorldServer extends WorldServer {
 
@@ -32,7 +31,6 @@ final class HeadlessWorldServer extends WorldServer {
         Headless.set(World.class, server, "worldProvider", Headless.allocate(WorldProviderNormal.class));
         Headless.set(World.class, server, "spigotConfig", Headless.allocate(SpigotWorldConfig.class));
         Headless.set(World.class, server, "random", new Random(1));
-        // Entidades NMS pedem o pedaço ao mudar de lugar (só para carregá-lo): todo pedaço "está carregado".
         Headless.set(World.class, server, "chunkProvider", Proxy.newProxyInstance(Headless.class.getClassLoader(),
                 new Class<?>[]{IChunkProvider.class}, (proxy, method, args) ->
                         method.getName().equals("isChunkLoaded") ? Boolean.TRUE : Headless.defaultValue(method)));

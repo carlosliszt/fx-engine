@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * O {@code fx.yml} (na pasta do plugin): tetos do orçamento e os números de cada efeito.
+ * Configuração do {@code fx.yml}: orçamento e valores de cada efeito.
  *
  * <pre>
  * budget:
@@ -18,21 +18,16 @@ import java.util.Map;
  *   entities-per-scene: 160
  *   blocks-per-scene: 6000
  * effects:
- *   bed_meteor:        # id do efeito com "_" no lugar de "."
+ *   meteor:
  *     height: 26.0
  *     fall-ticks: 20
  * </pre>
- * <p>
- * Cada efeito lê seus valores por {@link FxParams}, sempre com um padrão no código. Um valor que ainda não está no
- * arquivo é escrito nele na primeira vez que o efeito toca, então o arquivo vai mostrando tudo o que dá para
- * ajustar. {@code /fx reload} relê o arquivo sem reiniciar; a próxima execução de cada efeito já usa os valores
- * novos.
  */
 public final class FxConfig {
 
     private static File file;
     /**
-     * Data do arquivo na última vez que ele foi lido ou gravado por aqui, para separar as edições de fora.
+     * Última modificação já lida, para detectar edições feitas fora do plugin.
      */
     private static long knownModified;
     private static YamlConfiguration yaml = new YamlConfiguration();
@@ -41,9 +36,6 @@ public final class FxConfig {
     private FxConfig() {
     }
 
-    /**
-     * Lê (ou cria) o arquivo. Sem arquivo (testes), fica só em memória.
-     */
     public static synchronized boolean load(File configFile) {
         file = configFile;
         YamlConfiguration loaded = new YamlConfiguration();
@@ -51,8 +43,7 @@ public final class FxConfig {
             try {
                 loaded.load(file);
             } catch (Exception exception) {
-                // Arquivo quebrado (salvo no meio de uma edição): mantém os valores atuais e não grava por cima,
-                // para não apagar o que a pessoa escreveu.
+                // YAML inválido: mantém os valores atuais e não sobrescreve o arquivo.
                 FxEngine.log(exception);
                 knownModified = file.lastModified();
                 return false;
@@ -66,7 +57,7 @@ public final class FxConfig {
     }
 
     /**
-     * Relê o arquivo atual. Devolve {@code false} se ele não pôde ser lido (os valores anteriores continuam).
+     * Devolve {@code false} se o arquivo não puder ser lido; os valores anteriores são mantidos.
      */
     public static synchronized boolean reload() {
         return load(file);
@@ -91,16 +82,10 @@ public final class FxConfig {
         return section != null ? section : yaml.createSection(path);
     }
 
-    /**
-     * Parâmetros de um efeito ({@code effects.<id>}).
-     */
     public static synchronized FxParams params(String effectId) {
         return params.computeIfAbsent(effectId, id -> new FxParams(id, section("effects." + id.replace('.', '_'))));
     }
 
-    /**
-     * Grava o arquivo (quando há um). Chamado ao carregar e quando um efeito registra um valor novo.
-     */
     static synchronized void save() {
         if (file == null) return;
         try {
@@ -112,9 +97,6 @@ public final class FxConfig {
         }
     }
 
-    /**
-     * {@code true} quando alguém mudou o arquivo fora daqui (num editor) depois da última leitura ou gravação.
-     */
     public static synchronized boolean changedOnDisk() {
         return file != null && file.exists() && file.lastModified() != knownModified;
     }

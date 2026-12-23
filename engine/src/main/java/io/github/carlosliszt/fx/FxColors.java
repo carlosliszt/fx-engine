@@ -2,7 +2,6 @@ package io.github.carlosliszt.fx;
 
 import org.bukkit.Color;
 
-/** Atalhos para as cores RGB usadas pelos efeitos. */
 public final class FxColors {
 
     private FxColors() {

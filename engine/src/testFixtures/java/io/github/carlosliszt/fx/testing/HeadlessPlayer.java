@@ -22,9 +22,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Jogador de {@link Headless#player}: um {@link CraftPlayer} de verdade (há código que faz o cast, como o que lê o
- * perfil da skin) criado sem construtor, sem entidade nem conexão por trás. Fica parado onde foi posto (ou para
- * onde foi teletransportado), sem nada nas mãos, e ignora mensagens, sons e velocidade.
+ * {@link CraftPlayer} sem entidade nem conexão. Ignora mensagens, sons e velocidade.
  */
 final class HeadlessPlayer extends CraftPlayer {
 
