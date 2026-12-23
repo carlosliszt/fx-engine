@@ -1,21 +1,21 @@
 # ⛧ fx-engine
 
-**Engine de efeitos visuais para plugins Bukkit/Spigot, da 1.8.8 às versões atuais.** Você descreve o efeito numa linha do tempo; a engine
-toca, pausa, acelera, limita o custo e limpa tudo no fim.
+**Visual effects engine for Bukkit/Spigot plugins, from 1.8.8 to current versions.** You describe an effect on a
+timeline; the engine plays, pauses and speeds it up, limits its cost and cleans everything up at the end.
 
 ![Java 8+](https://img.shields.io/badge/Java-8%2B-8b0000?style=flat-square)
-![Spigot 1.8.8 a 26.4](https://img.shields.io/badge/Spigot-1.8.8%20a%2026.4-8b0000?style=flat-square)
-![MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-8b0000?style=flat-square)
+![Spigot 1.8.8 to 26.4](https://img.shields.io/badge/Spigot-1.8.8%20to%2026.4-8b0000?style=flat-square)
+![MIT](https://img.shields.io/badge/license-MIT-8b0000?style=flat-square)
 
-- **Linha do tempo:** fases encadeadas, curvas de aceleração e estado nomeado.
-- **Nada muda no mundo:** itens, blocos, armor stands, mobs, hologramas e modelos são só enfeite.
-- **Um código, várias versões:** o mesmo efeito roda na 1.8.8 e na 26.4.
-- **Limpeza automática:** o que a cena criou some quando ela acaba, é parada ou o plugin desliga.
-- **Orçamento:** tetos de partículas, entidades e blocos por cena e por jogador.
-- **Ajuste sem reiniciar:** os números de cada efeito vão para o `fx.yml` e podem ser relidos com o servidor ligado.
-- **Testes sem servidor:** rode o efeito inteiro num teste JUnit.
+- **Timeline:** chained phases, easing curves and named state.
+- **The world never changes:** items, blocks, armor stands, mobs, holograms and models are purely visual.
+- **One codebase, many versions:** the same effect runs on 1.8.8 and on 26.4.
+- **Automatic cleanup:** whatever a scene creates is gone when it ends, is stopped or the plugin is disabled.
+- **Budget:** particle, entity and block limits per scene, plus a particle limit per player.
+- **Live tuning:** each effect's values go to `fx.yml` and can be reloaded while the server is running.
+- **Serverless tests:** run a whole effect in a JUnit test.
 
-## Um efeito
+## An effect
 
 ```java
 public final class PulseEffect implements FxAnimation {
@@ -27,7 +27,7 @@ public final class PulseEffect implements FxAnimation {
 
     @Override
     public void build(Timeline t, FxContext c) {
-        double radius = t.params().num("radius", 3); // ajustável no fx.yml
+        double radius = t.params().num("radius", 3); // editable in fx.yml
 
         Phase pulse = t.during(0, 20, Ease.OUT, (scene, progress) ->
                 scene.fx().dustRing(c.anchor(), radius * progress, 40, Color.RED));
@@ -37,7 +37,7 @@ public final class PulseEffect implements FxAnimation {
 }
 ```
 
-No plugin:
+In your plugin:
 
 ```java
 @Override
@@ -52,59 +52,59 @@ public void onDisable() {
 }
 
 void pulse(Player player) {
-    // O último argumento é o público; null = todos que estiverem perto.
+    // The last argument is the audience; null = everyone nearby.
     FxEngine.getInstance().play(FxEngine.get("pulse"),
             new FxContext(player.getLocation(), player, Color.RED, null));
 }
 ```
 
-A engine é uma biblioteca, não um plugin: inclua as classes dela no JAR do seu plugin. Ela guarda estado estático, então
-dois plugins no mesmo servidor devem usar cópias separadas, de preferência com o pacote realocado.
+The engine is a library, not a plugin: include its classes in your plugin's JAR. It keeps static state, so two plugins
+on the same server should use separate copies, preferably with the package relocated.
 
-## Versões do servidor
+## Server versions
 
-A engine reconhece o servidor ao ligar e usa a camada certa. O efeito não precisa saber qual é:
+The engine detects the server on startup and uses the right layer. Effects don't need to know which one it is:
 
-| Servidor | Como funciona |
+| Server | How it works |
 |---|---|
-| 1.8.8 | Pacotes: nada existe no servidor |
-| 1.9 em diante | Só a API do Bukkit: os atores são entidades reais, que não são salvas e com que ninguém interage |
+| 1.8.8 | Packets: nothing exists on the server |
+| 1.9 and later | Bukkit API only: actors are real entities that aren't saved and can't be interacted with |
 
-Partículas, sons e materiais mudaram de nome com o tempo. Use os tipos da engine no lugar dos do Bukkit:
+Particles, sounds and materials have been renamed over time. Use the engine's types instead of Bukkit's:
 
 ```java
 scene.fx().burst(location, FxParticle.SMOKE_LARGE, 4, 0.4F, 0.01F);
 scene.fx().sound(location, FxSound.EXPLODE, 1F, 1F);
 new ItemStack(FxMaterials.of("ENDER_EYE", "EYE_OF_ENDER"));
 
-// O que só existe em versões novas leva um substituto para as antigas:
+// Things that only exist in newer versions take a fallback for older ones:
 FxParticle soul = FxParticle.of("SOUL_FIRE_FLAME", "FLAME");
 ```
 
-O que muda na aparência conforme a versão:
+What looks different in each version:
 
-| Recurso | 1.8.8 | 1.9 a 1.17 | 1.18 a 1.21.8 | 1.21.9 em diante |
+| Feature | 1.8.8 | 1.9 to 1.17 | 1.18 to 1.21.8 | 1.21.9 and later |
 |---|---|---|---|---|
-| Atores só para um público | Sim | Não: todos em volta veem | Sim | Sim |
-| Modelo da vítima (`corpse`) | Jogador com a skin | Armor stand com a cabeça dela | Armor stand com a cabeça dela | Jogador com a skin |
+| Actors for a specific audience | Yes | No: everyone nearby sees them | Yes | Yes |
+| Victim model (`corpse`) | Player with their skin | Armor stand with their head | Armor stand with their head | Player with their skin |
 
-Partículas, sons e blocos falsos vão só para o público em todas as versões. Fora do 1.8, o raio de um efeito privado é
-desenhado com partículas, e `blockAction` só abre baús reais (1.16+).
+Particles, sounds and fake blocks only reach the audience in every version. Outside 1.8, the lightning of a private
+effect is drawn with particles, and `blockAction` only opens real chests (1.16+).
 
-Declare `api-version: "1.13"` no `plugin.yml`; o 1.8 ignora a linha.
+Declare `api-version: "1.13"` in your `plugin.yml`; 1.8 ignores that line.
 
-## Reagir ao efeito
+## Reacting to an effect
 
-Um efeito pode disparar sinais, e quem o toca decide o que acontece:
+An effect can fire signals, and whoever plays it decides what happens:
 
 ```java
 FxContext context = new FxContext(location, player, Color.WHITE, null)
         .withHook(MeteorEffect.IMPACT, () -> breakBlocks(location));
 ```
 
-Se o efeito declara o sinal em `signals()`, ele é disparado exatamente uma vez, mesmo que a cena seja interrompida antes.
+If the effect declares the signal in `signals()`, it is fired exactly once, even if the scene is interrupted first.
 
-## Testar sem servidor
+## Testing without a server
 
 ```java
 Headless.install();
@@ -116,63 +116,63 @@ Headless.Run run = Headless.run(new PulseEffect(),
 
 assertTrue(run.finished());
 assertTrue(run.errors().isEmpty());
-assertEquals(0, run.stats().dropped()); // nada cortado pelo orçamento
+assertEquals(0, run.stats().dropped()); // nothing dropped by the budget
 ```
 
-`Headless` fica nos test fixtures: `testImplementation(testFixtures(project(':engine')))`. Ele roda o efeito na camada da
-1.8.8.
+`Headless` is part of the test fixtures: `testImplementation(testFixtures(project(':engine')))`. It runs effects on the
+1.8.8 layer.
 
-## Compilar
+## Building
 
-Precisa do JDK 17 e do servidor do Spigot 1.8.8 no repositório Maven local. O JAR sai em bytecode do Java 8, que é o que
-os servidores antigos leem. O servidor não é distribuído publicamente: gere-o uma vez com o [BuildTools](https://www.spigotmc.org/wiki/buildtools/), usando Java 8:
+You need JDK 17 and the Spigot 1.8.8 server in your local Maven repository. The JAR is compiled to Java 8 bytecode, which
+is what older servers can load. The server isn't publicly distributed: generate it once with
+[BuildTools](https://www.spigotmc.org/wiki/buildtools/), using Java 8:
 
 ```
 java -jar BuildTools.jar --rev 1.8.8
 ```
 
-Depois:
+Then:
 
 ```
-./gradlew build                 # compila e testa
+./gradlew build                 # compiles and tests
 ./gradlew publishToMavenLocal   # io.github.carlosliszt:fx-engine:1.0.0
-./gradlew :compat:compatTest    # confere contra a API de 19 versões, da 1.9.4 à 26.4.1
+./gradlew :compat:compatTest    # checks 19 API versions, from 1.9.4 to 26.4.1
 ```
 
-O `compatTest` precisa também dos JDKs 8, 21 e 25. Ele confere se tudo o que a engine usa do Bukkit existe em cada versão
-e roda os efeitos com um servidor de mentira; não substitui testar no jogo.
+`compatTest` also needs JDKs 8, 21 and 25. It checks that everything the engine uses from Bukkit exists in each version
+and runs the effects on a simulated server; it doesn't replace testing in game.
 
-## Plugin de exemplo
+## Example plugin
 
-`example/build/libs/fx-example-1.0.0.jar` traz três efeitos e uma bancada de teste:
+`example/build/libs/fx-example-1.0.0.jar` includes three effects and a command to test them:
 
-| Efeito | Mostra |
+| Effect | Shows |
 |---|---|
-| `helix` | Linha do tempo, curvas e partículas |
-| `meteor` | Modelo de blocos, blocos falsos que voltam ao normal e sinal de impacto |
-| `relics` | Itens e holograma falsos, e partículas com física |
+| `helix` | Timeline, easing curves and particles |
+| `meteor` | Block model, fake blocks that are restored, and an impact signal |
+| `relics` | Fake items and hologram, and particles with physics |
 
 <p align="center">
-  <img src="docs/helix.gif" width="560" alt="Comando /fx play helix: duas hélices sobem e viram anéis"><br><br>
-  <img src="docs/meteor.gif" width="560" alt="Comando /fx play meteor: um meteoro cai e abre uma cratera"><br><br>
-  <img src="docs/relics.gif" width="560" alt="Comando /fx play relics: itens orbitam e viram poeira">
+  <img src="docs/helix.gif" width="560" alt="/fx play helix command: two helices rise and turn into rings"><br><br>
+  <img src="docs/meteor.gif" width="560" alt="/fx play meteor command: a meteor falls and leaves a crater"><br><br>
+  <img src="docs/relics.gif" width="560" alt="/fx play relics command: items orbit and turn into dust">
 </p>
 
-| Comando | O que faz |
+| Command | What it does |
 |---|---|
-| `/fx play <efeito>` ou `/fx loop <efeito>` | Toca no bloco para onde você olha, uma vez ou em laço |
-| `/fx speed 0.2`, `/fx pause`, `/fx step 5`, `/fx resume` | Câmera lenta e avanço tick a tick |
-| `/fx set <efeito> [chave] [valor]` | Lista ou troca os valores do efeito |
-| `/fx stats` | Tick, fases e custo da cena |
-| `/fx reload` | Relê o `fx.yml` |
+| `/fx play <effect>` or `/fx loop <effect>` | Plays it on the block you are looking at, once or in a loop |
+| `/fx speed 0.2`, `/fx pause`, `/fx step 5`, `/fx resume` | Slow motion and tick-by-tick playback |
+| `/fx set <effect> [key] [value]` | Lists or changes the effect's values |
+| `/fx stats` | Tick, phases and cost of the scene |
+| `/fx reload` | Reloads `fx.yml` |
 
-## Limitações
+## Limitations
 
-- Da família 1.8, só a `v1_8_R3` (1.8.4 a 1.8.8).
-- Da 1.9 em diante, os atores contam como entidades do servidor, e outro plugin que cancele o nascimento delas os impede de
-  aparecer.
-- Os GIFs são da 1.8. Nas outras versões os efeitos foram conferidos pela API, ainda não no jogo.
+- In the 1.8 family, only `v1_8_R3` (1.8.4 to 1.8.8) is supported.
+- From 1.9 on, actors count as server entities, and a plugin that cancels their spawn keeps them from showing up.
+- The GIFs were recorded on 1.8. On other versions, effects were checked against the API, but not in game yet.
 
-## Licença
+## License
 
 [MIT](LICENSE)
