@@ -52,7 +52,7 @@ final class FxCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage("Use este comando no jogo.");
+            sender.sendMessage("Use this command in game.");
             return true;
         }
         if (args.length == 0) return false;
@@ -60,31 +60,31 @@ final class FxCommand implements CommandExecutor, TabCompleter {
         String value = args.length > 1 ? args[1] : null;
 
         switch (args[0].toLowerCase(Locale.ROOT)) {
-            case "list" -> player.sendMessage(PREFIX + "Efeitos: §f" + String.join("§7, §f", FxEngine.ids()));
+            case "list" -> player.sendMessage(PREFIX + "Effects: §f" + String.join("§7, §f", FxEngine.ids()));
             case "play", "loop" -> {
                 FxAnimation animation = FxEngine.get(value);
                 if (animation == null) {
-                    player.sendMessage(PREFIX + "§cEfeito não encontrado. Veja /fx list.");
+                    player.sendMessage(PREFIX + "§cEffect not found. See /fx list.");
                     return true;
                 }
                 stop(bench);
                 play(player, bench, animation, target(player), args[0].equalsIgnoreCase("loop"));
-                player.sendMessage(PREFIX + "Tocando §f" + animation.id() + "§7.");
+                player.sendMessage(PREFIX + "Playing §f" + animation.id() + "§7.");
             }
             case "stop" -> {
                 stop(bench);
-                player.sendMessage(PREFIX + "Parado.");
+                player.sendMessage(PREFIX + "Stopped.");
             }
             case "speed" -> {
                 Double speed = number(player, value);
                 if (speed == null) return true;
                 bench.speed = Math.max(0.05, Math.min(4, speed));
                 if (bench.scene != null) bench.scene.setSpeed(bench.speed);
-                player.sendMessage(PREFIX + "Velocidade §f" + bench.speed + "x§7.");
+                player.sendMessage(PREFIX + "Speed §f" + bench.speed + "x§7.");
             }
             case "set" -> set(player, args);
             case "reload" -> player.sendMessage(PREFIX + (FxConfig.reload()
-                    ? "fx.yml relido." : "§cO fx.yml tem um erro; os valores anteriores continuam."));
+                    ? "fx.yml reloaded." : "§cfx.yml has an error; the previous values were kept."));
             case "pause", "resume", "step", "stats" -> control(player, bench, args[0].toLowerCase(Locale.ROOT), value);
             default -> {
                 return false;
@@ -96,7 +96,7 @@ final class FxCommand implements CommandExecutor, TabCompleter {
     private void control(Player player, Bench bench, String action, String value) {
         Scene scene = bench.scene;
         if (scene == null || scene.isStopped()) {
-            player.sendMessage(PREFIX + "§cNenhum efeito tocando.");
+            player.sendMessage(PREFIX + "§cNo effect is playing.");
             return;
         }
         switch (action) {
@@ -111,20 +111,20 @@ final class FxCommand implements CommandExecutor, TabCompleter {
             }
         }
         FxStats stats = scene.stats();
-        player.sendMessage(PREFIX + "Tick §f" + scene.tick() + "/" + scene.length() + " §7fases §f" + scene.phases()
-                + " §7pico de partículas §f" + stats.peakParticles() + " §7entidades §f" + stats.entities()
-                + " §7blocos §f" + stats.blocks() + " §7cortado §f" + stats.dropped());
+        player.sendMessage(PREFIX + "Tick §f" + scene.tick() + "/" + scene.length() + " §7phases §f" + scene.phases()
+                + " §7peak particles §f" + stats.peakParticles() + " §7entities §f" + stats.entities()
+                + " §7blocks §f" + stats.blocks() + " §7dropped §f" + stats.dropped());
     }
 
     private void set(Player player, String[] args) {
         FxAnimation animation = args.length > 1 ? FxEngine.get(args[1]) : null;
         if (animation == null) {
-            player.sendMessage(PREFIX + "§cUse /fx set <efeito> [chave] [valor].");
+            player.sendMessage(PREFIX + "§cUse /fx set <effect> [key] [value].");
             return;
         }
         FxParams params = FxConfig.params(animation.id());
         if (args.length < 4) {
-            if (params.keys().isEmpty()) player.sendMessage(PREFIX + "Toque o efeito uma vez para ver os valores dele.");
+            if (params.keys().isEmpty()) player.sendMessage(PREFIX + "Play the effect once to see its values.");
             for (String key : params.keys()) player.sendMessage(PREFIX + key + ": §f" + params.raw(key));
             return;
         }
@@ -168,7 +168,7 @@ final class FxCommand implements CommandExecutor, TabCompleter {
             if (Double.isFinite(number)) return number;
         } catch (NumberFormatException ignored) {
         }
-        player.sendMessage(PREFIX + "§cInforme um número.");
+        player.sendMessage(PREFIX + "§cEnter a number.");
         return null;
     }
 

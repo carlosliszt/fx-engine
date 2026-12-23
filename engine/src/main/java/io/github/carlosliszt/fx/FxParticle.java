@@ -63,7 +63,7 @@ public final class FxParticle {
      *              preference; later names also act as fallbacks on servers without the first one
      */
     public static FxParticle of(String... names) {
-        if (names.length == 0) throw new IllegalArgumentException("FxParticle precisa de um nome");
+        if (names.length == 0) throw new IllegalArgumentException("FxParticle requires a name");
         return new FxParticle(Collections.unmodifiableList(Arrays.asList(names.clone())));
     }
 

@@ -56,7 +56,7 @@ public final class ModernPlatform implements Platform {
     @Override
     public FxBackend createBackend() {
         return (player, packet) -> {
-            throw new UnsupportedOperationException("não há pacotes nesta versão do servidor");
+            throw new UnsupportedOperationException("packets are not available on this server version");
         };
     }
 

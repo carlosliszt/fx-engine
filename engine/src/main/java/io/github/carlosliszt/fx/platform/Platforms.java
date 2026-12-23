@@ -10,7 +10,7 @@ public final class Platforms {
         String here = Platforms.class.getPackage().getName();
         if (exists("net.minecraft.server.v1_8_R3.MinecraftServer")) return create(here + ".v1_8.LegacyPlatform");
         if (exists("org.bukkit.Particle")) return create(here + ".modern.ModernPlatform");
-        throw new UnsupportedOperationException("a fx-engine precisa do Spigot 1.8.8 (v1_8_R3) ou da 1.9 em diante");
+        throw new UnsupportedOperationException("fx-engine requires Spigot 1.8.8 (v1_8_R3) or 1.9 and later");
     }
 
     private static boolean exists(String name) {
@@ -26,7 +26,7 @@ public final class Platforms {
         try {
             return (Platform) Class.forName(name).getConstructor().newInstance();
         } catch (ReflectiveOperationException exception) {
-            throw new IllegalStateException("não deu para iniciar " + name, exception);
+            throw new IllegalStateException("could not start " + name, exception);
         }
     }
 }

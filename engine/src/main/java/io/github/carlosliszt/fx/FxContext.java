@@ -27,7 +27,7 @@ public record FxContext(Location anchor, Player owner, Color color, Collection<P
 
     public FxContext {
         if (anchor == null || anchor.getWorld() == null) {
-            throw new IllegalArgumentException("FxContext precisa de uma posição com mundo");
+            throw new IllegalArgumentException("FxContext requires a location with a world");
         }
         anchor = anchor.clone();
         color = color == null ? Color.WHITE : color;

@@ -2,10 +2,10 @@ name: FxExample
 version: ${version}
 main: io.github.carlosliszt.fxexample.FxExamplePlugin
 api-version: "1.13"
-description: Efeitos de exemplo da fx-engine
+description: Example effects for fx-engine
 commands:
   fx:
-    description: Toca e ajusta efeitos
+    description: Plays and tunes effects
     usage: /fx <list|play|loop|stop|pause|resume|step|speed|set|stats|reload>
     permission: fxexample.use
 permissions:

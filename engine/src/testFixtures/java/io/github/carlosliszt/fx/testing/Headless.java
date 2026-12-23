@@ -118,7 +118,7 @@ public final class Headless {
             world.id = UUID.randomUUID();
             return world;
         } catch (ReflectiveOperationException exception) {
-            throw new IllegalStateException("não deu para montar o mundo sem servidor", exception);
+            throw new IllegalStateException("could not create the headless world", exception);
         }
     }
 
@@ -187,7 +187,7 @@ public final class Headless {
         @Override
         public Chunk getChunkAt(int x, int z) {
             // Forces blocks to be sent one by one.
-            throw new UnsupportedOperationException("mundo sem servidor não tem pedaços");
+            throw new UnsupportedOperationException("the headless world has no chunks");
         }
 
         @Override

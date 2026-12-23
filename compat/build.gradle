@@ -16,7 +16,7 @@ targetJava8(sourceSets.main)
 
 def compatTest = tasks.register('compatTest') {
     group = 'verification'
-    description = 'Confere a engine contra a API de várias versões do servidor.'
+    description = 'Checks the engine against the API of several server versions.'
 }
 
 def linkArguments = []
@@ -28,7 +28,7 @@ versions.each { version, java ->
 
     def run = tasks.register("run$id", JavaExec) {
         group = 'verification'
-        description = "Roda os efeitos com a API da $version."
+        description = "Runs the effects against the $version API."
         classpath = sourceSets.main.runtimeClasspath + api
         mainClass = 'io.github.carlosliszt.fxcompat.RunCheck'
         args version
@@ -40,7 +40,7 @@ versions.each { version, java ->
 
 def link = tasks.register('link', JavaExec) {
     group = 'verification'
-    description = 'Confere se cada classe, método e campo do Bukkit usado existe em cada versão.'
+    description = 'Checks that every Bukkit class, method and field in use exists in each version.'
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'io.github.carlosliszt.fxcompat.LinkCheck'
     dependsOn ':engine:jar', ':example:plainJar'

@@ -34,10 +34,10 @@ class HeadlessTest {
             t.at(5, s -> fx.stand(c.eye()));
         }), context, 100);
 
-        assertTrue(run.errors().isEmpty(), () -> "erros: " + run.errors());
+        assertTrue(run.errors().isEmpty(), () -> "errors: " + run.errors());
         assertTrue(run.finished());
         assertEquals(0, run.stats().dropped());
-        assertTrue(run.packets() > 0, "o efeito tinha que mandar pacotes");
+        assertTrue(run.packets() > 0, "the effect should have sent packets");
     }
 
     @Test
@@ -72,10 +72,10 @@ class HeadlessTest {
     @Test
     void reportsExceptions() {
         Headless.Run run = Headless.run(Fakes.animation("boom", (t, c) -> t.at(3, s -> {
-            throw new IllegalStateException("quebrou");
+            throw new IllegalStateException("broken");
         })), context, 100);
         assertEquals(1, run.errors().size());
-        assertEquals("quebrou", run.errors().get(0).getMessage());
+        assertEquals("broken", run.errors().get(0).getMessage());
     }
 
     @Test

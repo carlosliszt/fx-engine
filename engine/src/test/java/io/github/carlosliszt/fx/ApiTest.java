@@ -49,7 +49,7 @@ class ApiTest {
         assertEquals(List.of(1, 2, 3), seen);
         assertEquals(3, (int) scene.get("hits"));
         assertEquals(Boolean.TRUE, scene.get("done"));
-        assertSame(scene.ref("hits"), scene.ref("hits"), "o mesmo nome é o mesmo valor");
+        assertSame(scene.ref("hits"), scene.ref("hits"), "the same name is the same value");
         assertEquals(List.of("hits", "origin", "done"), scene.state().stream().map(Ref::name).toList());
     }
 
@@ -75,9 +75,9 @@ class ApiTest {
         Phase[] charge = new Phase[1];
         Scene scene = scene(Fakes.animation("t", (t, c) -> {
             charge[0] = t.during(0, 3, (s, p) -> {
-            }).named("carga");
+            }).named("charge");
             t.during(2, 5, (s, p) -> {
-            }).named("feixe");
+            }).named("beam");
             t.every(0, 5, 1, (s, p) -> {
             });
         }));
@@ -86,11 +86,11 @@ class ApiTest {
             FxBudget.newTick();
         }
 
-        assertEquals("carga", charge[0].name());
-        assertEquals(List.of("carga"), phases.get(0));
-        assertEquals(List.of("carga"), phases.get(1));
-        assertEquals(List.of("carga", "feixe"), phases.get(2));
-        assertEquals(List.of("feixe"), phases.get(3));
+        assertEquals("charge", charge[0].name());
+        assertEquals(List.of("charge"), phases.get(0));
+        assertEquals(List.of("charge"), phases.get(1));
+        assertEquals(List.of("charge", "beam"), phases.get(2));
+        assertEquals(List.of("beam"), phases.get(3));
     }
 
     @Test

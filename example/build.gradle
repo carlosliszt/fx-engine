@@ -16,7 +16,7 @@ processResources {
     filesMatching('plugin.yml') { expand values }
 }
 
-// Inclui a engine no JAR do plugin.
+// Bundles the engine in the plugin JAR.
 jar {
     dependsOn ':engine:jar'
     from { configurations.runtimeClasspath.collect { zipTree(it) } }
@@ -25,7 +25,7 @@ jar {
 
 targetJava8(sourceSets.main)
 
-// Usado pelo módulo compat.
+// Used by the compat module.
 tasks.register('plainJar', Jar) {
     archiveClassifier = 'plain'
     from sourceSets.main.output

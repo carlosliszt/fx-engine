@@ -81,7 +81,7 @@ final class ModernBlock extends ModernEntity<Entity> {
         } catch (ReflectiveOperationException exception) {
             throw new IllegalStateException(exception);
         }
-        throw new IllegalStateException("org.bukkit.util.Transformation mudou");
+        throw new IllegalStateException("org.bukkit.util.Transformation has changed");
     }
 
     @Override

@@ -51,11 +51,11 @@ final class ModernSkins {
 
     static URL url(String texture) {
         Matcher matcher = URL_IN_TEXTURE.matcher(new String(Base64.getDecoder().decode(texture), StandardCharsets.UTF_8));
-        if (!matcher.find()) throw new IllegalArgumentException("textura sem o endereço da skin");
+        if (!matcher.find()) throw new IllegalArgumentException("texture without a skin URL");
         try {
             return new URL(matcher.group(1));
         } catch (MalformedURLException exception) {
-            throw new IllegalArgumentException("textura com endereço inválido", exception);
+            throw new IllegalArgumentException("texture with an invalid URL", exception);
         }
     }
 
@@ -84,7 +84,7 @@ final class ModernSkins {
             method(properties.getClass(), "put", 2).invoke(properties, "textures", property);
             assign(meta, profileType, profile);
         } catch (ReflectiveOperationException exception) {
-            throw new IllegalStateException("não deu para montar a cabeça com textura", exception);
+            throw new IllegalStateException("could not create the textured head", exception);
         }
     }
 

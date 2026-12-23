@@ -47,7 +47,7 @@ public final class BlockModel {
         Map<String, Object> root;
         try (DataInputStream in = new DataInputStream(new BufferedInputStream(new GZIPInputStream(input)))) {
             int type = in.readByte();
-            if (type != 10) throw new IOException("Schematic inválido: a raiz não é um compound");
+            if (type != 10) throw new IOException("Invalid schematic: the root is not a compound");
             in.readUTF();
             @SuppressWarnings("unchecked") Map<String, Object> read = (Map<String, Object>) readTag(in, type);
             root = read;
@@ -56,7 +56,7 @@ public final class BlockModel {
         byte[] blocks = bytes(root, "Blocks"), data = bytes(root, "Data");
         byte[] add = root.get("AddBlocks") instanceof byte[] extra ? extra : new byte[0];
         if (blocks.length != width * height * length || data.length != blocks.length) {
-            throw new IOException("Schematic inválido: tamanho não bate com os blocos");
+            throw new IOException("Invalid schematic: size does not match the blocks");
         }
 
         List<Cell> cells = new ArrayList<>();
@@ -225,12 +225,12 @@ public final class BlockModel {
     }
 
     private static int number(Map<String, Object> root, String key) throws IOException {
-        if (!(root.get(key) instanceof Number number)) throw new IOException("Schematic sem a tag " + key);
+        if (!(root.get(key) instanceof Number number)) throw new IOException("Schematic is missing the tag " + key);
         return number.intValue();
     }
 
     private static byte[] bytes(Map<String, Object> root, String key) throws IOException {
-        if (!(root.get(key) instanceof byte[] value)) throw new IOException("Schematic sem a tag " + key);
+        if (!(root.get(key) instanceof byte[] value)) throw new IOException("Schematic is missing the tag " + key);
         return value;
     }
 
@@ -271,7 +271,7 @@ public final class BlockModel {
                 for (int i = 0; i < size; i++) value[i] = in.readInt();
                 return value;
             }
-            default: throw new IOException("Tag NBT desconhecida: " + type);
+            default: throw new IOException("Unknown NBT tag: " + type);
         }
     }
 }

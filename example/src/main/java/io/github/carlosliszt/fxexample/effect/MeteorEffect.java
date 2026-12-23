@@ -50,7 +50,7 @@ public final class MeteorEffect implements FxAnimation {
             if (meteor.isSet()) meteor.get().moveTo(now, (float) (progress * 540));
             scene.fx().burst(now, FxParticle.FLAME, 8, 0.4F, 0.02F);
             scene.fx().burst(now, FxParticle.SMOKE_LARGE, 4, 0.4F, 0.01F);
-        }).named("queda");
+        }).named("fall");
 
         t.after(fall, 0, scene -> {
             if (meteor.isSet()) meteor.get().despawn();
@@ -63,9 +63,9 @@ public final class MeteorEffect implements FxAnimation {
         BlockMorph crater = BlockMorph.around(t.blocks(), ground.clone().subtract(0, 1, 0), radius, 1, 0, block -> true);
         Phase burn = t.during(fall.end(), fall.end() + 8, (scene, progress) ->
                 crater.spread(progress, block -> new BlockMorph.Look(
-                        (block.getX() * 31 + block.getZ() * 17) % 3 == 0 ? Material.COAL_BLOCK : Material.NETHERRACK, 0))).named("cratera");
+                        (block.getX() * 31 + block.getZ() * 17) % 3 == 0 ? Material.COAL_BLOCK : Material.NETHERRACK, 0))).named("crater");
         t.every(burn.end(), burn.end() + 40, 4, (scene, progress) ->
                 scene.fx().burst(ground, FxParticle.SMOKE_NORMAL, 10, radius / 2F, 0.02F));
-        t.during(burn.end() + 40, burn.end() + 60, (scene, progress) -> crater.recede(progress, true)).named("volta");
+        t.during(burn.end() + 40, burn.end() + 60, (scene, progress) -> crater.recede(progress, true)).named("restore");
     }
 }

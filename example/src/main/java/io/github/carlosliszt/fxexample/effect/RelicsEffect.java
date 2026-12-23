@@ -37,7 +37,7 @@ public final class RelicsEffect implements FxAnimation {
     public void build(Timeline t, FxContext c) {
         double radius = t.params().num("radius", 1.8);
         int orbitTicks = Math.max(1, t.params().integer("orbit-ticks", 80));
-        String title = t.params().text("title", "§6§lRELÍQUIAS");
+        String title = t.params().text("title", "§6§lRELICS");
         Color dust = t.fx().color("dust-color", FxColors.rgb(0xF5D033));
         Location center = c.anchor().add(0, 1.2, 0);
 
@@ -52,7 +52,7 @@ public final class RelicsEffect implements FxAnimation {
         });
         Phase orbit = t.during(0, orbitTicks, Ease.IN, (scene, progress) -> {
             for (int i = 0; i < items.size(); i++) items.get(i).moveTo(orbit(center, radius * (1 - progress * 0.7), i, progress * 4));
-        }).named("órbita");
+        }).named("orbit");
 
         DustSwarm swarm = new DustSwarm(center.getWorld()).ground(c.anchor().getY() + 0.05);
         t.after(orbit, 0, scene -> {
@@ -65,7 +65,7 @@ public final class RelicsEffect implements FxAnimation {
         t.during(orbit.end() + 1, orbit.end() + 50, (scene, progress) -> {
             if (progress > 0.6) swarm.fade(0.15);
             swarm.tick(scene.fx(), scene.tick());
-        }).named("poeira");
+        }).named("dust");
     }
 
     private static Location orbit(Location center, double radius, int index, double turns) {

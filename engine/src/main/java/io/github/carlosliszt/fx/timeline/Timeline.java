@@ -127,7 +127,7 @@ public final class Timeline {
 
     private Phase add(int from, int to, int interval, Step step) {
         if (from < 0 || to <= from) {
-            throw new IllegalArgumentException("Trecho inválido: " + from + " -> " + to);
+            throw new IllegalArgumentException("Invalid interval: " + from + " -> " + to);
         }
         Cue cue = new Cue(from, to, interval, step);
         cues.add(cue);

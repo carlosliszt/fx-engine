@@ -28,7 +28,7 @@ public final class FxMaterials {
             Material material = BY_NAME.get(name);
             if (material != null) return material;
         }
-        throw new IllegalArgumentException("nenhum destes materiais existe neste servidor: " + Arrays.toString(names));
+        throw new IllegalArgumentException("none of these materials exist on this server: " + Arrays.toString(names));
     }
 
     /**

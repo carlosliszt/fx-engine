@@ -83,7 +83,7 @@ public final class FxParams {
     public void set(String key, String value) {
         synchronized (FxConfig.class) {
             Object current = section.get(key);
-            if (current == null) throw new IllegalArgumentException("chave desconhecida: " + key);
+            if (current == null) throw new IllegalArgumentException("unknown key: " + key);
             section.set(key, parse(current, value.trim()));
             FxConfig.save();
         }
@@ -94,18 +94,18 @@ public final class FxParams {
             if (current instanceof Integer || current instanceof Long) return Integer.parseInt(value);
             if (current instanceof Number) return Double.parseDouble(value.replace(',', '.'));
         } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException("esperava um número, veio \"" + value + "\"");
+            throw new IllegalArgumentException("expected a number, got \"" + value + "\"");
         }
         if (current instanceof Boolean) {
             String lower = value.toLowerCase(Locale.ROOT);
             if (lower.equals("true") || lower.equals("sim")) return true;
             if (lower.equals("false") || lower.equals("nao") || lower.equals("não")) return false;
-            throw new IllegalArgumentException("esperava true ou false, veio \"" + value + "\"");
+            throw new IllegalArgumentException("expected true or false, got \"" + value + "\"");
         }
         String text = String.valueOf(current);
         if (text.matches("#[0-9A-Fa-f]{6}")) {
             String hex = value.startsWith("#") ? value.substring(1) : value;
-            if (!hex.matches("[0-9A-Fa-f]{6}")) throw new IllegalArgumentException("esperava uma cor #RRGGBB, veio \"" + value + "\"");
+            if (!hex.matches("[0-9A-Fa-f]{6}")) throw new IllegalArgumentException("expected a #RRGGBB color, got \"" + value + "\"");
             return "#" + hex.toUpperCase(Locale.ROOT);
         }
         return value;

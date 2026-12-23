@@ -29,7 +29,7 @@ public record FxBlock(Material material, int id, int data) {
      * Data for {@link FxParticle#BLOCK_CRACK} and {@link FxParticle#BLOCK_DUST}.
      */
     public int particleData() {
-        if (material != null) throw new IllegalStateException("particleData() precisa de um bloco criado por FxBlock.legacy");
+        if (material != null) throw new IllegalStateException("particleData() requires a block created by FxBlock.legacy");
         return id | (data << 12);
     }
 }

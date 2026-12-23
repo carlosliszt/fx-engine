@@ -41,11 +41,11 @@ class ExampleEffectsTest {
     void finishesCleanlyInsideTheBudget(FxAnimation effect) {
         Headless.Run run = Headless.run(effect, context, 400);
         assertTrue(run.errors().isEmpty(), () -> effect.id() + ": " + run.errors());
-        assertTrue(run.finished(), effect.id() + " não terminou");
-        assertTrue(run.packets() > 0, effect.id() + " não mandou nada");
-        assertEquals(0, run.stats().dropped(), effect.id() + " passou do orçamento");
-        assertEquals(0, run.stats().entities(), effect.id() + " deixou entidades no cliente");
-        assertEquals(0, run.stats().blocks(), effect.id() + " deixou blocos no cliente");
+        assertTrue(run.finished(), effect.id() + " did not finish");
+        assertTrue(run.packets() > 0, effect.id() + " sent nothing");
+        assertEquals(0, run.stats().dropped(), effect.id() + " went over budget");
+        assertEquals(0, run.stats().entities(), effect.id() + " left entities on the client");
+        assertEquals(0, run.stats().blocks(), effect.id() + " left blocks on the client");
     }
 
     @Test

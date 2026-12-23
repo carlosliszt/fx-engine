@@ -83,7 +83,7 @@ class ConfigTest {
         assertTrue(Files.readString(file.toPath()).contains("fall-ticks: 12"));
 
         assertThrows(IllegalArgumentException.class, () -> params.set("fall-ticks", "1.5"));
-        assertThrows(IllegalArgumentException.class, () -> params.set("fire", "verde"));
+        assertThrows(IllegalArgumentException.class, () -> params.set("fire", "green"));
         assertThrows(IllegalArgumentException.class, () -> params.set("missing", "1"));
         assertFalse(FxConfig.changedOnDisk());
     }

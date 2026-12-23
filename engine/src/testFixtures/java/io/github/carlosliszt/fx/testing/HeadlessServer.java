@@ -38,7 +38,7 @@ final class HeadlessServer {
             Headless.set(CraftServer.class, server, "playerView", List.of());
             Headless.set(CraftServer.class, server, "worlds", Map.of());
         } catch (ReflectiveOperationException exception) {
-            throw new IllegalStateException("não deu para montar o CraftServer de teste", exception);
+            throw new IllegalStateException("could not create the test CraftServer", exception);
         }
         return server;
     }

@@ -103,7 +103,7 @@ public final class LinkCheck {
                 String problem = problem(api, use);
                 if (problem != null) missing.add(problem + "  <- " + use.from);
             }
-            System.out.println("API " + args[i] + ": " + uses.size() + " usos, " + missing.size() + " faltando");
+            System.out.println("API " + args[i] + ": " + uses.size() + " uses, " + missing.size() + " missing");
             missing.forEach(line -> System.out.println("    " + line));
             failures += missing.size();
         }
@@ -115,7 +115,7 @@ public final class LinkCheck {
         if (info == null) return use.owner;
         if (use.member == null) return null;
         if (!api.has(use.owner, use.member, new HashSet<>())) return use.owner + "." + use.member;
-        if (use.asInterface != null && use.asInterface != info.isInterface) return use.owner + " trocou entre classe e interface";
+        if (use.asInterface != null && use.asInterface != info.isInterface) return use.owner + " changed between class and interface";
         return null;
     }
 
@@ -147,7 +147,7 @@ public final class LinkCheck {
                 }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
             }
         }
-        if (loaded.classes.isEmpty()) throw new IOException("API sem classes: " + classpath);
+        if (loaded.classes.isEmpty()) throw new IOException("API without classes: " + classpath);
         return loaded;
     }
 
@@ -170,7 +170,7 @@ public final class LinkCheck {
         for (ClassReader reader : classes(jar)) {
             String from = reader.getClassName().substring(reader.getClassName().lastIndexOf('/') + 1);
             // Spigot 1.13 to 1.16 can't load bytecode newer than Java 8.
-            if (reader.readShort(6) > Opcodes.V1_8) throw new IOException(from + " não é bytecode do Java 8");
+            if (reader.readShort(6) > Opcodes.V1_8) throw new IOException(from + " is not Java 8 bytecode");
             reader.accept(new ClassVisitor(Opcodes.ASM9) {
                 @Override
                 public MethodVisitor visitMethod(int access, String name, String descriptor, String signature, String[] exceptions) {

@@ -40,7 +40,7 @@ public final class HelixEffect implements FxAnimation {
                 scene.fx().dust(base.clone().add(point), first);
                 scene.fx().dust(base.clone().add(-point.getX(), point.getY(), -point.getZ()), second);
             }
-        }).named("subida");
+        }).named("rise");
         t.every(0, riseTicks, 5, (scene, progress) ->
                 scene.fx().sound(base, FxSound.NOTE_PLING, 0.6F, (float) (0.6 + progress)));
 
@@ -50,6 +50,6 @@ public final class HelixEffect implements FxAnimation {
             scene.fx().sound(top, FxSound.LEVEL_UP, 1F, 1.4F);
         });
         t.during(rise.end(), rise.end() + 10, Ease.OUT_CUBIC, (scene, progress) ->
-                scene.fx().dustRing(top, 0.3 + progress * 2.5, 36, progress < 0.5 ? first : second)).named("anel");
+                scene.fx().dustRing(top, 0.3 + progress * 2.5, 36, progress < 0.5 ? first : second)).named("ring");
     }
 }

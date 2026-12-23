@@ -66,14 +66,14 @@ class MathAndSwarmTest {
         DustSwarm.Mote mote = swarm.add(new Vector(0, 70, 0), Color.RED, 0);
 
         swarm.tick(fx, 0);
-        assertEquals(70, mote.position().getY(), 1e-9, "presa não cai");
+        assertEquals(70, mote.position().getY(), 1e-9, "a held particle does not fall");
 
         swarm.release(m -> new Vector(0.1, 0, 0));
         for (int tick = 1; tick < 100; tick++) swarm.tick(fx, tick);
 
         assertTrue(mote.isGrounded());
         assertEquals(65, mote.position().getY(), 1e-9);
-        assertTrue(mote.position().getX() > 1, "andou com a velocidade inicial");
+        assertTrue(mote.position().getX() > 1, "moved with its initial velocity");
         assertEquals(100, backend.packets(PacketPlayOutWorldParticles.class));
 
         swarm.fade(1);

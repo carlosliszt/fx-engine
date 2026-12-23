@@ -264,7 +264,7 @@ final class FakeServer {
             case "getEquipment" -> equipment;
             case "getFireworkMeta" -> state.getOrDefault("FireworkMeta", meta(FireworkMeta.class));
             case "teleport" -> {
-                if (dead[0]) throw new IllegalStateException("teleporte de entidade removida");
+                if (dead[0]) throw new IllegalStateException("teleporting a removed entity");
                 location[0] = ((Location) args[0]).clone();
                 yield true;
             }

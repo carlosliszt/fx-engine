@@ -16,7 +16,7 @@ class MapPacketTest {
 
         assertEquals(-3, out.readInt());
         assertEquals(7, out.readInt());
-        assertFalse(out.readBoolean(), "não é a coluna inteira");
+        assertFalse(out.readBoolean(), "not the full column");
         assertEquals(0b101, out.readShort());
         assertArrayEquals(data, out.a());
         assertEquals(0, out.readableBytes());

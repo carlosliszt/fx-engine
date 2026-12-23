@@ -58,7 +58,7 @@ public final class FxEngine implements Listener {
     }
 
     public static Plugin plugin() {
-        if (plugin == null) throw new IllegalStateException("FxEngine.init(plugin) não foi chamado");
+        if (plugin == null) throw new IllegalStateException("FxEngine.init(plugin) was not called");
         return plugin;
     }
 
@@ -92,7 +92,7 @@ public final class FxEngine implements Listener {
             return;
         }
         if (plugin != null) {
-            plugin.getLogger().log(Level.SEVERE, "[fx] erro num efeito", throwable);
+            plugin.getLogger().log(Level.SEVERE, "[fx] error in an effect", throwable);
         } else {
             throwable.printStackTrace();
         }

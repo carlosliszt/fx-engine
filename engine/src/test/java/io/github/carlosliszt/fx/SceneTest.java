@@ -69,7 +69,7 @@ class SceneTest {
         scene.setSpeed(0.5);
         int ticks = Fakes.runToEnd(scene, 100);
         assertEquals(10, runs.get());
-        assertTrue(ticks >= 19, "levou " + ticks + " ticks");
+        assertTrue(ticks >= 19, "took " + ticks + " ticks");
     }
 
     @Test
@@ -153,7 +153,7 @@ class SceneTest {
         Scene scene = scene(Fakes.animation("legacy", (t, c) -> Effects.of(c.viewers()).repeat(2, 10, step -> true)));
         int ticks = Fakes.runToEnd(scene, 100);
         assertTrue(scene.isStopped());
-        assertTrue(ticks <= 12, "levou " + ticks);
+        assertTrue(ticks <= 12, "took " + ticks);
     }
 
     @Test
