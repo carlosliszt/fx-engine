@@ -5,13 +5,11 @@ subprojects {
     version = '1.0.0'
 
     ext {
-        // Usado pela camada da 1.8 e pelos testes.
         spigotServer = 'org.spigotmc:spigot:1.8.8-R0.1-SNAPSHOT'
         jabel = 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
     }
 
     repositories {
-        // Spigot 1.8.8, gerado pelo BuildTools.
         mavenLocal {
             content {
                 includeModule 'org.spigotmc', 'spigot'
@@ -43,18 +41,15 @@ subprojects {
         options.encoding = 'UTF-8'
     }
 
-    // O Spigot 1.13 a 1.16 só carrega bytecode do Java 8. O Jabel permite usar a sintaxe do Java 17 com --release 8.
     ext.targetJava8 = { sourceSet ->
         dependencies.add(sourceSet.compileOnlyConfigurationName, jabel)
         dependencies.add(sourceSet.annotationProcessorConfigurationName, jabel)
         tasks.named(sourceSet.compileJavaTaskName) {
             options.release = 8
-            // Necessário para o javac aceitar a sintaxe; o bytecode segue o release.
             options.compilerArgs << '-Xlint:-options'
         }
     }
 
-    // O NMS cria a pasta logs/ no diretório de trabalho.
     tasks.named('test') {
         useJUnitPlatform()
         def runDir = layout.buildDirectory.dir('test-run')

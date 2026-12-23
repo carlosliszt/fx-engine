@@ -8,7 +8,6 @@ base {
     archivesName = 'fx-engine'
 }
 
-// Cada camada é compilada contra a versão mais antiga que suporta.
 sourceSets {
     v1_8
     modern
