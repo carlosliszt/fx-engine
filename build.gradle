@@ -45,7 +45,7 @@ subprojects {
         dependencies.add(sourceSet.compileOnlyConfigurationName, jabel)
         dependencies.add(sourceSet.annotationProcessorConfigurationName, jabel)
         tasks.named(sourceSet.compileJavaTaskName) {
-            options.release = 8
+            if (!Boolean.getBoolean('idea.sync.active')) options.release = 8
             options.compilerArgs << '-Xlint:-options'
         }
     }
