@@ -1,8 +1,7 @@
 package io.github.carlosliszt.fx.render;
 
-import lombok.Getter;
-
 import io.github.carlosliszt.fx.actor.Actor;
+import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -10,8 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Texto flutuante de uma ou mais linhas (armor stands marcadores com nome visível). A posição é a da primeira
- * linha; as outras ficam abaixo, a cada {@link #LINE_SPACING} blocos.
+ * Texto flutuante. A posição é a da primeira linha.
  */
 public final class Hologram implements Actor, Persistent {
 
@@ -27,7 +25,7 @@ public final class Hologram implements Actor, Persistent {
     }
 
     static Hologram spawn(Effects effects, Location location, String... text) {
-        // As linhas já foram contadas no Effects.hologram; os suportes não passam pelo orçamento de novo.
+        // Effects.hologram já contou as linhas no orçamento.
         Hologram hologram = new Hologram(location);
         for (int i = 0; i < Math.max(1, text.length); i++) {
             StandActor line = StandActor.spawn(effects, hologram.lineAt(i));
@@ -41,9 +39,6 @@ public final class Hologram implements Actor, Persistent {
         return location.clone().subtract(0, index * LINE_SPACING, 0);
     }
 
-    /**
-     * Troca o texto de uma linha que já existe.
-     */
     public Hologram line(int index, String text) {
         if (!removed && index >= 0 && index < lines.size()) lines.get(index).name(text);
         return this;
@@ -68,8 +63,6 @@ public final class Hologram implements Actor, Persistent {
         removed = true;
         for (StandActor line : lines) line.despawn();
     }
-
-    /* Persistente ----------------------------------------------------------------------------------------- */
 
     @Override
     public Location where() {

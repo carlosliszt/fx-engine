@@ -1,17 +1,18 @@
 package io.github.carlosliszt.fx.render;
 
-import lombok.Getter;
-import lombok.experimental.Accessors;
-
+import com.github.bsideup.jabel.Desugar;
+import io.github.carlosliszt.fx.FxBlock;
 import io.github.carlosliszt.fx.FxBudget;
 import io.github.carlosliszt.fx.FxEngine;
+import io.github.carlosliszt.fx.FxParticle;
+import io.github.carlosliszt.fx.FxSound;
 import io.github.carlosliszt.fx.FxStats;
 import io.github.carlosliszt.fx.FxVictim;
 import io.github.carlosliszt.fx.Scene;
 import io.github.carlosliszt.fx.actor.Actor;
-import net.minecraft.server.v1_8_R3.*;
-import net.minecraft.server.v1_8_R3.Block;
-import net.minecraft.server.v1_8_R3.Blocks;
+import io.github.carlosliszt.fx.platform.Platform;
+import lombok.Getter;
+import lombok.experimental.Accessors;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
@@ -19,14 +20,9 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.World;
-import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
-import org.bukkit.craftbukkit.v1_8_R3.entity.CraftFirework;
-import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
 import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
@@ -37,22 +33,19 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.function.IntPredicate;
 import java.util.function.Predicate;
 
 /**
- * Ferramentas visuais dos efeitos: nada muda no mundo e ninguém leva dano. Tudo vai para quem está perto do
- * efeito ou só para um público fixo.
- * <p>
- * Um {@code Effects} criado dentro de uma {@link Scene} (pela própria cena ou por {@link #of} enquanto ela roda)
- * fica preso a ela: {@link #repeat} e os atrasos andam no relógio da cena (param, pausam e ficam lentos junto),
- * o que ele cria é removido quando a cena acaba e tudo conta no orçamento dela ({@link FxStats}). Fora de uma
- * cena, funciona sozinho pelo agendador do Bukkit, como antes.
+ * Partículas, sons e atores de um efeito.
+ * Dentro de uma {@link Scene}, segue o relógio e o orçamento dela, e tudo é removido no final. Fora de uma
+ * cena, usa o agendador do Bukkit.
  */
 public final class Effects {
 
     /**
-     * Quantas noites de efeito cada jogador está vendo agora (para só voltar ao dia quando a última acabar).
+     * Noites ativas por jogador; o horário só volta quando a última terminar.
      */
     private static final Map<UUID, Integer> NIGHTS = new HashMap<>();
 
@@ -60,6 +53,7 @@ public final class Effects {
     private static final double AUDIENCE_MARGIN = 64;
     private static final double ANCHOR_RADIUS = VIEW_DISTANCE + AUDIENCE_MARGIN;
 
+    @Desugar
     private record Audience(Location anchor, List<Player> worldPlayers, List<Player> nearAnchor) {
     }
 
@@ -67,9 +61,6 @@ public final class Effects {
     @Getter
     @Accessors(fluent = true)
     private final Scene scene;
-    /**
-     * Quem, entre os que estariam no público, recebe os efeitos; {@code null} para todos.
-     */
     private final Predicate<Player> filter;
     private final Map<World, Audience> audienceByWorld = new IdentityHashMap<>();
     private long audienceTick = Long.MIN_VALUE;
@@ -88,27 +79,12 @@ public final class Effects {
         return new Effects(viewers, Scene.current(), null);
     }
 
-    /**
-     * O {@code Effects} de uma cena (usado pela própria cena).
-     */
     public static Effects forScene(Collection<Player> viewers, Scene scene) {
         return new Effects(viewers, scene, null);
     }
 
-    /* Variantes por público ------------------------------------------------------------------------------- */
-
     /**
-     * O mesmo público, só com quem passa em {@code filter}. Serve para um efeito ter variantes por cliente: a
-     * versão nova para quem a enxerga e a de 1.8 para o resto.
-     *
-     * <pre>{@code
-     * Predicate<Player> glow = player -> supportsGlow(player);
-     * scene.fx().only(glow).mob(...);      // quem vê o contorno
-     * scene.fx().except(glow).dust(...);   // os outros
-     * }</pre>
-     * <p>
-     * O que ele cria (atores, blocos falsos) também só vai para esse público, inclusive quando a cena é persistente
-     * e manda os atores de novo a quem chega perto. Filtros encadeados se somam.
+     * Restringe o público aos jogadores aceitos por {@code filter}. Filtros encadeados se somam.
      */
     public Effects only(Predicate<Player> filter) {
         if (filter == null) return this;
@@ -116,7 +92,7 @@ public final class Effects {
     }
 
     /**
-     * O mesmo público, sem quem passa em {@code filter}: o complemento de {@link #only}.
+     * Inverso de {@link #only}.
      */
     public Effects except(Predicate<Player> filter) {
         return filter == null ? this : only(filter.negate());
@@ -129,8 +105,6 @@ public final class Effects {
     private FxStats stats() {
         return scene == null ? null : scene.stats();
     }
-
-    /* Público e envio ------------------------------------------------------------------------------------- */
 
     Collection<Player> audience(Location location) {
         List<Player> players = new ArrayList<>();
@@ -163,7 +137,7 @@ public final class Effects {
         World world = location.getWorld();
         Audience audience = audienceByWorld.computeIfAbsent(world, this::scanAudience);
         Location anchor = audience.anchor();
-        // Um palco distante usa a lista já consultada, sem limitar a visão pela posição da âncora.
+        // Lista já consultada para a âncora.
         if (anchor.getWorld() != world || anchor.distanceSquared(location) > AUDIENCE_MARGIN * AUDIENCE_MARGIN) {
             return audience.worldPlayers();
         }
@@ -184,40 +158,23 @@ public final class Effects {
         return new Audience(anchor, players, nearby);
     }
 
-    /**
-     * Quem veria algo neste ponto agora.
-     */
     public Collection<Player> viewersAt(Location location) {
         return audience(location);
     }
 
-    void send(Location location, Packet<?>... packets) {
-        sendTo(audience(location), packets);
+    Platform platform() {
+        return FxEngine.platform();
     }
 
-    void sendTo(Collection<Player> audience, Packet<?>... packets) {
-        for (Player player : audience) {
-            if (!player.isOnline()) continue;
-            for (Packet<?> packet : packets) {
-                FxEngine.backend().send(player, packet);
-            }
-        }
-    }
-
-    /**
-     * Partículas passam pelo orçamento: quem já recebeu demais neste tick fica sem.
-     */
-    private void sendParticles(Location location, Packet<?> packet, int cost) {
+    private void sendParticles(Location location, Consumer<Player> particle, int cost) {
+        if (particle == null) return;
         FxStats stats = stats();
         for (Player player : audience(location)) {
             if (stats != null && !stats.takeParticles(player, cost)) continue;
-            FxEngine.backend().send(player, packet);
+            particle.accept(player);
         }
     }
 
-    /**
-     * Reserva entidades falsas no orçamento da cena; fora de cena sempre pode.
-     */
     boolean takeEntities(int count) {
         FxStats stats = stats();
         return stats == null || stats.takeEntities(count);
@@ -242,26 +199,21 @@ public final class Effects {
         return scene == null || actor == null ? actor : scene.track(actor, this);
     }
 
-    /* Partículas e sons ----------------------------------------------------------------------------------- */
-
-    public void burst(Location location, EnumParticle particle, int count, float spread, float speed) {
+    public void burst(Location location, FxParticle particle, int count, float spread, float speed) {
         burst(location, particle, count, spread, spread, spread, speed);
     }
 
-    public void burst(Location location, EnumParticle particle, int count, float spreadX, float spreadY, float spreadZ, float speed, int... data) {
+    public void burst(Location location, FxParticle particle, int count, float spreadX, float spreadY, float spreadZ, float speed, int... data) {
         if (location == null || location.getWorld() == null) return;
-        sendParticles(location, new PacketPlayOutWorldParticles(particle, true,
-                (float) location.getX(), (float) location.getY(), (float) location.getZ(),
-                spreadX, spreadY, spreadZ, speed, count, data), Math.max(1, count));
+        sendParticles(location, platform().particle(location, particle, count, spreadX, spreadY, spreadZ, speed, data),
+                Math.max(1, count));
     }
 
-    /** Resolve a cor personalizada no fx.yml quando o desenho pertence a uma cena. */
     public Color color(String key, Color fallback) {
         if (scene == null) return fallback;
         return colors.computeIfAbsent(key, ignored -> scene.params().color(key, fallback));
     }
 
-    /** Lê uma paleta na ordem dos padrões, numerando as chaves a partir de 1. */
     public Color[] colors(String key, Color[] defaults) {
         Color[] colors = new Color[defaults.length];
         for (int index = 0; index < defaults.length; index++) {
@@ -270,18 +222,12 @@ public final class Effects {
         return colors;
     }
 
-    /**
-     * Uma partícula de pó colorido (a cor vai nos deslocamentos da partícula de redstone).
-     */
     public void dust(Location location, Color color) {
         if (location == null || location.getWorld() == null) return;
-        float red = Math.max(0.001F, color.getRed() / 255F);
-        sendParticles(location, new PacketPlayOutWorldParticles(EnumParticle.REDSTONE, true,
-                (float) location.getX(), (float) location.getY(), (float) location.getZ(),
-                red, color.getGreen() / 255F, color.getBlue() / 255F, 1F, 0), 1);
+        sendParticles(location, platform().dust(location, color), 1);
     }
 
-    public void ring(Location center, double radius, int points, EnumParticle particle) {
+    public void ring(Location center, double radius, int points, FxParticle particle) {
         for (int i = 0; i < points; i++) {
             double angle = 2 * Math.PI * i / points;
             burst(center.clone().add(Math.cos(angle) * radius, 0, Math.sin(angle) * radius), particle, 1, 0F, 0F);
@@ -289,7 +235,7 @@ public final class Effects {
     }
 
     /**
-     * Linha de pó colorido de {@code from} até {@code to}, um ponto a cada {@code spacing} blocos.
+     * Um ponto a cada {@code spacing} blocos.
      */
     public void dustLine(Location from, Location to, double spacing, Color color) {
         if (from == null || to == null) return;
@@ -302,9 +248,6 @@ public final class Effects {
         }
     }
 
-    /**
-     * Linha quebrada passando pelos pontos (um raio, por exemplo).
-     */
     public void dustPath(World world, List<Vector> points, double spacing, Color color) {
         for (int i = 1; i < points.size(); i++) {
             dustLine(points.get(i - 1).toLocation(world), points.get(i).toLocation(world), spacing, color);
@@ -319,81 +262,51 @@ public final class Effects {
     }
 
     /**
-     * Animação de bloco do cliente (tampa de baú abrindo/fechando, nota de bloco musical, pistão...). O bloco precisa
-     * existir no cliente (real ou falso). Para baú: {@code action = 1}, {@code value} = quantos "abriram" (0 fecha).
+     * Animação de bloco, como a tampa de um baú ({@code action = 1}, {@code value = 1} abre). Fora da 1.8, só
+     * funciona em baús reais a partir da 1.16 e é vista por todos.
      */
-    @SuppressWarnings("deprecation")
     public void blockAction(Location location, Material block, int action, int value) {
         if (location == null || location.getWorld() == null) return;
-        send(location, new PacketPlayOutBlockAction(new BlockPosition(location.getBlockX(), location.getBlockY(), location.getBlockZ()),
-                Block.getById(block.getId()), action, value));
+        platform().blockAction(audience(location), location, block, action, value);
     }
 
+    /**
+     * Os nomes mudam entre versões; prefira {@link FxSound}.
+     */
     public void sound(Location location, Sound sound, float volume, float pitch) {
+        eachListener(location, player -> FxEngine.backend().sound(player, location, sound, volume, pitch));
+    }
+
+    public void sound(Location location, FxSound sound, float volume, float pitch) {
+        String key = platform().soundKey(sound);
+        eachListener(location, player -> FxEngine.backend().sound(player, location, key, volume, pitch));
+    }
+
+    private void eachListener(Location location, Consumer<Player> play) {
         FxStats stats = stats();
         for (Player player : audience(location)) {
-            FxEngine.backend().sound(player, location, sound, volume, pitch);
+            play.accept(player);
             if (stats != null) stats.countSound();
         }
     }
 
-    /**
-     * Raio sem dano nem fogo.
-     */
     public void lightning(Location location) {
         if (location == null || location.getWorld() == null) return;
 
-        // Raio de verdade só quando todo mundo vê; com público restrito, só no cliente de quem vê.
+        // O raio do Bukkit aparece para todos.
         if (viewers == null && filter == null) {
             location.getWorld().strikeLightningEffect(location);
             return;
         }
 
-        EntityLightning lightning = new EntityLightning(((CraftWorld) location.getWorld()).getHandle(),
-                location.getX(), location.getY(), location.getZ(), true);
-        send(location, new PacketPlayOutSpawnEntityWeather(lightning));
-        sound(location, Sound.AMBIENCE_THUNDER, 1F, 1F);
+        platform().lightning(audience(location), location);
+        sound(location, FxSound.THUNDER, 1F, 1F);
     }
 
-    /**
-     * Fogo de artifício que estoura na hora (sem voo e sem dano).
-     */
     public void firework(Location location, FireworkEffect effect) {
         if (location == null || location.getWorld() == null) return;
 
-        if (viewers == null && filter == null) {
-            Firework firework = location.getWorld().spawn(location, Firework.class);
-            FireworkMeta meta = firework.getFireworkMeta();
-            meta.addEffect(effect);
-            meta.setPower(0);
-            firework.setFireworkMeta(meta);
-
-            Runnable explode = () -> {
-                if (!firework.isDead()) {
-                    ((CraftWorld) firework.getWorld()).getHandle().broadcastEntityEffect(((CraftFirework) firework).getHandle(), (byte) 17);
-                    firework.remove();
-                }
-            };
-            // Fora do relógio da cena: o foguete é uma entidade real e não pode sobrar se a cena for parada.
-            Bukkit.getScheduler().runTaskLater(FxEngine.plugin(), explode, 1L);
-            return;
-        }
-
-        // Foguete particular: a entidade só existe no cliente de quem vê.
-        ItemStack item = new ItemStack(Material.FIREWORK);
-        FireworkMeta meta = (FireworkMeta) item.getItemMeta();
-        meta.addEffect(effect);
-        meta.setPower(0);
-        item.setItemMeta(meta);
-
-        EntityFireworks firework = new EntityFireworks(((CraftWorld) location.getWorld()).getHandle(),
-                location.getX(), location.getY(), location.getZ(), CraftItemStack.asNMSCopy(item));
-
-        send(location,
-                new PacketPlayOutSpawnEntity(firework, 76),
-                new PacketPlayOutEntityMetadata(firework.getId(), firework.getDataWatcher(), true),
-                new PacketPlayOutEntityStatus(firework, (byte) 17),
-                new PacketPlayOutEntityDestroy(firework.getId()));
+        platform().firework(viewers == null && filter == null ? null : audience(location), location, effect);
     }
 
     public static FireworkEffect fireworkEffect(Color color, FireworkEffect.Type type) {
@@ -401,20 +314,17 @@ public final class Effects {
     }
 
     /**
-     * Deixa o céu de noite só para quem vê o efeito, por {@code durationTicks}, e depois volta ao horário do
-     * mundo (também se a cena for parada antes).
+     * Muda o horário do público para a noite e o restaura depois.
      */
     public void night(Location location, int durationTicks) {
         if (location == null || location.getWorld() == null) return;
         World world = location.getWorld();
-        // O servidor reenvia o horário a cada segundo; só um pacote seria desfeito nesse reenvio. O horário por
-        // jogador (setPlayerTime) é o que o próprio servidor manda nesse reenvio, então a noite fica.
+        // O servidor reenvia o horário a cada segundo, por isso usa setPlayerTime.
         List<Player> players = new ArrayList<>(viewersAt(location));
         for (Player player : players) {
             if (NIGHTS.merge(player.getUniqueId(), 1, Integer::sum) == 1) player.setPlayerTime(18000L, false);
         }
-        // Com o ciclo desligado (false), o cliente fica parado nesse horário já agora.
-        send(location, new PacketPlayOutUpdateTime(world.getFullTime(), 18000L, false));
+        platform().syncTime(players, world, 18000L);
 
         Actor restore = new Actor() {
             boolean done;
@@ -424,7 +334,6 @@ public final class Effects {
                 if (done) return;
                 done = true;
                 for (Player player : players) {
-                    // Só volta ao dia quando acabar a última noite que esse jogador está vendo.
                     Integer left = NIGHTS.computeIfPresent(player.getUniqueId(), (id, count) -> count <= 1 ? null : count - 1);
                     if (left == null && player.isOnline()) player.resetPlayerTime();
                 }
@@ -434,11 +343,8 @@ public final class Effects {
         later(Math.max(1, durationTicks), restore::despawn);
     }
 
-    /* Atores ---------------------------------------------------------------------------------------------- */
-
     /**
-     * Modelo da vítima no lugar da morte, removido sozinho depois de {@code durationTicks}.
-     * {@code null} sem vítima (ou sem orçamento): o efeito segue sem o modelo.
+     * {@code null} se não houver vítima ou orçamento.
      */
     public Corpse corpse(FxVictim victim, Location location, Color teamColor, int durationTicks) {
         if (victim == null || location == null || location.getWorld() == null || !takeEntities(1)) {
@@ -450,42 +356,37 @@ public final class Effects {
     }
 
     /**
-     * Modelo de cabeças com textura (um meteoro, por exemplo), visto por quem está perto de {@code anchor}.
-     * {@code null} se a cena já passou do teto de entidades.
+     * {@code null} se passar do limite de entidades.
      */
     public HeadModel heads(Location anchor, Location center, String texture, double[][] offsets) {
         if (anchor == null || anchor.getWorld() == null || center == null || center.getWorld() == null
                 || !takeEntities(offsets.length)) {
             return null;
         }
-        return track(HeadModel.spawn(this, anchor, center, texture, offsets));
+        return track(HeadModel.spawn(this, anchor, center, platform().skull(texture), offsets));
     }
 
     /**
-     * Modelo de blocos em miniatura ({@link HeadModel#CUBE} m de aresta), um por posição de {@code offsets}, como as
-     * cabeças de {@link #heads}: serve para formas mais finas que um bloco inteiro (uma lápide, uma placa).
-     * {@code null} se a cena já passou do teto de entidades ou se o bloco não existir.
+     * Cubos de {@link HeadModel#CUBE} de aresta. {@code null} se passar do limite de entidades ou se o bloco
+     * não existir.
      */
+    public HeadModel cubes(Location anchor, Location center, FxBlock block, double[][] offsets) {
+        if (anchor == null || anchor.getWorld() == null || center == null || center.getWorld() == null) return null;
+        ItemStack item = platform().blockItem(block);
+        if (item == null || !takeEntities(offsets.length)) return null;
+        return track(HeadModel.spawn(this, anchor, center, item, offsets));
+    }
+
     public HeadModel cubes(Location anchor, Location center, int id, int data, double[][] offsets) {
-        if (anchor == null || anchor.getWorld() == null || center == null || center.getWorld() == null
-                || Block.getById(id) == null
-                || Block.getById(id) == Blocks.AIR
-                || !takeEntities(offsets.length)) {
-            return null;
-        }
-        return track(HeadModel.spawnBlocks(this, anchor, center, id, data, offsets));
+        return cubes(anchor, center, FxBlock.legacy(id, data), offsets);
     }
 
-    /**
-     * Armor stand falso (invisível, sem gravidade) para montar modelos com pose e equipamento.
-     */
     public StandActor stand(Location location) {
         return stand(location, location);
     }
 
     /**
-     * Armor stand falso visto por quem está perto de {@code audienceAt} (e não do ponto onde nasce): para peças que
-     * aparecem longe do efeito, como um satélite no céu.
+     * O público é definido por {@code audienceAt}, e não pela posição do stand.
      */
     public StandActor stand(Location location, Location audienceAt) {
         if (location == null || location.getWorld() == null || audienceAt == null || !takeEntities(1)) return null;
@@ -493,7 +394,7 @@ public final class Effects {
     }
 
     /**
-     * Criatura falsa ({@link MobActor}): o modelo de verdade do jogo, sem IA. {@code null} se o tipo não servir.
+     * {@code null} se o tipo não for uma criatura.
      */
     public MobActor mob(Location location, EntityType type) {
         if (location == null || location.getWorld() == null || type == null || !takeEntities(1)) return null;
@@ -505,34 +406,33 @@ public final class Effects {
         return track(actor);
     }
 
-    /**
-     * Item flutuando parado (não dá para pegar), preso a um armor stand invisível.
-     */
     public ItemActor item(Location location, ItemStack item) {
-        if (location == null || location.getWorld() == null || item == null || !takeEntities(2)) return null;
+        if (location == null || location.getWorld() == null || item == null || !takeEntities(ItemActor.ENTITIES)) return null;
         return track(ItemActor.spawn(this, location, item));
     }
 
     /**
-     * Bloco em tamanho real flutuando (com o desenho e a direção de verdade), parado onde for movido. {@code base} é
-     * o centro da face de baixo do bloco.
+     * {@code base} é o centro da face de baixo.
      */
+    public BlockActor block(Location base, FxBlock look) {
+        if (base == null || base.getWorld() == null || platform().blockState(look) == null || !takeEntities(BlockActor.ENTITIES)) {
+            return null;
+        }
+        return track(BlockActor.spawn(this, base, look));
+    }
+
     public BlockActor block(Location base, int id, int data) {
-        if (base == null || base.getWorld() == null || id <= 0 || !takeEntities(2)) return null;
-        return track(BlockActor.spawn(this, base, id, data));
+        return id <= 0 ? null : block(base, FxBlock.legacy(id, data));
     }
 
     /**
-     * Texto flutuante; a primeira linha fica em cima.
+     * A primeira linha fica em cima.
      */
     public Hologram hologram(Location location, String... lines) {
         if (location == null || location.getWorld() == null || !takeEntities(Math.max(1, lines.length))) return null;
         return track(Hologram.spawn(this, location, lines));
     }
 
-    /**
-     * Blocos falsos para o mesmo público dos outros efeitos.
-     */
     public FakeBlocks fakeBlocks(World world) {
         return track(new FakeBlocks(this, world, () -> {
             List<Player> players = viewers != null ? new ArrayList<>(viewers) : new ArrayList<>(world.getPlayers());
@@ -541,11 +441,8 @@ public final class Effects {
         }));
     }
 
-    /* Tempo ----------------------------------------------------------------------------------------------- */
-
     /**
-     * Roda {@code step} a cada {@code period} ticks com o índice do passo, até ele devolver {@code false} ou a
-     * duração acabar.
+     * Para quando {@code step} devolver {@code false} ou a duração acabar.
      */
     public void repeat(int period, int durationTicks, IntPredicate step) {
         if (scene != null) {
@@ -564,9 +461,6 @@ public final class Effects {
         }.runTaskTimer(FxEngine.plugin(), 0L, Math.max(1, period));
     }
 
-    /**
-     * Roda {@code action} daqui a {@code ticks} ticks (no relógio da cena, se houver).
-     */
     public void later(int ticks, Runnable action) {
         if (scene != null) {
             scene.later(ticks, action);

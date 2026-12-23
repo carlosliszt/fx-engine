@@ -1,9 +1,8 @@
 package io.github.carlosliszt.fx.particle;
 
+import io.github.carlosliszt.fx.render.Effects;
 import lombok.Getter;
 import lombok.experimental.Accessors;
-
-import io.github.carlosliszt.fx.render.Effects;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -16,11 +15,8 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Function;
 
 /**
- * Nuvem de partículas coloridas com física simulada no servidor: gravidade, arrasto, vento, balanço e chão.
- * No 1.8 o pó colorido não se move sozinho, então cada partícula é reemitida na posição simulada a cada
- * {@link #emitEvery(int)} ticks (escalonado entre elas para não emitir todas no mesmo tick).
- * <p>
- * Uma partícula nasce "presa" (parada no lugar, só tremendo) até {@link #release} dar uma velocidade a ela.
+ * Partículas coloridas com física simulada no servidor. O pó da 1.8 não se move, então cada partícula é
+ * reenviada a cada {@link #emitEvery(int)} ticks.
  */
 public final class DustSwarm {
 
@@ -62,39 +58,33 @@ public final class DustSwarm {
         this.world = world;
     }
 
-    /* Configuração ----------------------------------------------------------------------------------------- */
-
-    /** Aceleração para baixo por tick (blocos/tick²). */
+    /** Em blocos/tick². */
     public DustSwarm gravity(double gravity) {
         this.gravity = gravity;
         return this;
     }
 
-    /** Fração da velocidade mantida a cada tick (0.97 = perde 3%). */
+    /** Fração da velocidade mantida a cada tick. */
     public DustSwarm drag(double drag) {
         this.drag = drag;
         return this;
     }
 
-    /** Aceleração constante do vento por tick. */
     public DustSwarm wind(Vector wind) {
         this.wind = wind.clone();
         return this;
     }
 
-    /** Altura do chão: ao chegar nela a partícula para de cair e escorrega com o vento. */
     public DustSwarm ground(double y) {
         this.groundY = y;
         return this;
     }
 
-    /** Balanço lateral de cada partícula (folha caindo). */
     public DustSwarm flutter(double flutter) {
         this.flutter = flutter;
         return this;
     }
 
-    /** Tremida das partículas presas. */
     public DustSwarm jitter(double jitter) {
         this.jitter = jitter;
         return this;
@@ -106,10 +96,8 @@ public final class DustSwarm {
         return this;
     }
 
-    /* Partículas ------------------------------------------------------------------------------------------- */
-
     /**
-     * Partícula presa em {@code position}, visível a partir do tick {@code bornAt}.
+     * Fica parada em {@code position} até {@link #release}.
      */
     public Mote add(Vector position, Color color, int bornAt) {
         Mote mote = new Mote(position, color, bornAt);
@@ -118,8 +106,7 @@ public final class DustSwarm {
     }
 
     /**
-     * Solta as partículas presas com a velocidade que {@code velocity} der para cada uma; se ela devolver
-     * {@code null}, aquela partícula continua presa (dá para soltar aos poucos, por altura, por exemplo).
+     * Partículas com velocidade {@code null} continuam paradas.
      */
     public void release(Function<Mote, Vector> velocity) {
         for (Mote mote : motes) {
@@ -132,7 +119,7 @@ public final class DustSwarm {
     }
 
     /**
-     * Apaga cada partícula viva com a chance dada (para sumirem aos poucos).
+     * Remove cada partícula com a chance dada.
      */
     public void fade(double chance) {
         ThreadLocalRandom random = ThreadLocalRandom.current();
@@ -151,9 +138,6 @@ public final class DustSwarm {
         return Collections.unmodifiableList(motes);
     }
 
-    /**
-     * Avança a física um tick e emite as partículas da vez.
-     */
     public void tick(Effects fx, int tick) {
         ThreadLocalRandom random = ThreadLocalRandom.current();
 

@@ -1,5 +1,9 @@
 package io.github.carlosliszt.fx.render;
 
+import com.github.bsideup.jabel.Desugar;
+import io.github.carlosliszt.fx.FxBlock;
+import io.github.carlosliszt.fx.FxEngine;
+import io.github.carlosliszt.fx.platform.Platform;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -18,35 +22,27 @@ import java.util.Map;
 import java.util.Set;
 import java.util.zip.GZIPInputStream;
 
-import org.bukkit.Material;
 
 /**
- * Estrutura de blocos lida de um {@code .schematic} (formato do MCEdit, ids do 1.8), para construir com
- * {@link FakeBlocks}. Pode ser girada em passos de 90° no sentido horário (visto de cima); a direção de escadas,
- * portões, alçapões, escadas de mão, funis, caveiras, troncos e do portal acompanha o giro.
- * <p>
- * Só lê o que precisa (tamanho, blocos e dados); entidades e tile entities são ignoradas. Não exige as tags de
- * deslocamento do WorldEdit, que muitos exportadores não gravam.
+ * Estrutura de um {@code .schematic} do MCEdit. Entidades e tile entities são ignoradas.
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 @Accessors(fluent = true)
 public final class BlockModel {
 
     /**
-     * Um bloco da estrutura, em coordenadas locais já giradas (x para leste, z para sul, y para cima).
+     * Bloco em coordenadas locais, já giradas.
      */
+    @Desugar
     public record Cell(int x, int y, int z, int id, int data) {
     }
 
     @Getter
     private final int width, height, length;
-    /** Blocos (sem ar), de baixo para cima. */
+    /** Sem ar, de baixo para cima. */
     @Getter
     private final List<Cell> cells;
 
-    /**
-     * Lê um {@code .schematic} (comprimido em gzip).
-     */
     public static BlockModel load(InputStream input) throws IOException {
         Map<String, Object> root;
         try (DataInputStream in = new DataInputStream(new BufferedInputStream(new GZIPInputStream(input)))) {
@@ -81,8 +77,7 @@ public final class BlockModel {
     }
 
     /**
-     * A mesma estrutura girada {@code quarters} vezes 90° no sentido horário (visto de cima): o que apontava para
-     * o norte passa a apontar para o leste.
+     * Gira em passos de 90° no sentido horário.
      */
     public BlockModel rotate(int quarters) {
         int turns = Math.floorMod(quarters, 4);
@@ -102,8 +97,7 @@ public final class BlockModel {
     }
 
     /**
-     * Blocos que emitem luz. No 1.8 cada um deles faz o cliente recalcular a luz em volta (até ~15 blocos) na hora
-     * em que chega, na thread principal: em estruturas grandes isso trava.
+     * Na 1.8, cada um faz o cliente recalcular a luz em volta.
      */
     public static boolean emitsLight(int id) {
         return switch (id) {
@@ -113,9 +107,7 @@ public final class BlockModel {
     }
 
     /**
-     * A mesma estrutura sem blocos que emitem luz, cada um trocado por um parecido que não emite: portal vira vidro
-     * roxo, lava vira bloco de redstone, pedra luminosa vira argila amarela, tochas somem. O efeito pode imitar o
-     * brilho com partículas.
+     * Troca blocos que emitem luz por parecidos, para o cliente não travar em estruturas grandes.
      */
     public BlockModel withoutLightSources() {
         List<Cell> result = new ArrayList<>(cells.size());
@@ -143,15 +135,13 @@ public final class BlockModel {
     }
 
     /**
-     * A mesma estrutura sem os blocos que ninguém vê: os cercados nos seis lados por blocos opacos e inteiros do
-     * próprio modelo. Por fora fica igual, e o cliente recebe (e ilumina) bem menos blocos.
+     * Remove os blocos cercados por blocos opacos nos seis lados.
      */
-    @SuppressWarnings("deprecation")
     public BlockModel withoutHiddenCells() {
+        Platform platform = FxEngine.platform();
         Set<Long> opaque = new HashSet<>();
         for (Cell cell : cells) {
-            Material material = Material.getMaterial(cell.id());
-            if (material != null && material.isOccluding()) opaque.add(pack(cell.x(), cell.y(), cell.z()));
+            if (platform.occluding(FxBlock.legacy(cell.id(), cell.data()))) opaque.add(pack(cell.x(), cell.y(), cell.z()));
         }
         List<Cell> result = new ArrayList<>(cells.size());
         for (Cell cell : cells) {
@@ -170,7 +160,7 @@ public final class BlockModel {
     }
 
     /**
-     * Quantos giros de 90° levam o lado norte do modelo para a direção {@code (dx, dz)} (a mais próxima).
+     * Giros necessários para o lado norte apontar para {@code (dx, dz)}.
      */
     public static int quartersToFace(double dx, double dz) {
         if (Math.abs(dx) > Math.abs(dz)) return dx > 0 ? 1 : 3;
@@ -178,7 +168,7 @@ public final class BlockModel {
     }
 
     /**
-     * Dado do bloco depois de um giro de 90° no sentido horário (norte → leste → sul → oeste → norte).
+     * Dado do bloco após um giro de 90°.
      */
     static int rotateData(int id, int data) {
         return switch (id) {
@@ -233,8 +223,6 @@ public final class BlockModel {
             default -> value;
         };
     }
-
-    /* NBT ---------------------------------------------------------------------------------------------------- */
 
     private static int number(Map<String, Object> root, String key) throws IOException {
         if (!(root.get(key) instanceof Number number)) throw new IOException("Schematic sem a tag " + key);

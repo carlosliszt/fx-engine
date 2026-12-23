@@ -1,13 +1,13 @@
 package io.github.carlosliszt.fx;
 
-import lombok.Getter;
-import lombok.experimental.Accessors;
-
+import com.github.bsideup.jabel.Desugar;
 import io.github.carlosliszt.fx.actor.Actor;
 import io.github.carlosliszt.fx.render.Effects;
 import io.github.carlosliszt.fx.render.PersistentActors;
 import io.github.carlosliszt.fx.timeline.Ref;
 import io.github.carlosliszt.fx.timeline.Timeline;
+import lombok.Getter;
+import lombok.experimental.Accessors;
 import org.bukkit.World;
 
 import java.util.ArrayList;
@@ -23,16 +23,13 @@ import java.util.Set;
 import java.util.function.IntPredicate;
 
 /**
- * Uma execução de um {@link FxAnimation}: o tick atual, os atores criados, as tarefas repetidas e atrasadas e
- * os sinais ainda pendentes. Quem avança a cena é a {@link FxEngine}, uma vez por tick do servidor (ou mais
- * devagar, com {@link #setSpeed}). A cena acaba quando a linha do tempo terminou e não sobrou nenhuma tarefa.
+ * Execução de um {@link FxAnimation}. Termina quando a linha do tempo acaba e não há mais tarefas.
  */
 @Accessors(fluent = true)
 public final class Scene {
 
     /**
-     * Cena rodando agora no tick do servidor (montagem ou passo). Um {@link Effects} criado nesse momento fica
-     * preso a ela.
+     * Cena em execução; {@link Effects} criados durante ela são associados a ela.
      */
     @Getter
     private static Scene current;
@@ -80,6 +77,7 @@ public final class Scene {
         }
     }
 
+    @Desugar
     private record Delayed(int at, Runnable action) {
     }
 
@@ -91,9 +89,6 @@ public final class Scene {
         this.timeline = new Timeline(this);
     }
 
-    /**
-     * Monta a linha do tempo (o efeito já pode criar atores e tarefas aqui).
-     */
     public void build() {
         Scene previous = current;
         current = this;
@@ -105,7 +100,7 @@ public final class Scene {
     }
 
     /**
-     * Avança a cena de acordo com a velocidade e a pausa. Devolve {@code false} quando ela terminou.
+     * Devolve {@code false} quando a cena termina.
      */
     public boolean update() {
         if (stopped) return false;
@@ -148,7 +143,6 @@ public final class Scene {
         try {
             runTick(now);
         } finally {
-            // Durante o passo, tick() é o tick que está rodando.
             tick = now + 1;
         }
     }
@@ -178,22 +172,18 @@ public final class Scene {
     }
 
     /**
-     * Repetição no relógio da cena (o {@code Effects.repeat} dos efeitos antigos vem parar aqui). O primeiro passo
-     * roda no próximo tick da cena.
+     * O primeiro passo roda no próximo tick da cena.
      */
     public void ticker(int period, int duration, IntPredicate step) {
         if (!stopped) tickers.add(new Ticker(period, duration, tick, step));
     }
 
-    /**
-     * Roda {@code action} daqui a {@code ticks} ticks da cena.
-     */
     public void later(int ticks, Runnable action) {
         if (!stopped) delayed.add(new Delayed(tick + Math.max(1, ticks), action));
     }
 
     /**
-     * Dispara um sinal uma única vez; chamadas repetidas são ignoradas.
+     * Cada sinal é disparado uma única vez.
      */
     public void signal(String signal) {
         if (!fired.add(signal)) return;
@@ -208,8 +198,7 @@ public final class Scene {
     }
 
     /**
-     * Encerra agora: cancela as tarefas, remove os atores (do último para o primeiro) e dispara os sinais que
-     * faltaram.
+     * Remove os atores e dispara os sinais pendentes.
      */
     public void stop() {
         if (stopped) return;
@@ -240,11 +229,8 @@ public final class Scene {
         }
     }
 
-    /* Estado nomeado ----------------------------------------------------------------------------------------- */
-
     /**
-     * Valor com nome desta cena (criado vazio na primeira vez). Os passos da linha do tempo trocam informação por
-     * aqui no lugar de arrays de um elemento.
+     * Valor compartilhado entre os passos da cena.
      */
     @SuppressWarnings("unchecked")
     public <T> Ref<T> ref(String name) {
@@ -256,7 +242,7 @@ public final class Scene {
     }
 
     /**
-     * Valor gravado com {@link #set} ou num {@link Ref}; {@code null} se não há.
+     * {@code null} se não houver valor.
      */
     @SuppressWarnings("unchecked")
     public <T> T get(String name) {
@@ -264,16 +250,10 @@ public final class Scene {
         return ref == null ? null : (T) ref.get();
     }
 
-    /**
-     * Todos os valores nomeados, na ordem em que foram criados (para a depuração).
-     */
     public Collection<Ref<?>> state() {
         return Collections.unmodifiableCollection(state.values());
     }
 
-    /**
-     * Fases com nome ({@code t.during(...).named("carga")}) que cobrem o último tick que rodou.
-     */
     public List<String> phases() {
         return timeline.phasesAt(Math.max(0, tick - 1));
     }
@@ -283,8 +263,7 @@ public final class Scene {
     }
 
     /**
-     * Como {@link #track(Actor)}, lembrando o {@link Effects} que criou o ator: numa cena persistente, ele é mandado
-     * de novo só ao público desse {@code Effects} (uma variante de {@link Effects#only} continua restrita).
+     * Em cenas persistentes, o ator só é reenviado ao público de {@code Effects}.
      */
     public <A extends Actor> A track(A actor, Effects effects) {
         if (actor == null) return null;
@@ -300,7 +279,7 @@ public final class Scene {
     }
 
     /**
-     * Chamado quando a cena termina (ou é parada); se ela já terminou, chama na hora.
+     * Se a cena já terminou, chama na hora.
      */
     public void onEnd(Runnable listener) {
         if (stopped) {
@@ -322,17 +301,13 @@ public final class Scene {
         paused = false;
     }
 
-    /**
-     * Com a cena pausada, avança {@code ticks} ticks no próximo tick do servidor.
-     */
     public void step(int ticks) {
         paused = true;
         queuedSteps += Math.max(1, ticks);
     }
 
     /**
-     * Torna a cena persistente: ela fica no mapa até ser parada (o mundo descarregar, por exemplo) e os atores
-     * dela são mandados de novo a quem chega perto, volta de longe, renasce ou troca de mundo.
+     * A cena fica ativa até ser parada, e os atores são reenviados a quem chegar depois.
      */
     public void persist() {
         if (persistent) return;
@@ -340,9 +315,6 @@ public final class Scene {
         for (Actor actor : actors) PersistentActors.add(actor, actorEffects.getOrDefault(actor, fx));
     }
 
-    /**
-     * Duração da linha do tempo; efeitos antigos (feitos de repetições) podem passar dela.
-     */
     public int length() {
         return timeline.length();
     }

@@ -1,10 +1,8 @@
 package io.github.carlosliszt.fx;
 
-import lombok.Getter;
-import lombok.experimental.Accessors;
-
 import io.github.carlosliszt.fx.backend.FxBackend;
-import io.github.carlosliszt.fx.backend.NmsBackend;
+import io.github.carlosliszt.fx.platform.Platform;
+import io.github.carlosliszt.fx.platform.Platforms;
 import io.github.carlosliszt.fx.render.PersistentActors;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -31,20 +29,15 @@ import java.util.function.Predicate;
 import java.util.logging.Level;
 
 /**
- * Roda todas as cenas num único relógio (um tick do servidor) e garante a limpeza: quando o mundo descarrega,
- * quando o dono de uma prévia privada sai e quando o plugin desliga.
+ * Executa as cenas, uma atualização por tick do servidor.
  */
 public final class FxEngine implements Listener {
 
     private static final Map<String, FxAnimation> REGISTRY = new LinkedHashMap<>();
     private static FxEngine instance;
     private static Plugin plugin;
-    @Getter
-    @Accessors(fluent = true)
-    private static FxBackend backend = new NmsBackend();
-    /**
-     * Quem recebe os erros dos efeitos além do log (testes que precisam falhar quando um efeito quebra).
-     */
+    private static Platform platform;
+    private static FxBackend backend;
     private static Consumer<Throwable> errorListener;
 
     private final List<Scene> scenes = new ArrayList<>();
@@ -56,11 +49,11 @@ public final class FxEngine implements Listener {
     }
 
     /**
-     * Liga a engine ao plugin que a carrega (agendador, eventos, log e o {@code fx.yml} da pasta dele). Chamado
-     * uma vez, no onEnable.
+     * Deve ser chamado uma vez, no {@code onEnable}.
      */
     public static void init(Plugin owner) {
         plugin = owner;
+        platform().start(owner);
         FxConfig.load(new File(owner.getDataFolder(), "fx.yml"));
     }
 
@@ -69,15 +62,25 @@ public final class FxEngine implements Listener {
         return plugin;
     }
 
-    /**
-     * Troca o backend (testes usam o {@code RecordingBackend}).
-     */
-    public static void useBackend(FxBackend replacement) {
-        backend = replacement == null ? new NmsBackend() : replacement;
+    public static Platform platform() {
+        if (platform == null) platform = Platforms.detect();
+        return platform;
+    }
+
+    public static FxBackend backend() {
+        if (backend == null) backend = platform().createBackend();
+        return backend;
     }
 
     /**
-     * Também entrega cada erro de efeito para {@code listener} ({@code null} desliga). Para testes.
+     * {@code null} volta ao backend da plataforma.
+     */
+    public static void useBackend(FxBackend replacement) {
+        backend = replacement;
+    }
+
+    /**
+     * Recebe as exceções dos efeitos, além do log.
      */
     public static void onError(Consumer<Throwable> listener) {
         errorListener = listener;
@@ -100,8 +103,6 @@ public final class FxEngine implements Listener {
         return instance;
     }
 
-    /* Registro ---------------------------------------------------------------------------------------------- */
-
     public static void register(FxAnimation... animations) {
         for (FxAnimation animation : animations) {
             REGISTRY.put(animation.id().toLowerCase(), animation);
@@ -116,10 +117,8 @@ public final class FxEngine implements Listener {
         return Collections.unmodifiableSet(REGISTRY.keySet());
     }
 
-    /* Cenas ------------------------------------------------------------------------------------------------- */
-
     /**
-     * Começa o efeito agora (o tick 0 roda nesta chamada).
+     * O tick 0 roda dentro desta chamada.
      */
     public Scene play(FxAnimation animation, FxContext context) {
         Scene scene = new Scene(animation, context);
@@ -158,24 +157,26 @@ public final class FxEngine implements Listener {
     }
 
     /**
-     * Para tudo e desfaz o que está no cliente; chamado quando o plugin desliga.
+     * Para todas as cenas.
      */
     public static void shutdown() {
-        if (instance == null) return;
-        instance.stopAll();
-        PersistentActors.clear();
-        if (instance.task != null) {
-            instance.task.cancel();
-            instance.task = null;
+        if (instance != null) {
+            instance.stopAll();
+            PersistentActors.clear();
+            if (instance.task != null) {
+                instance.task.cancel();
+                instance.task = null;
+            }
         }
+        if (platform != null) platform.close();
     }
 
     private void tick() {
         FxBudget.newTick();
+        platform().tick();
         for (Scene scene : new ArrayList<>(scenes)) {
             if (!scene.update()) scenes.remove(scene);
         }
-        // Cenas persistentes: mostra os atores de novo a quem chegou perto (meio segundo de folga basta).
         if (++ticks % 10 == 0) PersistentActors.refresh();
         if (scenes.isEmpty() && task != null) {
             task.cancel();
@@ -192,7 +193,7 @@ public final class FxEngine implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         PersistentActors.forget(player);
-        // Prévias privadas de quem saiu não têm mais ninguém para ver.
+        // Ninguém mais vê a cena.
         stop(scene -> scene.context().viewers() != null && scene.context().viewers().stream().allMatch(viewer -> viewer == player));
     }
 
@@ -210,7 +211,7 @@ public final class FxEngine implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onTeleport(PlayerTeleportEvent event) {
-        // Teleporte longo descarrega os chunks no cliente (e as entidades junto).
+        // O cliente descarta as entidades ao mudar de chunk.
         if (event.getFrom().getWorld() != event.getTo().getWorld()
                 || event.getFrom().distanceSquared(event.getTo()) > 64 * 64) {
             PersistentActors.forget(event.getPlayer());

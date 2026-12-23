@@ -1,7 +1,6 @@
 package io.github.carlosliszt.fx;
 
 import io.github.carlosliszt.fx.backend.RecordingBackend;
-import net.minecraft.server.v1_8_R3.EnumParticle;
 import net.minecraft.server.v1_8_R3.PacketPlayOutWorldParticles;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -62,8 +61,8 @@ class BudgetTest {
     @Test
     void burstCostsItsCount() {
         Scene scene = scene(Fakes.animation("burst", (t, c) -> t.at(0, s -> {
-            s.fx().burst(anchor, EnumParticle.FLAME, 30, 0.1F, 0F);
-            s.fx().burst(anchor, EnumParticle.FLAME, 30, 0.1F, 0F);
+            s.fx().burst(anchor, FxParticle.FLAME, 30, 0.1F, 0F);
+            s.fx().burst(anchor, FxParticle.FLAME, 30, 0.1F, 0F);
         })));
         scene.update();
 

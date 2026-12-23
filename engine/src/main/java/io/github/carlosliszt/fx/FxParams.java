@@ -4,7 +4,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.Accessors;
-
 import org.bukkit.Color;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -13,8 +12,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Valores ajustáveis de um efeito, lidos do {@code fx.yml}. Todo valor tem um padrão no código; se ainda não
- * estiver no arquivo, o padrão é escrito lá. Cores são texto {@code "#RRGGBB"}.
+ * Valores de um efeito no {@code fx.yml}. O padrão é gravado no arquivo na primeira leitura. Cores usam {@code
+ * "#RRGGBB"}.
  */
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 public final class FxParams {
@@ -63,18 +62,12 @@ public final class FxParams {
         }
     }
 
-    /**
-     * Chaves que o efeito já registrou no arquivo, em ordem.
-     */
     public List<String> keys() {
         synchronized (FxConfig.class) {
             return new ArrayList<>(section.getKeys(false));
         }
     }
 
-    /**
-     * Valor atual como texto, ou {@code null} se a chave não existe.
-     */
     public String raw(String key) {
         synchronized (FxConfig.class) {
             Object value = section.get(key);
@@ -83,8 +76,7 @@ public final class FxParams {
     }
 
     /**
-     * Troca um valor que o efeito já registrou, no tipo do valor atual (número inteiro, decimal, sim/não ou texto;
-     * cor em {@code #RRGGBB}), e grava o arquivo. A próxima execução do efeito já usa o valor novo.
+     * Altera um valor já registrado e salva o arquivo.
      *
      * @throws IllegalArgumentException quando a chave não existe ou o valor não serve para o tipo dela
      */

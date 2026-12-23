@@ -1,5 +1,6 @@
 package io.github.carlosliszt.fx.render;
 
+import com.github.bsideup.jabel.Desugar;
 import io.github.carlosliszt.fx.actor.Actor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -10,28 +11,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Modelo montado com peças no capacete de armor stands invisíveis: blocos (que aparecem como cubos de 0,625) ou
- * cabeças com textura, cada peça com o seu item e tamanho (stand normal ou pequeno, com peças pela metade).
- * <p>
- * O modelo é um corpo rígido com eixos locais <b>direita</b>, <b>cima</b> e <b>frente</b>. {@link #place} gira tudo
- * pelo yaw (em volta do eixo vertical) e pela inclinação (em volta do eixo da direita: positivo leva o topo para a
- * frente): a posição de cada peça e a pose da cabeça do stand giram juntas, então os cubos inclinam de verdade.
+ * Modelo de blocos e cabeças em armor stands. As peças giram juntas em {@link #place}.
  */
 public final class PartModel implements Actor {
 
     /**
-     * Altura do pescoço (pivô da pose da cabeça) acima dos pés do stand normal; o pequeno tem a metade.
+     * Altura do pescoço em um stand normal; o pequeno tem a metade.
      */
     private static final double NECK = 1.44;
 
     /**
-     * Uma peça: posição no espaço do modelo e o item do capacete.
+     * Peça do modelo.
      *
      * @param right posição no eixo da direita
      * @param up    posição no eixo de cima
      * @param front posição no eixo da frente
      * @param small stand pequeno (peça com metade do tamanho)
      */
+    @Desugar
     public record Part(double right, double up, double front, ItemStack item, boolean small) {
 
         public static Part block(double right, double up, double front, Material material, int data) {
@@ -43,11 +40,16 @@ public final class PartModel implements Actor {
         }
 
         /**
-         * Distância do pescoço até o centro do item no capacete (cabeças ficam um pouco mais altas que blocos).
+         * Distância do pescoço ao centro do item.
          */
         double lift() {
-            double lift = item.getType() == Material.SKULL_ITEM ? 0.3 : 0.25;
+            double lift = isSkull(item.getType()) ? 0.3 : 0.25;
             return small ? lift / 2 : lift;
+        }
+
+        private static boolean isSkull(Material material) {
+            String name = material.name();
+            return name.equals("SKULL_ITEM") || name.endsWith("_HEAD") || name.endsWith("_SKULL");
         }
     }
 
@@ -60,17 +62,14 @@ public final class PartModel implements Actor {
     }
 
     /**
-     * Monta o modelo em {@code origin} (sem giro). Peças que não couberem no orçamento de entidades da cena ficam
-     * de fora; o modelo segue com o resto.
+     * Peças que passarem do orçamento são ignoradas.
      */
     public static PartModel spawn(Effects effects, Location origin, List<Part> parts) {
         return spawn(effects, origin, origin, parts);
     }
 
     /**
-     * Como {@link #spawn(Effects, Location, List)}, mas quem vê o modelo é decidido por {@code anchor} (o lugar do
-     * efeito, como a cama), não pelo ponto onde ele nasce: um modelo que nasce muito alto continua visível para
-     * quem está perto do efeito.
+     * O público é definido por {@code anchor}, e não por {@code origin}.
      */
     public static PartModel spawn(Effects effects, Location anchor, Location origin, List<Part> parts) {
         PartModel model = new PartModel();
@@ -90,8 +89,7 @@ public final class PartModel implements Actor {
     }
 
     /**
-     * Põe o modelo com o ponto (0, 0, 0) em {@code origin}, virado para {@code yaw} (graus, como o do jogo) e
-     * inclinado {@code pitch} radianos em volta do eixo da direita.
+     * {@code yaw} em graus, {@code pitch} em radianos.
      */
     public PartModel place(Location origin, double yaw, double pitch) {
         if (removed) return this;
@@ -99,7 +97,6 @@ public final class PartModel implements Actor {
         Vector forward = new Vector(-Math.sin(radians), 0, Math.cos(radians));
         Vector right = new Vector(-Math.cos(radians), 0, -Math.sin(radians));
         double cos = Math.cos(pitch), sin = Math.sin(pitch);
-        // O "cima" de cada peça depois de inclinar (é para onde o item sai do pescoço).
         Vector tiltedUp = new Vector(0, cos, 0).add(forward.clone().multiply(sin));
 
         boolean poseChanged = Double.isNaN(lastPitch) || Math.abs(lastPitch - pitch) > 1.0E-3;

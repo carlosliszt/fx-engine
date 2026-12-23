@@ -1,8 +1,8 @@
 package io.github.carlosliszt.fx.render;
 
+import com.github.bsideup.jabel.Desugar;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
-
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -15,18 +15,15 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
- * Transformação de blocos em onda: os blocos em volta de um ponto mudam (só no cliente, por {@link FakeBlocks}), do
- * mais perto para o mais longe, e depois voltam ao normal na mesma ordem (ou ao contrário). Serve para efeitos que
- * mexem no cenário: petrificar uma base, transformar tudo em ouro, congelar, apodrecer...
- * <p>
- * Os blocos não mudam de forma (cheio continua cheio), então ninguém fica preso nem cai por causa da transformação.
+ * Troca blocos do centro para fora e depois os restaura, só no cliente.
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class BlockMorph {
 
     /**
-     * Bloco de destino; {@code null} deixa aquele bloco como está.
+     * {@code null} mantém o bloco original.
      */
+    @Desugar
     public record Look(Material material, int data) {
     }
 
@@ -35,8 +32,7 @@ public final class BlockMorph {
     private int changed, reverted;
 
     /**
-     * Blocos cheios num cilindro em volta de {@code center} ({@code radius} na horizontal, de {@code below} blocos
-     * abaixo até {@code above} acima), ordenados do centro para fora.
+     * Blocos sólidos em um cilindro, ordenados pela distância do centro.
      */
     public static BlockMorph around(FakeBlocks blocks, Location center, int radius, int below, int above, Predicate<Block> include) {
         World world = center.getWorld();
@@ -71,8 +67,7 @@ public final class BlockMorph {
     }
 
     /**
-     * Transforma até a fração {@code progress} (0 a 1) dos blocos, do centro para fora. Devolve os que mudaram agora
-     * (para soltar partículas neles).
+     * Devolve os blocos que mudaram nesta chamada.
      */
     public List<Block> spread(double progress, Function<Block, Look> look) {
         int target = (int) Math.ceil(targets.size() * Math.max(0, Math.min(1, progress)));
@@ -89,7 +84,7 @@ public final class BlockMorph {
     }
 
     /**
-     * Desfaz até a fração {@code progress} dos blocos transformados; {@code outsideIn} começa pelas bordas.
+     * {@code outsideIn} começa pelas bordas.
      */
     public List<Block> recede(double progress, boolean outsideIn) {
         int target = (int) Math.ceil(changed * Math.max(0, Math.min(1, progress)));

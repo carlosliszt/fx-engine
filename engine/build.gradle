@@ -1,6 +1,5 @@
 plugins {
     id 'java-library'
-    // Mundo e jogador sem servidor, para quem quiser testar os próprios efeitos.
     id 'java-test-fixtures'
     id 'maven-publish'
 }
@@ -9,19 +8,42 @@ base {
     archivesName = 'fx-engine'
 }
 
+// Cada camada é compilada contra a versão mais antiga que suporta.
+sourceSets {
+    v1_8
+    modern
+}
+
+def layers = [sourceSets.v1_8, sourceSets.modern]
+
+layers.each { layer ->
+    layer.compileClasspath += sourceSets.main.output
+    tasks.named('jar') { from layer.output }
+    sourceSets.test.runtimeClasspath += layer.output
+}
+sourceSets.test.compileClasspath += sourceSets.v1_8.output
+
 java {
     withSourcesJar()
 }
+tasks.named('sourcesJar') {
+    layers.each { layer -> from layer.allSource }
+}
 
 dependencies {
-    compileOnly(spigot) { transitive = false }
-    testImplementation(spigot) { transitive = false }
-    testFixturesImplementation(spigot) { transitive = false }
+    compileOnly('org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT')
+    v1_8CompileOnly(spigotServer) { transitive = false }
+    modernCompileOnly('org.spigotmc:spigot-api:1.9.4-R0.1-SNAPSHOT')
+
+    testImplementation(spigotServer) { transitive = false }
+    testFixturesImplementation(spigotServer) { transitive = false }
 
     def lombok = 'org.projectlombok:lombok:1.18.32'
     compileOnly lombok
     annotationProcessor lombok
 }
+
+[sourceSets.main, *layers].each { targetJava8(it) }
 
 publishing {
     publications {
