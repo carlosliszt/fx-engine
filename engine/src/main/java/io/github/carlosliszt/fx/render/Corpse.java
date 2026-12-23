@@ -4,6 +4,7 @@ import io.github.carlosliszt.fx.FxEngine;
 import io.github.carlosliszt.fx.FxVictim;
 
 import com.mojang.authlib.GameProfile;
+import io.github.carlosliszt.fx.actor.Actor;
 import net.minecraft.server.v1_8_R3.*;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
@@ -13,8 +14,10 @@ import org.bukkit.craftbukkit.v1_8_R3.CraftServer;
 import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
 import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.UUID;
 
@@ -22,7 +25,7 @@ import java.util.UUID;
  * Modelo da vítima que fica no lugar da morte durante um efeito de kill final. Só existe no cliente de quem vê
  * o efeito: é um jogador falso com a skin da vítima e armadura de couro na cor do time.
  */
-public final class Corpse implements io.github.carlosliszt.fx.actor.Actor {
+public final class Corpse implements Actor {
 
     private final Effects effects;
     private final EntityPlayer entity;
@@ -71,8 +74,8 @@ public final class Corpse implements io.github.carlosliszt.fx.actor.Actor {
                 new PacketPlayOutNamedEntitySpawn(entity),
                 new PacketPlayOutEntityHeadRotation(entity, (byte) (location.getYaw() * 256F / 360F)));
 
-        org.bukkit.inventory.ItemStack[] armor = victim.armor();
-        boolean dressed = armor != null && java.util.Arrays.stream(armor).anyMatch(item -> item != null && item.getType() != Material.AIR);
+        ItemStack[] armor = victim.armor();
+        boolean dressed = armor != null && Arrays.stream(armor).anyMatch(item -> item != null && item.getType() != Material.AIR);
         if (dressed || (armor != null && !victim.nameTag().isEmpty())) {
             // getArmorContents(): botas, calças, peitoral, capacete -> slots 1 a 4 do pacote.
             for (int i = 0; i < armor.length && i < 4; i++) {
@@ -98,7 +101,7 @@ public final class Corpse implements io.github.carlosliszt.fx.actor.Actor {
     }
 
     private static PacketPlayOutEntityEquipment equipment(EntityPlayer entity, int slot, Material material, Color color) {
-        org.bukkit.inventory.ItemStack item = new org.bukkit.inventory.ItemStack(material);
+        ItemStack item = new ItemStack(material);
         LeatherArmorMeta meta = (LeatherArmorMeta) item.getItemMeta();
         meta.setColor(color);
         item.setItemMeta(meta);
@@ -149,7 +152,7 @@ public final class Corpse implements io.github.carlosliszt.fx.actor.Actor {
     public void helmet(Material material) {
         if (removed) return;
         effects.send(location, new PacketPlayOutEntityEquipment(entity.getId(), 4,
-                CraftItemStack.asNMSCopy(new org.bukkit.inventory.ItemStack(material))));
+                CraftItemStack.asNMSCopy(new ItemStack(material))));
     }
 
     /**

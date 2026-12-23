@@ -1,5 +1,6 @@
 package io.github.carlosliszt.fx.render;
 
+import io.github.carlosliszt.fx.actor.Actor;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -27,7 +28,7 @@ public final class PersistentActors {
     /**
      * Registra o ator se ele sabe se mostrar de novo ({@link Persistent}); os outros são ignorados.
      */
-    public static void add(io.github.carlosliszt.fx.actor.Actor candidate, Effects effects) {
+    public static void add(Actor candidate, Effects effects) {
         if (!(candidate instanceof Persistent actor)) return;
         for (Entry entry : ENTRIES) {
             if (entry.actor() == actor) return;

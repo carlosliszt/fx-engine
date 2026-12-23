@@ -11,10 +11,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.zip.GZIPInputStream;
+
+import org.bukkit.Material;
 
 /**
  * Estrutura de blocos lida de um {@code .schematic} (formato do MCEdit, ids do 1.8), para construir com
@@ -144,9 +148,9 @@ public final class BlockModel {
      */
     @SuppressWarnings("deprecation")
     public BlockModel withoutHiddenCells() {
-        java.util.Set<Long> opaque = new java.util.HashSet<>();
+        Set<Long> opaque = new HashSet<>();
         for (Cell cell : cells) {
-            org.bukkit.Material material = org.bukkit.Material.getMaterial(cell.id());
+            Material material = Material.getMaterial(cell.id());
             if (material != null && material.isOccluding()) opaque.add(pack(cell.x(), cell.y(), cell.z()));
         }
         List<Cell> result = new ArrayList<>(cells.size());

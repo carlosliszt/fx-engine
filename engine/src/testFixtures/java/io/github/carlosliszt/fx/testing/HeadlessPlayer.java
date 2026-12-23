@@ -4,9 +4,11 @@ import com.mojang.authlib.GameProfile;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Sound;
+import org.bukkit.WeatherType;
 import org.bukkit.World;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.ItemStack;
@@ -240,7 +242,7 @@ final class HeadlessPlayer extends CraftPlayer {
     }
 
     @Override
-    public void setPlayerWeather(org.bukkit.WeatherType type) {
+    public void setPlayerWeather(WeatherType type) {
     }
 
     @Override
@@ -267,7 +269,7 @@ final class HeadlessPlayer extends CraftPlayer {
     }
 
     @Override
-    public boolean canSee(org.bukkit.entity.Player player) {
+    public boolean canSee(Player player) {
         return true;
     }
 

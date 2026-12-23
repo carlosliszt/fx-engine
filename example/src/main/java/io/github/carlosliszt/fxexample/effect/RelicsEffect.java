@@ -1,6 +1,7 @@
 package io.github.carlosliszt.fxexample.effect;
 
 import io.github.carlosliszt.fx.FxAnimation;
+import io.github.carlosliszt.fx.FxColors;
 import io.github.carlosliszt.fx.FxContext;
 import io.github.carlosliszt.fx.math.Ease;
 import io.github.carlosliszt.fx.math.Shapes;
@@ -35,7 +36,7 @@ public final class RelicsEffect implements FxAnimation {
         double radius = t.params().num("radius", 1.8);
         int orbitTicks = Math.max(1, t.params().integer("orbit-ticks", 80));
         String title = t.params().text("title", "§6§lRELÍQUIAS");
-        Color dust = t.fx().color("dust-color", new java.awt.Color(0xF5D033));
+        Color dust = t.fx().color("dust-color", FxColors.rgb(0xF5D033));
         Location center = c.anchor().add(0, 1.2, 0);
 
         List<ItemActor> items = new ArrayList<>();

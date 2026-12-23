@@ -4,13 +4,14 @@ import lombok.Getter;
 import lombok.experimental.Accessors;
 
 import io.github.carlosliszt.fx.FxBudget;
-import io.github.carlosliszt.fx.FxColors;
 import io.github.carlosliszt.fx.FxEngine;
 import io.github.carlosliszt.fx.FxStats;
 import io.github.carlosliszt.fx.FxVictim;
 import io.github.carlosliszt.fx.Scene;
 import io.github.carlosliszt.fx.actor.Actor;
 import net.minecraft.server.v1_8_R3.*;
+import net.minecraft.server.v1_8_R3.Block;
+import net.minecraft.server.v1_8_R3.Blocks;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
@@ -21,14 +22,21 @@ import org.bukkit.World;
 import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftFirework;
 import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.function.IntPredicate;
 import java.util.function.Predicate;
 
@@ -46,7 +54,7 @@ public final class Effects {
     /**
      * Quantas noites de efeito cada jogador está vendo agora (para só voltar ao dia quando a última acabar).
      */
-    private static final java.util.Map<java.util.UUID, Integer> NIGHTS = new java.util.HashMap<>();
+    private static final Map<UUID, Integer> NIGHTS = new HashMap<>();
 
     private static final double VIEW_DISTANCE = 48;
     private static final double AUDIENCE_MARGIN = 64;
@@ -63,9 +71,9 @@ public final class Effects {
      * Quem, entre os que estariam no público, recebe os efeitos; {@code null} para todos.
      */
     private final Predicate<Player> filter;
-    private final java.util.Map<World, Audience> audienceByWorld = new java.util.IdentityHashMap<>();
+    private final Map<World, Audience> audienceByWorld = new IdentityHashMap<>();
     private long audienceTick = Long.MIN_VALUE;
-    private final java.util.Map<String, Color> colors = new java.util.HashMap<>();
+    private final Map<String, Color> colors = new HashMap<>();
 
     private Effects(Collection<Player> viewers, Scene scene, Predicate<Player> filter) {
         this.viewers = viewers;
@@ -248,22 +256,18 @@ public final class Effects {
     }
 
     /** Resolve a cor personalizada no fx.yml quando o desenho pertence a uma cena. */
-    public Color color(String key, java.awt.Color fallback) {
-        if (scene == null) return FxColors.bukkit(fallback);
-        return colors.computeIfAbsent(key, ignored -> FxColors.bukkit(scene.params().color(key, fallback)));
+    public Color color(String key, Color fallback) {
+        if (scene == null) return fallback;
+        return colors.computeIfAbsent(key, ignored -> scene.params().color(key, fallback));
     }
 
     /** Lê uma paleta na ordem dos padrões, numerando as chaves a partir de 1. */
-    public Color[] colors(String key, java.awt.Color[] defaults) {
+    public Color[] colors(String key, Color[] defaults) {
         Color[] colors = new Color[defaults.length];
         for (int index = 0; index < defaults.length; index++) {
             colors[index] = color(key + "-" + (index + 1), defaults[index]);
         }
         return colors;
-    }
-
-    public void dust(Location location, java.awt.Color color) {
-        dust(location, FxColors.bukkit(color));
     }
 
     /**
@@ -287,10 +291,6 @@ public final class Effects {
     /**
      * Linha de pó colorido de {@code from} até {@code to}, um ponto a cada {@code spacing} blocos.
      */
-    public void dustLine(Location from, Location to, double spacing, java.awt.Color color) {
-        dustLine(from, to, spacing, FxColors.bukkit(color));
-    }
-
     public void dustLine(Location from, Location to, double spacing, Color color) {
         if (from == null || to == null) return;
         double length = from.distance(to);
@@ -305,18 +305,10 @@ public final class Effects {
     /**
      * Linha quebrada passando pelos pontos (um raio, por exemplo).
      */
-    public void dustPath(org.bukkit.World world, List<org.bukkit.util.Vector> points, double spacing, java.awt.Color color) {
-        dustPath(world, points, spacing, FxColors.bukkit(color));
-    }
-
-    public void dustPath(org.bukkit.World world, List<org.bukkit.util.Vector> points, double spacing, Color color) {
+    public void dustPath(World world, List<Vector> points, double spacing, Color color) {
         for (int i = 1; i < points.size(); i++) {
             dustLine(points.get(i - 1).toLocation(world), points.get(i).toLocation(world), spacing, color);
         }
-    }
-
-    public void dustRing(Location center, double radius, int points, java.awt.Color color) {
-        dustRing(center, radius, points, FxColors.bukkit(color));
     }
 
     public void dustRing(Location center, double radius, int points, Color color) {
@@ -334,7 +326,7 @@ public final class Effects {
     public void blockAction(Location location, Material block, int action, int value) {
         if (location == null || location.getWorld() == null) return;
         send(location, new PacketPlayOutBlockAction(new BlockPosition(location.getBlockX(), location.getBlockY(), location.getBlockZ()),
-                net.minecraft.server.v1_8_R3.Block.getById(block.getId()), action, value));
+                Block.getById(block.getId()), action, value));
     }
 
     public void sound(Location location, Sound sound, float volume, float pitch) {
@@ -388,7 +380,7 @@ public final class Effects {
         }
 
         // Foguete particular: a entidade só existe no cliente de quem vê.
-        org.bukkit.inventory.ItemStack item = new org.bukkit.inventory.ItemStack(Material.FIREWORK);
+        ItemStack item = new ItemStack(Material.FIREWORK);
         FireworkMeta meta = (FireworkMeta) item.getItemMeta();
         meta.addEffect(effect);
         meta.setPower(0);
@@ -404,10 +396,6 @@ public final class Effects {
                 new PacketPlayOutEntityDestroy(firework.getId()));
     }
 
-    public static FireworkEffect fireworkEffect(java.awt.Color color, FireworkEffect.Type type) {
-        return fireworkEffect(FxColors.bukkit(color), type);
-    }
-
     public static FireworkEffect fireworkEffect(Color color, FireworkEffect.Type type) {
         return FireworkEffect.builder().with(type).withColor(color).withFade(Color.WHITE).trail(true).flicker(true).build();
     }
@@ -418,7 +406,7 @@ public final class Effects {
      */
     public void night(Location location, int durationTicks) {
         if (location == null || location.getWorld() == null) return;
-        org.bukkit.World world = location.getWorld();
+        World world = location.getWorld();
         // O servidor reenvia o horário a cada segundo; só um pacote seria desfeito nesse reenvio. O horário por
         // jogador (setPlayerTime) é o que o próprio servidor manda nesse reenvio, então a noite fica.
         List<Player> players = new ArrayList<>(viewersAt(location));
@@ -480,8 +468,8 @@ public final class Effects {
      */
     public HeadModel cubes(Location anchor, Location center, int id, int data, double[][] offsets) {
         if (anchor == null || anchor.getWorld() == null || center == null || center.getWorld() == null
-                || net.minecraft.server.v1_8_R3.Block.getById(id) == null
-                || net.minecraft.server.v1_8_R3.Block.getById(id) == net.minecraft.server.v1_8_R3.Blocks.AIR
+                || Block.getById(id) == null
+                || Block.getById(id) == Blocks.AIR
                 || !takeEntities(offsets.length)) {
             return null;
         }
@@ -507,7 +495,7 @@ public final class Effects {
     /**
      * Criatura falsa ({@link MobActor}): o modelo de verdade do jogo, sem IA. {@code null} se o tipo não servir.
      */
-    public MobActor mob(Location location, org.bukkit.entity.EntityType type) {
+    public MobActor mob(Location location, EntityType type) {
         if (location == null || location.getWorld() == null || type == null || !takeEntities(1)) return null;
         MobActor actor = MobActor.spawn(this, location, type);
         if (actor == null) {
@@ -520,7 +508,7 @@ public final class Effects {
     /**
      * Item flutuando parado (não dá para pegar), preso a um armor stand invisível.
      */
-    public ItemActor item(Location location, org.bukkit.inventory.ItemStack item) {
+    public ItemActor item(Location location, ItemStack item) {
         if (location == null || location.getWorld() == null || item == null || !takeEntities(2)) return null;
         return track(ItemActor.spawn(this, location, item));
     }
@@ -545,7 +533,7 @@ public final class Effects {
     /**
      * Blocos falsos para o mesmo público dos outros efeitos.
      */
-    public FakeBlocks fakeBlocks(org.bukkit.World world) {
+    public FakeBlocks fakeBlocks(World world) {
         return track(new FakeBlocks(this, world, () -> {
             List<Player> players = viewers != null ? new ArrayList<>(viewers) : new ArrayList<>(world.getPlayers());
             if (filter != null) players.removeIf(player -> !filter.test(player));

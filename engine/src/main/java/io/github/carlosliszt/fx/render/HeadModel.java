@@ -6,12 +6,14 @@ import lombok.RequiredArgsConstructor;
 
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
+import io.github.carlosliszt.fx.actor.Actor;
 import net.minecraft.server.v1_8_R3.*;
 import org.bukkit.Location;
 import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
 import org.bukkit.entity.Player;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -19,7 +21,7 @@ import java.util.UUID;
  * cliente de quem vê o efeito. As cabeças formam um corpo rígido: ao mover, todas giram juntas em volta do centro.
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
-public final class HeadModel implements io.github.carlosliszt.fx.actor.Actor, Persistent {
+public final class HeadModel implements Actor, Persistent {
 
     /**
      * Altura do centro da cabeça (capacete) em relação aos pés de um armor stand de tamanho normal.
@@ -148,7 +150,7 @@ public final class HeadModel implements io.github.carlosliszt.fx.actor.Actor, Pe
     public void showTo(Player player) {
         if (removed || viewers.contains(player)) return;
         viewers.add(player);
-        java.util.List<Player> one = java.util.List.of(player);
+        List<Player> one = List.of(player);
         for (EntityArmorStand stand : stands) {
             effects.sendTo(one, new PacketPlayOutSpawnEntityLiving(stand), new PacketPlayOutEntityEquipment(stand.getId(), 4, head));
         }
@@ -159,7 +161,7 @@ public final class HeadModel implements io.github.carlosliszt.fx.actor.Actor, Pe
         if (!viewers.remove(player)) return;
         int[] ids = new int[stands.length];
         for (int i = 0; i < stands.length; i++) ids[i] = stands[i].getId();
-        effects.sendTo(java.util.List.of(player), new PacketPlayOutEntityDestroy(ids));
+        effects.sendTo(List.of(player), new PacketPlayOutEntityDestroy(ids));
     }
 
     @Override

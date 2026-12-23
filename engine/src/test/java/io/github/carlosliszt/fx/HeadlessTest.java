@@ -2,6 +2,7 @@ package io.github.carlosliszt.fx;
 
 import io.github.carlosliszt.fx.render.Effects;
 import io.github.carlosliszt.fx.testing.Headless;
+import net.minecraft.server.v1_8_R3.EnumParticle;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -91,7 +92,7 @@ class HeadlessTest {
     @Test
     void reportsBudgetOverflow() {
         Headless.Run run = Headless.run(Fakes.animation("flood", (t, c) -> t.at(0, s ->
-                t.fx().burst(c.anchor(), net.minecraft.server.v1_8_R3.EnumParticle.FLAME, FxBudget.particlesPerScene() + 1, 0F, 0F))), context, 10);
+                t.fx().burst(c.anchor(), EnumParticle.FLAME, FxBudget.particlesPerScene() + 1, 0F, 0F))), context, 10);
         assertTrue(run.stats().droppedParticles() > 0);
     }
 }

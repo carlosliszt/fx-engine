@@ -8,23 +8,19 @@ import io.github.carlosliszt.fx.FxEngine;
 import io.github.carlosliszt.fx.FxStats;
 import io.github.carlosliszt.fx.Scene;
 import io.github.carlosliszt.fx.backend.RecordingBackend;
-import net.minecraft.server.v1_8_R3.BlockPosition;
-import net.minecraft.server.v1_8_R3.WorldData;
-import net.minecraft.server.v1_8_R3.WorldProviderNormal;
+import net.minecraft.server.v1_8_R3.DispenserRegistry;
 import net.minecraft.server.v1_8_R3.WorldServer;
-import net.minecraft.server.v1_8_R3.WorldSettings;
-import net.minecraft.server.v1_8_R3.WorldType;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.block.Biome;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.spigotmc.SpigotWorldConfig;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -32,6 +28,8 @@ import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.IntConsumer;
 
@@ -65,7 +63,7 @@ public final class Headless {
             backend = new RecordingBackend();
             if (Bukkit.getServer() == null) Bukkit.setServer(HeadlessServer.create());
             // Registros de blocos e itens do NMS (o que o servidor faz ao ligar); sem isso, o WorldServer nem carrega.
-            net.minecraft.server.v1_8_R3.DispenserRegistry.c();
+            DispenserRegistry.c();
         }
         backend.clear();
         FxEngine.useBackend(backend);
@@ -136,17 +134,7 @@ public final class Headless {
     public static World world() {
         try {
             HeadlessWorld world = (HeadlessWorld) allocate(HeadlessWorld.class);
-            WorldServer handle = (WorldServer) allocate(HeadlessHandle.class);
-            handle.worldData = new WorldData(new WorldSettings(1, WorldSettings.EnumGamemode.ADVENTURE,
-                    false, false, WorldType.NORMAL), "headless");
-            set(net.minecraft.server.v1_8_R3.World.class, handle, "worldProvider", allocate(WorldProviderNormal.class));
-            set(net.minecraft.server.v1_8_R3.World.class, handle, "spigotConfig", allocate(SpigotWorldConfig.class));
-            set(net.minecraft.server.v1_8_R3.World.class, handle, "random", new java.util.Random(1));
-            // Entidades NMS pedem o pedaço ao mudar de lugar (só para carregá-lo): todo pedaço "está carregado".
-            set(net.minecraft.server.v1_8_R3.World.class, handle, "chunkProvider", Proxy.newProxyInstance(Headless.class.getClassLoader(),
-                    new Class<?>[]{net.minecraft.server.v1_8_R3.IChunkProvider.class}, (proxy, method, args) ->
-                            method.getName().equals("isChunkLoaded") ? Boolean.TRUE : defaultValue(method)));
-            world.handle = handle;
+            world.handle = HeadlessWorldServer.create();
             world.players = List.of();
             world.id = UUID.randomUUID();
             return world;
@@ -290,37 +278,11 @@ public final class Headless {
         }
     }
 
-    /**
-     * O {@code WorldServer} por trás do mundo: responde o tipo de bloco pelo mesmo chão do {@link HeadlessWorld}.
-     */
-    static final class HeadlessHandle extends WorldServer {
-
-        private HeadlessHandle() {
-            super(null, null, null, 0, null, null, null);
-        }
-
-        @Override
-        public BlockPosition getSpawn() {
-            return new BlockPosition(0, GROUND + 1, 0);
-        }
-
-        @Override
-        public net.minecraft.server.v1_8_R3.IBlockData getType(net.minecraft.server.v1_8_R3.BlockPosition position) {
-            return net.minecraft.server.v1_8_R3.Block.getById(typeAt(position.getX(), position.getY(), position.getZ()).getId()).getBlockData();
-        }
-
-        @Override
-        public net.minecraft.server.v1_8_R3.IBlockData getType(net.minecraft.server.v1_8_R3.BlockPosition position, boolean load) {
-            return getType(position);
-        }
-    }
-
-    @SuppressWarnings("deprecation")
     private static boolean onIsland(int x, int z) {
         return Math.abs(x) <= ISLAND && Math.abs(z) <= ISLAND;
     }
 
-    private static Material typeAt(int x, int y, int z) {
+    static Material typeAt(int x, int y, int z) {
         if (y > GROUND || y <= GROUND - DEPTH || !onIsland(x, z)) return Material.AIR;
         return y == GROUND ? Material.GRASS : Material.STONE;
     }
@@ -353,7 +315,7 @@ public final class Headless {
             case "isLiquid" -> false;
             case "getLightLevel", "getLightFromSky" -> (byte) 15;
             case "getLightFromBlocks" -> (byte) 0;
-            case "getBiome" -> org.bukkit.block.Biome.PLAINS;
+            case "getBiome" -> Biome.PLAINS;
             case "hashCode" -> ((x * 31) + y) * 31 + z;
             case "equals" -> args[0] instanceof Block other && other.getWorld() == world && other.getX() == x
                     && other.getY() == y && other.getZ() == z;
@@ -385,8 +347,8 @@ public final class Headless {
     static Object defaultValue(Method method) {
         Class<?> type = method.getReturnType();
         if (type == List.class || type == Collection.class) return List.of();
-        if (type == java.util.Set.class) return java.util.Set.of();
-        if (type == java.util.Map.class) return java.util.Map.of();
+        if (type == Set.class) return Set.of();
+        if (type == Map.class) return Map.of();
         if (!type.isPrimitive()) return null;
         if (type == boolean.class) return false;
         if (type == void.class) return null;
@@ -411,7 +373,7 @@ public final class Headless {
         }
     }
 
-    private static Object allocate(Class<?> type) throws ReflectiveOperationException {
+    static Object allocate(Class<?> type) throws ReflectiveOperationException {
         Field field = Class.forName("sun.misc.Unsafe").getDeclaredField("theUnsafe");
         field.setAccessible(true);
         Object unsafe = field.get(null);

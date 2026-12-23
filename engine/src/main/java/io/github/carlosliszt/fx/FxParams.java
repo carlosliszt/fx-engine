@@ -10,6 +10,7 @@ import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Valores ajustáveis de um efeito, lidos do {@code fx.yml}. Todo valor tem um padrão no código; se ainda não
@@ -50,10 +51,6 @@ public final class FxParams {
     public String text(String key, String fallback) {
         ensure(key, fallback);
         return section.getString(key, fallback);
-    }
-
-    public java.awt.Color color(String key, java.awt.Color fallback) {
-        return FxColors.awt(color(key, FxColors.bukkit(fallback)));
     }
 
     public Color color(String key, Color fallback) {
@@ -108,7 +105,7 @@ public final class FxParams {
             throw new IllegalArgumentException("esperava um número, veio \"" + value + "\"");
         }
         if (current instanceof Boolean) {
-            String lower = value.toLowerCase(java.util.Locale.ROOT);
+            String lower = value.toLowerCase(Locale.ROOT);
             if (lower.equals("true") || lower.equals("sim")) return true;
             if (lower.equals("false") || lower.equals("nao") || lower.equals("não")) return false;
             throw new IllegalArgumentException("esperava true ou false, veio \"" + value + "\"");
@@ -117,7 +114,7 @@ public final class FxParams {
         if (text.matches("#[0-9A-Fa-f]{6}")) {
             String hex = value.startsWith("#") ? value.substring(1) : value;
             if (!hex.matches("[0-9A-Fa-f]{6}")) throw new IllegalArgumentException("esperava uma cor #RRGGBB, veio \"" + value + "\"");
-            return "#" + hex.toUpperCase(java.util.Locale.ROOT);
+            return "#" + hex.toUpperCase(Locale.ROOT);
         }
         return value;
     }

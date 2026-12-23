@@ -4,6 +4,7 @@ import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /**
  * Formas como listas de pontos relativos ao centro; somar ao centro e emitir partícula em cada um.
@@ -70,7 +71,7 @@ public final class Shapes {
      * Raio em zigue-zague de {@code from} até {@code to}: {@code segments} trechos, cada quebra desviada até
      * {@code jitter} blocos para os lados. Devolve os pontos das quebras (incluindo as pontas).
      */
-    public static List<Vector> bolt(Vector from, Vector to, int segments, double jitter, java.util.Random random) {
+    public static List<Vector> bolt(Vector from, Vector to, int segments, double jitter, Random random) {
         List<Vector> points = new ArrayList<>(segments + 1);
         Vector step = to.clone().subtract(from).multiply(1D / Math.max(1, segments));
         points.add(from.clone());

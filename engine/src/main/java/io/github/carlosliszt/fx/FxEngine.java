@@ -26,6 +26,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.logging.Level;
 
@@ -44,7 +45,7 @@ public final class FxEngine implements Listener {
     /**
      * Quem recebe os erros dos efeitos além do log (testes que precisam falhar quando um efeito quebra).
      */
-    private static java.util.function.Consumer<Throwable> errorListener;
+    private static Consumer<Throwable> errorListener;
 
     private final List<Scene> scenes = new ArrayList<>();
     private BukkitTask task;
@@ -78,7 +79,7 @@ public final class FxEngine implements Listener {
     /**
      * Também entrega cada erro de efeito para {@code listener} ({@code null} desliga). Para testes.
      */
-    public static void onError(java.util.function.Consumer<Throwable> listener) {
+    public static void onError(Consumer<Throwable> listener) {
         errorListener = listener;
     }
 

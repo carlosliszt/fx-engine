@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import io.github.carlosliszt.fx.render.Effects;
 import io.github.carlosliszt.fx.render.FakeBlocks;
 import io.github.carlosliszt.fx.FxContext;
+import io.github.carlosliszt.fx.FxParams;
 import io.github.carlosliszt.fx.Scene;
 import io.github.carlosliszt.fx.actor.Actor;
 import io.github.carlosliszt.fx.math.Ease;
@@ -136,7 +137,7 @@ public final class Timeline {
     /**
      * Valores ajustáveis deste efeito no {@code fx.yml}.
      */
-    public io.github.carlosliszt.fx.FxParams params() {
+    public FxParams params() {
         return scene.params();
     }
 

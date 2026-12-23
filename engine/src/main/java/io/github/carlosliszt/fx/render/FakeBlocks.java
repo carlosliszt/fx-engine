@@ -3,13 +3,19 @@ package io.github.carlosliszt.fx.render;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 
+import io.github.carlosliszt.fx.FxEngine;
+import io.github.carlosliszt.fx.actor.Actor;
+import net.minecraft.server.v1_8_R3.Chunk;
 import net.minecraft.server.v1_8_R3.ChunkCoordIntPair;
+import net.minecraft.server.v1_8_R3.ChunkSection;
 import net.minecraft.server.v1_8_R3.IBlockData;
 import net.minecraft.server.v1_8_R3.PacketPlayOutMapChunk;
 import net.minecraft.server.v1_8_R3.PacketPlayOutMultiBlockChange;
+import net.minecraft.server.v1_8_R3.TileEntity;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.craftbukkit.v1_8_R3.CraftChunk;
 import org.bukkit.entity.Player;
 
 import java.lang.reflect.Field;
@@ -21,7 +27,7 @@ import java.util.function.Supplier;
  * ice age...): the world itself is never modified and everything can be reverted by sending the real blocks.
  */
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
-public final class FakeBlocks implements io.github.carlosliszt.fx.actor.Actor {
+public final class FakeBlocks implements Actor {
 
     private static final Field CHUNK_FIELD;
     private static final Field CHANGES_FIELD;
@@ -206,14 +212,14 @@ public final class FakeBlocks implements io.github.carlosliszt.fx.actor.Actor {
             }
             List<Object> packets = new ArrayList<>();
             packets.add(packet);
-            net.minecraft.server.v1_8_R3.Chunk chunk = ((org.bukkit.craftbukkit.v1_8_R3.CraftChunk) world.getChunkAt(chunkX, chunkZ)).getHandle();
-            for (net.minecraft.server.v1_8_R3.TileEntity tile : chunk.getTileEntities().values()) {
+            Chunk chunk = ((CraftChunk) world.getChunkAt(chunkX, chunkZ)).getHandle();
+            for (TileEntity tile : chunk.getTileEntities().values()) {
                 if ((mask & (1 << (tile.getPosition().getY() >> 4))) == 0) continue;
                 Object update = tile.getUpdatePacket();
                 if (update != null) packets.add(update);
             }
             for (Player player : viewers) {
-                for (Object each : packets) io.github.carlosliszt.fx.FxEngine.backend().send(player, each);
+                for (Object each : packets) FxEngine.backend().send(player, each);
             }
         }
         flush();
@@ -239,7 +245,7 @@ public final class FakeBlocks implements io.github.carlosliszt.fx.actor.Actor {
                 leftover.put(chunk.getKey(), chunk.getValue());
                 continue;
             }
-            for (Player player : viewers) io.github.carlosliszt.fx.FxEngine.backend().send(player, packet);
+            for (Player player : viewers) FxEngine.backend().send(player, packet);
         }
         pending.clear();
         // O que não deu para montar como fatia vai bloco a bloco.
@@ -264,8 +270,8 @@ public final class FakeBlocks implements io.github.carlosliszt.fx.actor.Actor {
      */
     private Object sectionPacket(int chunkX, int chunkZ, int mask) {
         try {
-            net.minecraft.server.v1_8_R3.Chunk chunk = ((org.bukkit.craftbukkit.v1_8_R3.CraftChunk) world.getChunkAt(chunkX, chunkZ)).getHandle();
-            net.minecraft.server.v1_8_R3.ChunkSection[] sections = chunk.getSections();
+            Chunk chunk = ((CraftChunk) world.getChunkAt(chunkX, chunkZ)).getHandle();
+            ChunkSection[] sections = chunk.getSections();
             boolean sky = world.getEnvironment() == World.Environment.NORMAL;
 
             int existing = 0;
@@ -274,8 +280,8 @@ public final class FakeBlocks implements io.github.carlosliszt.fx.actor.Actor {
             }
             byte[] real = new byte[0];
             if (existing != 0) {
-                net.minecraft.server.v1_8_R3.PacketPlayOutMapChunk.ChunkMap map =
-                        net.minecraft.server.v1_8_R3.PacketPlayOutMapChunk.a(chunk, false, sky, existing);
+                PacketPlayOutMapChunk.ChunkMap map =
+                        PacketPlayOutMapChunk.a(chunk, false, sky, existing);
                 if (map.b != existing) return null;
                 real = map.a;
             }
@@ -384,7 +390,7 @@ public final class FakeBlocks implements io.github.carlosliszt.fx.actor.Actor {
         for (Player player : audience.get()) {
             if (player.isOnline() && player.getWorld() == world) {
                 for (PacketPlayOutMultiBlockChange packet : packets) {
-                    io.github.carlosliszt.fx.FxEngine.backend().send(player, packet);
+                    FxEngine.backend().send(player, packet);
                 }
             }
         }

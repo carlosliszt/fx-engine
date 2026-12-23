@@ -1,6 +1,7 @@
 package io.github.carlosliszt.fxexample.effect;
 
 import io.github.carlosliszt.fx.FxAnimation;
+import io.github.carlosliszt.fx.FxColors;
 import io.github.carlosliszt.fx.FxContext;
 import io.github.carlosliszt.fx.math.Ease;
 import io.github.carlosliszt.fx.math.Shapes;
@@ -26,8 +27,8 @@ public final class HelixEffect implements FxAnimation {
     public void build(Timeline t, FxContext c) {
         double radius = t.params().num("radius", 1.2), height = t.params().num("height", 4);
         int riseTicks = Math.max(1, t.params().integer("rise-ticks", 40));
-        Color first = t.fx().color("first-color", new java.awt.Color(0xF5D033));
-        Color second = t.fx().color("second-color", new java.awt.Color(0xC41E1E));
+        Color first = t.fx().color("first-color", FxColors.rgb(0xF5D033));
+        Color second = t.fx().color("second-color", FxColors.rgb(0xC41E1E));
         Location base = c.anchor();
         List<Vector> points = Shapes.helix(radius, height, 3, 120);
 

@@ -9,6 +9,7 @@ import org.bukkit.entity.Player;
 
 import java.lang.reflect.Proxy;
 import java.util.List;
+import java.util.Set;
 import java.util.function.BiConsumer;
 
 /**
@@ -69,8 +70,8 @@ final class Fakes {
             }
 
             @Override
-            public java.util.Set<String> signals() {
-                return java.util.Set.of(signals);
+            public Set<String> signals() {
+                return Set.of(signals);
             }
         };
     }

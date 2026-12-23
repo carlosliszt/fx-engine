@@ -8,6 +8,7 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -68,7 +69,7 @@ class ConfigTest {
         params.bool("shake", true);
         params.color("fire", Color.RED);
 
-        assertEquals(java.util.List.of("height", "fall-ticks", "shake", "fire"), params.keys());
+        assertEquals(List.of("height", "fall-ticks", "shake", "fire"), params.keys());
 
         params.set("height", "30,5");
         params.set("fall-ticks", "12");
