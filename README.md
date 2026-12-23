@@ -114,6 +114,12 @@ Depois:
 | `meteor` | Modelo de blocos, blocos falsos que voltam ao normal e sinal de impacto |
 | `relics` | Itens e holograma falsos, e partículas com física |
 
+<p align="center">
+  <img src="docs/helix.gif" width="560" alt="Comando /fx play helix: duas hélices sobem e viram anéis"><br><br>
+  <img src="docs/meteor.gif" width="560" alt="Comando /fx play meteor: um meteoro cai e abre uma cratera"><br><br>
+  <img src="docs/relics.gif" width="560" alt="Comando /fx play relics: itens orbitam e viram poeira">
+</p>
+
 | Comando | O que faz |
 |---|---|
 | `/fx play <efeito>` ou `/fx loop <efeito>` | Toca no bloco para onde você olha, uma vez ou em laço |
