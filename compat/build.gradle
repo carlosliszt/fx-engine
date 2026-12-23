@@ -1,0 +1,57 @@
+// Testa a engine e o exemplo contra várias versões da API: ./gradlew :compat:compatTest
+
+// Versão da API: versão do Java
+def versions = [
+        '1.9.4' : 8, '1.10.2': 8, '1.11.2': 8, '1.12.2': 8, '1.13.2': 8, '1.14.4': 8, '1.15.2': 8, '1.16.5': 8,
+        '1.17.1': 17, '1.18.2': 17, '1.19.4': 17, '1.20.1': 17, '1.20.4': 17,
+        '1.20.6': 21, '1.21.4': 21, '1.21.8': 21, '1.21.11': 21,
+        '26.1'  : 25, '26.4.1': 25,
+]
+
+dependencies {
+    compileOnly 'org.spigotmc:spigot-api:1.9.4-R0.1-SNAPSHOT'
+    implementation project(':engine')
+    implementation project(path: ':example', configuration: 'plain')
+    implementation 'org.ow2.asm:asm:9.9'
+}
+
+targetJava8(sourceSets.main)
+
+def compatTest = tasks.register('compatTest') {
+    group = 'verification'
+    description = 'Confere a engine contra a API de várias versões do servidor.'
+}
+
+def linkArguments = []
+versions.each { version, java ->
+    def id = version.replace('.', '_')
+    def api = configurations.create("api$id") { transitive = true }
+    dependencies.add(api.name, "org.spigotmc:spigot-api:${version}-R0.1-SNAPSHOT")
+    linkArguments << [version, api]
+
+    def run = tasks.register("run$id", JavaExec) {
+        group = 'verification'
+        description = "Roda os efeitos com a API da $version."
+        classpath = sourceSets.main.runtimeClasspath + api
+        mainClass = 'io.github.carlosliszt.fxcompat.RunCheck'
+        args version
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(java) }
+        jvmArgs '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8'
+    }
+    compatTest.configure { dependsOn run }
+}
+
+def link = tasks.register('link', JavaExec) {
+    group = 'verification'
+    description = 'Confere se cada classe, método e campo do Bukkit usado existe em cada versão.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'io.github.carlosliszt.fxcompat.LinkCheck'
+    dependsOn ':engine:jar', ':example:plainJar'
+    args project(':engine').tasks.named('jar').get().archiveFile.get().asFile
+    args project(':example').tasks.named('plainJar').get().archiveFile.get().asFile
+    linkArguments.each { version, api ->
+        argumentProviders.add({ [version, api.files.find { it.name.startsWith('spigot-api') }.path] } as CommandLineArgumentProvider)
+        inputs.files api
+    }
+}
+compatTest.configure { dependsOn link }

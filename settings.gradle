@@ -2,3 +2,4 @@ rootProject.name = 'fx-engine'
 
 include 'engine'
 include 'example'
+include 'compat'
