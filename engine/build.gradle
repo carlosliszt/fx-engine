@@ -1,0 +1,33 @@
+plugins {
+    id 'java-library'
+    // Mundo e jogador sem servidor, para quem quiser testar os próprios efeitos.
+    id 'java-test-fixtures'
+    id 'maven-publish'
+}
+
+base {
+    archivesName = 'fx-engine'
+}
+
+java {
+    withSourcesJar()
+}
+
+dependencies {
+    compileOnly(spigot) { transitive = false }
+    testImplementation(spigot) { transitive = false }
+    testFixturesImplementation(spigot) { transitive = false }
+
+    def lombok = 'org.projectlombok:lombok:1.18.32'
+    compileOnly lombok
+    annotationProcessor lombok
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            artifactId = 'fx-engine'
+            from components.java
+        }
+    }
+}

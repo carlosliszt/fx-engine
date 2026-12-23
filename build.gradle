@@ -1,0 +1,40 @@
+subprojects {
+    apply plugin: 'java'
+
+    group = 'io.github.carlosliszt'
+    version = '1.0.0'
+
+    ext.spigot = 'org.spigotmc:spigot:1.8.8-R0.1-SNAPSHOT'
+
+    repositories {
+        // O servidor do Spigot 1.8.8 (com o NMS) só existe no repositório local, gerado pelo BuildTools.
+        mavenLocal {
+            content { includeGroup 'org.spigotmc' }
+        }
+        mavenCentral()
+    }
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    dependencies {
+        testImplementation platform('org.junit:junit-bom:5.10.2')
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+
+    // O NMS grava logs/ na pasta de trabalho: os testes rodam dentro de build/.
+    tasks.named('test') {
+        useJUnitPlatform()
+        def runDir = layout.buildDirectory.dir('test-run')
+        workingDir = runDir.get().asFile
+        jvmArgs '-Dfile.encoding=UTF-8'
+        doFirst { runDir.get().asFile.mkdirs() }
+    }
+}

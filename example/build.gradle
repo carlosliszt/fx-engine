@@ -1,0 +1,24 @@
+base {
+    archivesName = 'fx-example'
+}
+
+dependencies {
+    implementation project(':engine')
+    compileOnly(spigot) { transitive = false }
+
+    testImplementation testFixtures(project(':engine'))
+    testImplementation(spigot) { transitive = false }
+}
+
+processResources {
+    def values = [version: project.version]
+    inputs.properties values
+    filesMatching('plugin.yml') { expand values }
+}
+
+// A engine é uma biblioteca, não um plugin: entra no JAR do plugin que a usa.
+jar {
+    dependsOn ':engine:jar'
+    from { configurations.runtimeClasspath.collect { zipTree(it) } }
+    exclude 'META-INF/MANIFEST.MF'
+}
