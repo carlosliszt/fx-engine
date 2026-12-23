@@ -11,7 +11,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Collection;
 
 /**
- * Item flutuante que não pode ser pego.
+ * Floating item that can't be picked up.
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class ItemActor implements Actor {

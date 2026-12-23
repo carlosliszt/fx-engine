@@ -89,7 +89,7 @@ final class LegacySections {
     }
 
     /**
-     * Seções sem blocos vão vazias, com luz do céu. {@code null} se o formato for desconhecido.
+     * Sections without blocks are sent empty, with sky light. {@code null} if the format is unknown.
      */
     private static Object sectionPacket(World world, Chunk chunk, int chunkX, int chunkZ, int mask, Map<Long, Object> fakes)
             throws IllegalAccessException {
@@ -127,7 +127,7 @@ final class LegacySections {
             index++;
         }
 
-        // 2 bytes por bloco (id << 4 | dado), na ordem y, z, x.
+        // 2 bytes per block (id << 4 | data), in y, z, x order.
         if (fakes != null) {
             int[] slot = new int[16];
             for (int section = 0, at = 0; section < 16; section++) {

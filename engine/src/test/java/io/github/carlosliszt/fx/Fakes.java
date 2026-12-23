@@ -13,7 +13,7 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 
 /**
- * Mundo e jogador simulados.
+ * Simulated world and player.
  */
 final class Fakes {
 
@@ -32,7 +32,7 @@ final class Fakes {
     }
 
     /**
-     * O Player da 1.8.8 não aceita proxy: tem dois {@code getLastDamage()} com retornos diferentes.
+     * The 1.8.8 Player can't be proxied: it has two {@code getLastDamage()} with different return types.
      */
     static Player player(World world, Location at) {
         FxBackend chosen = FxEngine.backend();
@@ -73,7 +73,7 @@ final class Fakes {
     }
 
     /**
-     * Devolve quantos ticks a cena levou.
+     * Returns how many ticks the scene took.
      */
     static int runToEnd(Scene scene, int limit) {
         int ticks = 0;

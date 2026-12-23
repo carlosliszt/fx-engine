@@ -12,7 +12,7 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 /**
- * Entidade real, protegida por {@link EntityGuard}. É recriada com o mesmo estado se o chunk for descarregado.
+ * Real entity, protected by {@link EntityGuard}. Spawned again with the same state if its chunk is unloaded.
  */
 abstract class ModernEntity<E extends Entity> implements FakeEntity {
 
@@ -26,7 +26,7 @@ abstract class ModernEntity<E extends Entity> implements FakeEntity {
     private E entity;
     private boolean removed;
     /**
-     * Criação cancelada por outro plugin; só tenta de novo para um novo jogador.
+     * Spawn cancelled by another plugin; only retried for a new player.
      */
     private boolean refused;
 
@@ -47,7 +47,7 @@ abstract class ModernEntity<E extends Entity> implements FakeEntity {
     }
 
     /**
-     * Recria a entidade se necessário; {@code null} se não for possível.
+     * Spawns the entity again if needed; {@code null} if that isn't possible.
      */
     final E current() {
         if (alive()) return entity;
@@ -84,7 +84,7 @@ abstract class ModernEntity<E extends Entity> implements FakeEntity {
     }
 
     /**
-     * Remove do mundo sem encerrar o ator.
+     * Removes it from the world without ending the actor.
      */
     final void unload() {
         if (entity != null) {

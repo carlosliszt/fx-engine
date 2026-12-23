@@ -99,7 +99,7 @@ class ApiTest {
         assertEquals(anchor, context.feet());
         assertEquals(65.62, context.eye().getY(), 1e-9);
         assertEquals(65.2, context.chest().getY(), 1e-9);
-        // Yaw 90 olha para -x: a mão fica à frente (x menor) e à direita (z menor).
+        // Yaw 90 faces -x: the hand is in front (smaller x) and to the right (smaller z).
         Location hand = context.hand();
         assertEquals(-0.8, hand.getX(), 1e-9);
         assertEquals(-0.35, hand.getZ(), 1e-9);

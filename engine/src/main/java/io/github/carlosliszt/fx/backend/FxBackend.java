@@ -5,7 +5,7 @@ import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
 /**
- * Envio de sons e, na 1.8, de pacotes.
+ * Sends sounds and, on 1.8, packets.
  */
 public interface FxBackend {
 

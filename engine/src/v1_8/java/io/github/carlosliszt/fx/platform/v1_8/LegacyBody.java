@@ -35,15 +35,15 @@ import java.util.UUID;
 
 final class LegacyBody extends LegacyEntity<EntityPlayer> implements FakeBody {
 
-    /** Na ordem do pacote. */
+    /** In packet order. */
     private final ItemStack[] equipment = new ItemStack[5];
     private Location location;
     /**
-     * Posição da cama falsa.
+     * Position of the fake bed.
      */
     private BlockPosition sleepBed;
     /**
-     * {@code null} se o corpo estiver em pé.
+     * {@code null} if the body is standing.
      */
     private EnumDirection facing;
 
@@ -51,7 +51,7 @@ final class LegacyBody extends LegacyEntity<EntityPlayer> implements FakeBody {
         super(create(location, victim));
         this.location = location.clone();
         place(location, 0F);
-        // Todas as camadas da skin.
+        // All skin layers.
         handle.getDataWatcher().watch(10, (byte) 0x7F);
 
         for (int i = 0; i < armor.length && i < 4; i++) equipment[i + 1] = item(armor[i]);
@@ -103,7 +103,7 @@ final class LegacyBody extends LegacyEntity<EntityPlayer> implements FakeBody {
     @Override
     public void move(Collection<Player> viewers, Location target) {
         location = target.clone();
-        // Compensa o deslocamento de 1,8 bloco que o cliente aplica em quem dorme.
+        // Makes up for the 1.8 block offset the client applies to sleeping players.
         double dx = facing == null ? 0 : facing.getAdjacentX() * 1.8, dz = facing == null ? 0 : facing.getAdjacentZ() * 1.8;
         super.move(viewers, target.clone().add(dx, 0, dz));
     }
@@ -125,14 +125,14 @@ final class LegacyBody extends LegacyEntity<EntityPlayer> implements FakeBody {
 
     @Override
     public void fall(Collection<Player> viewers) {
-        // O equipamento não acompanha a animação.
+        // The equipment doesn't follow the animation.
         for (int slot = 0; slot < equipment.length; slot++) equip(viewers, slot, null);
         Packets.send(viewers, new PacketPlayOutEntityStatus(handle, (byte) 3));
     }
 
     /**
-     * O cliente só deita jogadores sobre uma cama. Ela é enviada em y = 0 e precisa ficar até o corpo ser
-     * removido.
+     * The client only lays players down on a bed. It is sent at y = 0 and has to stay until the body is
+     * removed.
      */
     @Override
     public void sleep(Collection<Player> viewers) {

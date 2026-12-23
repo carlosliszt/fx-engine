@@ -15,18 +15,18 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Modelo de cabeças em armor stands, que gira em torno do centro.
+ * Model made of heads on armor stands, rotating around its center.
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class HeadModel implements Actor, Persistent {
 
     /**
-     * Altura da cabeça em relação aos pés do armor stand.
+     * Height of the head above the armor stand's feet.
      */
     private static final double HEAD_HEIGHT = 1.7;
 
     /**
-     * Tamanho de um bloco usado como capacete.
+     * Size of a block worn as a helmet.
      */
     public static final double CUBE = 0.625;
 
@@ -38,10 +38,10 @@ public final class HeadModel implements Actor, Persistent {
     private boolean removed;
 
     /**
-     * @param anchor  onde o efeito acontece: define quem vê o modelo.
-     * @param center  posição inicial do centro do modelo.
-     * @param head    o que cada armor stand leva na cabeça: uma cabeça com textura ou um bloco.
-     * @param offsets posição de cada cabeça (x, y, z) em relação ao centro.
+     * @param anchor  where the effect happens: defines who sees the model.
+     * @param center  initial position of the model's center.
+     * @param head    what each armor stand wears: a textured head or a block.
+     * @param offsets position of each head (x, y, z) relative to the center.
      */
     static HeadModel spawn(Effects effects, Location anchor, Location center, ItemStack head, double[][] offsets) {
         List<FakeStand> stands = new ArrayList<>(offsets.length);

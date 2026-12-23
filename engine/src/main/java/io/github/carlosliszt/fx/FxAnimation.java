@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.Set;
 
 /**
- * Um efeito. {@link #build} monta a linha do tempo a cada execução.
+ * An effect. {@link #build} sets up the timeline on every run.
  *
  * <pre>{@code
  * public void build(Timeline t, FxContext c) {
@@ -18,14 +18,14 @@ import java.util.Set;
 public interface FxAnimation {
 
     /**
-     * Id do efeito, como {@code "meteor"}.
+     * Effect id, such as {@code "meteor"}.
      */
     String id();
 
     void build(Timeline timeline, FxContext context);
 
     /**
-     * Sinais que o efeito dispara. Os que faltarem são disparados quando a cena termina.
+     * Signals fired by the effect. Any still pending are fired when the scene ends.
      */
     default Set<String> signals() {
         return Collections.emptySet();

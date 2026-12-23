@@ -26,9 +26,9 @@ final class LegacyMob extends LegacyEntity<EntityLiving> {
         if (!(created instanceof EntityLiving living)) return null;
         LegacyMob mob = new LegacyMob(living);
         mob.place(location, location.getPitch());
-        living.aK = location.getYaw(); // cabeça
-        living.aI = location.getYaw(); // corpo
-        living.b(true); // silenciosa
+        living.aK = location.getYaw(); // head
+        living.aI = location.getYaw(); // body
+        living.b(true); // silent
         return mob;
     }
 

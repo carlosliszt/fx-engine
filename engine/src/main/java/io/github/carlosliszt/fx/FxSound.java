@@ -3,11 +3,11 @@ package io.github.carlosliszt.fx;
 import com.github.bsideup.jabel.Desugar;
 
 /**
- * Som com as chaves da 1.8, da 1.9 e da 1.13.
+ * Sound with its 1.8, 1.9 and 1.13 keys.
  *
- * @param modern chave a partir da 1.13 ({@code block.note_block.pling})
- * @param middle chave da 1.9 à 1.12 ({@code block.note.pling})
- * @param legacy chave do 1.8 ({@code note.pling})
+ * @param modern key since 1.13 ({@code block.note_block.pling})
+ * @param middle key from 1.9 to 1.12 ({@code block.note.pling})
+ * @param legacy 1.8 key ({@code note.pling})
  */
 @Desugar
 public record FxSound(String modern, String middle, String legacy) {
@@ -37,7 +37,7 @@ public record FxSound(String modern, String middle, String legacy) {
     }
 
     /**
-     * Som de resource pack.
+     * Resource pack sound.
      */
     public static FxSound of(String key) {
         return new FxSound(key, key, key);

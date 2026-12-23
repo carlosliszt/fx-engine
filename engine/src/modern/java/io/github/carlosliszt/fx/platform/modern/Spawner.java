@@ -9,7 +9,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.function.Consumer;
 
 /**
- * Cria entidades já configuradas quando a versão permite.
+ * Spawns entities already configured when the version allows it.
  */
 final class Spawner {
 

@@ -6,7 +6,7 @@ public final class Platforms {
     }
 
     public static Platform detect() {
-        // Carrega só a classe da versão em uso.
+        // Only loads the class for the running version.
         String here = Platforms.class.getPackage().getName();
         if (exists("net.minecraft.server.v1_8_R3.MinecraftServer")) return create(here + ".v1_8.LegacyPlatform");
         if (exists("org.bukkit.Particle")) return create(here + ".modern.ModernPlatform");

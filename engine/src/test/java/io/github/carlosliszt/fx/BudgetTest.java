@@ -66,7 +66,7 @@ class BudgetTest {
         })));
         scene.update();
 
-        // 30 + 30 passa do teto de 50: a segunda rajada inteira é cortada.
+        // 30 + 30 exceeds the limit of 50: the whole second burst is dropped.
         assertEquals(1, backend.packets(PacketPlayOutWorldParticles.class));
         assertEquals(30, scene.stats().dropped());
     }
@@ -92,7 +92,7 @@ class BudgetTest {
         second.update();
         third.update();
 
-        // Teto por jogador é 80 no mesmo tick: a terceira cena fica sem.
+        // The per-player limit is 80 in the same tick: the third scene gets none.
         assertEquals(80, backend.packets(PacketPlayOutWorldParticles.class));
         assertEquals(40, third.stats().dropped());
     }

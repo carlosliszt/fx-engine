@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Texto flutuante. A posição é a da primeira linha.
+ * Floating text. Its position is that of the first line.
  */
 public final class Hologram implements Actor, Persistent {
 
@@ -25,7 +25,7 @@ public final class Hologram implements Actor, Persistent {
     }
 
     static Hologram spawn(Effects effects, Location location, String... text) {
-        // Effects.hologram já contou as linhas no orçamento.
+        // Effects.hologram already counted the lines in the budget.
         Hologram hologram = new Hologram(location);
         for (int i = 0; i < Math.max(1, text.length); i++) {
             StandActor line = StandActor.spawn(effects, hologram.lineAt(i));

@@ -16,13 +16,13 @@ import java.util.Arrays;
 import java.util.Collection;
 
 /**
- * Modelo de um jogador morto, com a skin e o equipamento dele.
+ * Model of a dead player, with their skin and equipment.
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Corpse implements Actor {
 
     /**
-     * Distância entre os pés e a cabeça com o corpo deitado.
+     * Distance between the feet and the head when lying down.
      */
     public static final double SLEEPING_HEAD_DISTANCE = 1.55;
 
@@ -32,19 +32,19 @@ public final class Corpse implements Actor {
     private Location location;
     private boolean removed;
     /**
-     * Direção da cabeça ao dormir; {@code null} se estiver em pé.
+     * Direction of the head while sleeping; {@code null} when standing.
      */
     private int[] headSide;
 
     /**
-     * Sem armadura, usa couro na cor informada.
+     * Without armor, wears leather in the given color.
      */
     static Corpse spawn(Effects effects, FxVictim victim, Location location, Color teamColor) {
         FakeBody body = effects.platform().body(location, victim, armor(victim, teamColor));
         Corpse corpse = new Corpse(effects, effects.audience(location), body);
         corpse.location = location.clone();
         body.show(corpse.viewers);
-        // O cliente precisa carregar a skin antes.
+        // The client has to load the skin first.
         effects.later(20, () -> {
             if (!corpse.removed) body.unlist(corpse.viewers);
         });
@@ -103,18 +103,18 @@ public final class Corpse implements Actor {
     }
 
     /**
-     * A cabeça fica para o lado que o corpo olhava.
+     * The head points to where the body was facing.
      */
     public void sleep() {
         if (removed) return;
         body.sleep(viewers);
         headSide = switch ((int) Math.floor(location.getYaw() / 90 + 0.5) & 3) {
-            case 0 -> new int[]{0, 1};   // sul
-            case 1 -> new int[]{-1, 0};  // oeste
-            case 2 -> new int[]{0, -1};  // norte
-            default -> new int[]{1, 0};  // leste
+            case 0 -> new int[]{0, 1};   // south
+            case 1 -> new int[]{-1, 0};  // west
+            case 2 -> new int[]{0, -1};  // north
+            default -> new int[]{1, 0};  // east
         };
-        // Repete porque o cliente pode ainda estar deitando o corpo.
+        // Sent again because the client may still be laying the body down.
         effects.later(2, () -> moveTo(location));
     }
 

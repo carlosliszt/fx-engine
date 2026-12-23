@@ -21,7 +21,7 @@ import org.bukkit.event.world.ChunkUnloadEvent;
 import java.util.Arrays;
 
 /**
- * Impede que jogadores, funis e dano afetem as entidades dos efeitos.
+ * Keeps players, hoppers and damage from affecting effect entities.
  */
 final class EntityGuard implements Listener {
 

@@ -4,11 +4,11 @@ import com.github.bsideup.jabel.Desugar;
 import org.bukkit.Material;
 
 /**
- * Bloco falso, por {@link Material} ou pelo id numérico da 1.8.
+ * Fake block, by {@link Material} or by its numeric 1.8 id.
  *
- * @param material tipo do bloco; {@code null} quando veio por id
- * @param id       id numérico; só vale sem {@code material}
- * @param data     dado do bloco como no 1.8 (cor, direção...); 0 é o estado padrão
+ * @param material block type; {@code null} when created by id
+ * @param id       numeric id; only used without {@code material}
+ * @param data     1.8 block data (color, direction...); 0 is the default state
  */
 @Desugar
 public record FxBlock(Material material, int id, int data) {
@@ -26,7 +26,7 @@ public record FxBlock(Material material, int id, int data) {
     }
 
     /**
-     * Dado usado por {@link FxParticle#BLOCK_CRACK} e {@link FxParticle#BLOCK_DUST}.
+     * Data for {@link FxParticle#BLOCK_CRACK} and {@link FxParticle#BLOCK_DUST}.
      */
     public int particleData() {
         if (material != null) throw new IllegalStateException("particleData() precisa de um bloco criado por FxBlock.legacy");

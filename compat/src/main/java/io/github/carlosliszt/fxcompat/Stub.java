@@ -12,7 +12,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Substitui o {@code Proxy}: até a 1.11, Player tem dois métodos que só diferem no retorno.
+ * Replaces {@code Proxy}: up to 1.11, Player has two methods that differ only in return type.
  */
 final class Stub {
 
@@ -64,7 +64,7 @@ final class Stub {
         ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
         writer.visit(Opcodes.V1_6, Opcodes.ACC_PUBLIC, name, null, "java/lang/Object", new String[]{Type.getInternalName(type)});
         writer.visitField(Opcodes.ACC_PUBLIC, "handler", HANDLER, null, null).visitEnd();
-        // Nome do campo no CraftMetaSkull.
+        // Field name in CraftMetaSkull.
         writer.visitField(Opcodes.ACC_PUBLIC, "profile", "Lcom/mojang/authlib/GameProfile;", null, null).visitEnd();
         writer.visitField(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC, "methods", "[Ljava/lang/reflect/Method;", null, null).visitEnd();
         MethodVisitor constructor = writer.visitMethod(Opcodes.ACC_PUBLIC, "<init>", "()V", null, null);

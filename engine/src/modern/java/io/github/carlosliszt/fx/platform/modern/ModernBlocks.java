@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Usa {@code BlockData} a partir da 1.13 e {@link LegacyState} antes.
+ * Uses {@code BlockData} since 1.13 and {@link LegacyState} before that.
  */
 @SuppressWarnings("deprecation")
 final class ModernBlocks {
@@ -43,7 +43,7 @@ final class ModernBlocks {
     }
 
     /**
-     * Na 1.13+, devolve o material {@code LEGACY_}.
+     * On 1.13+, returns the {@code LEGACY_} material.
      */
     static Material byId(int id) {
         if (byId == null) {

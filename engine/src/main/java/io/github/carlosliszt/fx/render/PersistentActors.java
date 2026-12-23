@@ -10,12 +10,12 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * Atores das cenas criadas com {@code Timeline.persist()}.
+ * Actors of scenes created with {@code Timeline.persist()}.
  */
 public final class PersistentActors {
 
     /**
-     * Maior que o alcance normal, para o ator não piscar na borda.
+     * Larger than the normal range, so actors don't flicker at the edge.
      */
     static final double HIDE_DISTANCE = 64;
     private static final List<Entry> ENTRIES = new ArrayList<>();
@@ -36,7 +36,7 @@ public final class PersistentActors {
     }
 
     /**
-     * Mostra os atores a quem chegou perto e esconde de quem se afastou.
+     * Shows the actors to players who came close and hides them from those who left.
      */
     public static void refresh() {
         for (Iterator<Entry> iterator = ENTRIES.iterator(); iterator.hasNext(); ) {
@@ -60,7 +60,7 @@ public final class PersistentActors {
     }
 
     /**
-     * O próximo {@link #refresh()} reenvia os atores a {@code player}.
+     * The next {@link #refresh()} sends the actors to {@code player} again.
      */
     public static void forget(Player player) {
         for (Entry entry : ENTRIES) {

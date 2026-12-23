@@ -6,7 +6,7 @@ import com.mojang.authlib.properties.Property;
 
 import java.util.UUID;
 
-/** Substituto da classe da Mojang, que só vem com o servidor. */
+/** Stand-in for the Mojang class, which only ships with the server. */
 public class GameProfile {
 
     private final Multimap<String, Property> properties = HashMultimap.create();

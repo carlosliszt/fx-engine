@@ -85,7 +85,7 @@ class VariantTest {
         assertEquals(1, sentTo(modern, PacketPlayOutSpawnEntityLiving.class));
         assertEquals(0, sentTo(legacy, PacketPlayOutSpawnEntityLiving.class));
 
-        // O jogador filtrado continua sem o stand.
+        // The filtered player still doesn't get the stand.
         PersistentActors.refresh();
         assertEquals(0, sentTo(legacy, PacketPlayOutSpawnEntityLiving.class));
         scene.stop();

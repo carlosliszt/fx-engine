@@ -9,7 +9,7 @@ import org.bukkit.plugin.Plugin;
 import java.util.Collection;
 
 /**
- * Visibilidade das entidades por jogador. Antes da 1.18 não há como escondê-las.
+ * Per-player entity visibility. Entities can't be hidden before 1.18.
  */
 final class Visibility {
 
@@ -21,14 +21,14 @@ final class Visibility {
     }
 
     /**
-     * Antes de a entidade entrar no mundo.
+     * Before the entity enters the world.
      */
     static void prepare(Entity entity) {
         if (SHOW.exists()) BY_DEFAULT.on(entity, false);
     }
 
     /**
-     * Logo depois de ela entrar no mundo.
+     * Right after it enters the world.
      */
     static void spawned(Entity entity, Collection<Player> viewers) {
         if (!SHOW.exists()) return;
@@ -50,7 +50,7 @@ final class Visibility {
     }
 
     /**
-     * Nessas versões, quem entra no servidor precisa ter as entidades privadas escondidas.
+     * In these versions, private entities have to be hidden from players who join.
      */
     static boolean hidesFromNewcomers() {
         return HIDE.exists() && !BY_DEFAULT.exists();

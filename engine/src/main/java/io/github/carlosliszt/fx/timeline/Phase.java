@@ -6,7 +6,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.Accessors;
 
 /**
- * Intervalo em ticks, com {@code end} exclusivo.
+ * Interval in ticks, with an exclusive {@code end}.
  */
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 @Accessors(fluent = true)
@@ -25,7 +25,7 @@ public final class Phase {
     }
 
     /**
-     * O nome aparece no {@code /fx stats}.
+     * The name shows up in {@code /fx stats}.
      */
     public Phase named(String name) {
         if (cue != null) cue.name = name;

@@ -37,7 +37,7 @@ import java.util.Random;
 import java.util.function.Consumer;
 
 /**
- * Implementação pela API do Bukkit, para a 1.9 em diante.
+ * Bukkit API implementation, for 1.9 and later.
  */
 public final class ModernPlatform implements Platform {
 
@@ -68,7 +68,7 @@ public final class ModernPlatform implements Platform {
 
     @Override
     public void tick() {
-        // Na 1.9, itens e blocos ignoram setGravity.
+        // On 1.9, items and blocks ignore setGravity.
         if (++ticks % (ModernEntity.GRAVITY.exists() ? KEEP_EVERY : 1) == 0) registry.keep();
     }
 
@@ -99,7 +99,7 @@ public final class ModernPlatform implements Platform {
     }
 
     /**
-     * A API só anima blocos reais.
+     * The API only animates real blocks.
      */
     @Override
     public void blockAction(Collection<Player> viewers, Location location, Material block, int action, int value) {
@@ -109,7 +109,7 @@ public final class ModernPlatform implements Platform {
     }
 
     /**
-     * Um raio real apareceria para todos.
+     * Real lightning would be visible to everyone.
      */
     @Override
     public void lightning(Collection<Player> viewers, Location location) {
@@ -138,7 +138,7 @@ public final class ModernPlatform implements Platform {
             entity.setSilent(true);
         });
         if (viewers != null) Visibility.spawned(firework, viewers);
-        // Detonar o foguete causaria dano. Ele é real: precisa ser removido mesmo se a cena parar.
+        // Detonating the rocket would deal damage. It is real: it must be removed even if the scene stops.
         Bukkit.getScheduler().runTaskLater(FxEngine.plugin(), () -> {
             if (firework.isValid()) firework.playEffect(EntityEffect.FIREWORK_EXPLODE);
             firework.remove();
@@ -147,7 +147,7 @@ public final class ModernPlatform implements Platform {
 
     @Override
     public void syncTime(Collection<Player> viewers, World world, long time) {
-        // O servidor já envia o horário a cada segundo.
+        // The server already sends the time every second.
     }
 
     @Override

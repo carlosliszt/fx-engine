@@ -15,7 +15,7 @@ import org.bukkit.util.Vector;
 
 import java.util.List;
 
-/** Duas hélices que terminam em anéis. */
+/** Two helices that end in rings. */
 public final class HelixEffect implements FxAnimation {
 
     @Override

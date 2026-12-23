@@ -6,7 +6,7 @@ import lombok.experimental.Accessors;
 import java.util.function.UnaryOperator;
 
 /**
- * Valor compartilhado entre os passos da cena, visível no {@code /fx stats}.
+ * Value shared between the steps of a scene, visible in {@code /fx stats}.
  */
 public final class Ref<T> {
 

@@ -5,13 +5,13 @@ import org.bukkit.Location;
 import org.bukkit.util.Vector;
 
 /**
- * Eixos relativos a uma direção horizontal.
+ * Axes relative to a horizontal direction.
  */
 @Desugar
 public record Frame(Vector forward, Vector right, Vector up) {
 
     /**
-     * Ignora a componente vertical.
+     * Ignores the vertical component.
      */
     public static Frame facing(Vector direction) {
         Vector forward = direction.clone().setY(0);

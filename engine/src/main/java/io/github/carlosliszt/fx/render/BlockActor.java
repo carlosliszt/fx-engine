@@ -13,7 +13,7 @@ import java.util.Collection;
 import java.util.Collections;
 
 /**
- * Bloco flutuante. A posição é o centro da face de baixo.
+ * Floating block. Its position is the center of the bottom face.
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class BlockActor implements Actor, Persistent {
@@ -27,7 +27,7 @@ public final class BlockActor implements Actor, Persistent {
     private boolean removed;
 
     /**
-     * @param base centro da face de baixo do bloco
+     * @param base center of the block's bottom face
      */
     static BlockActor spawn(Effects effects, Location base, FxBlock look) {
         BlockActor actor = new BlockActor(effects, effects.audience(base), effects.platform().block(base, look));

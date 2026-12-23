@@ -14,7 +14,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Collection;
 import java.util.function.Consumer;
 
-/** Usa o mannequin, disponível a partir da 1.21.9. */
+/** Uses the mannequin, available since 1.21.9. */
 final class MannequinBody extends ModernEntity<LivingEntity> implements FakeBody {
 
     private static final Class<?> MANNEQUIN = Api.type("org.bukkit.entity.Mannequin");
@@ -98,7 +98,7 @@ final class MannequinBody extends ModernEntity<LivingEntity> implements FakeBody
 
     @Override
     public void fall(Collection<Player> viewers) {
-        // O equipamento não acompanha a animação.
+        // The equipment doesn't follow the animation.
         for (int i = 0; i < equipment.length; i++) equipment[i] = null;
         update(body -> {
             dress(body);
@@ -117,7 +117,7 @@ final class MannequinBody extends ModernEntity<LivingEntity> implements FakeBody
     public void move(Collection<Player> viewers, Location location) {
         feet = location.clone();
         Location target = feet.clone();
-        // Sem cama, o corpo deita na direção do yaw.
+        // Without a bed, the body lies along its yaw.
         if (asleep) target.setYaw(90 - Math.round(feet.getYaw() / 90) * 90);
         super.move(viewers, target);
     }

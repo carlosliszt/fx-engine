@@ -47,7 +47,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.BiConsumer;
 
-/** Executa os efeitos com a API de cada versão. */
+/** Runs the effects against the API of each version. */
 public final class RunCheck {
 
     private static final String TEXTURE = Base64.getEncoder().encodeToString(
@@ -195,7 +195,7 @@ public final class RunCheck {
     }
 
     /**
-     * Devolve se a versão permite esconder entidades.
+     * Returns whether this version can hide entities.
      */
     private static boolean privacy(FakeServer server, Location anchor) {
         Scene scene = FxEngine.getInstance().play(animation("private", (t, c) -> {

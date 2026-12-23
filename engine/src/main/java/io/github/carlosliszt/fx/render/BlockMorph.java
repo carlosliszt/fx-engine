@@ -15,13 +15,13 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
- * Troca blocos do centro para fora e depois os restaura, só no cliente.
+ * Changes blocks from the center outwards and later restores them, on the client only.
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class BlockMorph {
 
     /**
-     * {@code null} mantém o bloco original.
+     * {@code null} keeps the original block.
      */
     @Desugar
     public record Look(Material material, int data) {
@@ -32,7 +32,7 @@ public final class BlockMorph {
     private int changed, reverted;
 
     /**
-     * Blocos sólidos em um cilindro, ordenados pela distância do centro.
+     * Solid blocks in a cylinder, sorted by distance from the center.
      */
     public static BlockMorph around(FakeBlocks blocks, Location center, int radius, int below, int above, Predicate<Block> include) {
         World world = center.getWorld();
@@ -67,7 +67,7 @@ public final class BlockMorph {
     }
 
     /**
-     * Devolve os blocos que mudaram nesta chamada.
+     * Returns the blocks changed by this call.
      */
     public List<Block> spread(double progress, Function<Block, Look> look) {
         int target = (int) Math.ceil(targets.size() * Math.max(0, Math.min(1, progress)));
@@ -84,7 +84,7 @@ public final class BlockMorph {
     }
 
     /**
-     * {@code outsideIn} começa pelas bordas.
+     * {@code outsideIn} starts from the edges.
      */
     public List<Block> recede(double progress, boolean outsideIn) {
         int target = (int) Math.ceil(changed * Math.max(0, Math.min(1, progress)));

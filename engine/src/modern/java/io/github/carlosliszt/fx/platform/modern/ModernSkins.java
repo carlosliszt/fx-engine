@@ -19,7 +19,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Texturas de cabeças e skins. Antes da 1.18.1, usa o {@code GameProfile}.
+ * Head textures and skins. Before 1.18.1, uses the {@code GameProfile}.
  */
 final class ModernSkins {
 
@@ -62,7 +62,7 @@ final class ModernSkins {
     @SuppressWarnings("deprecation")
     static ItemStack skull(String texture) {
         Material modern = FxMaterials.find("PLAYER_HEAD");
-        // 3 é a cabeça de jogador.
+        // 3 is the player head.
         ItemStack item = modern != null ? new ItemStack(modern) : new ItemStack(FxMaterials.of("SKULL_ITEM"), 1, (short) 3);
         SkullMeta meta = (SkullMeta) item.getItemMeta();
         if (SET_OWNER.exists()) {
@@ -90,7 +90,7 @@ final class ModernSkins {
 
     private static void assign(SkullMeta meta, Class<?> profileType, Object profile) throws ReflectiveOperationException {
         try {
-            // A partir da 1.15, este método também atualiza a cópia salva no item.
+            // Since 1.15, this method also updates the copy saved with the item.
             Method setter = meta.getClass().getDeclaredMethod("setProfile", profileType);
             setter.setAccessible(true);
             setter.invoke(meta, profile);
@@ -102,7 +102,7 @@ final class ModernSkins {
     }
 
     /**
-     * Lê do perfil da Mojang, cujos métodos mudam de nome entre versões.
+     * Reads it from the Mojang profile, whose methods are renamed between versions.
      */
     static FxSkin of(Player player) {
         try {
@@ -113,7 +113,7 @@ final class ModernSkins {
                 return new FxSkin((String) first(property, "getValue", "value"), (String) first(property, "getSignature", "signature"));
             }
         } catch (ReflectiveOperationException exception) {
-            // Perfil em formato desconhecido: usa a skin padrão.
+            // Unknown profile format: uses the default skin.
         }
         return null;
     }

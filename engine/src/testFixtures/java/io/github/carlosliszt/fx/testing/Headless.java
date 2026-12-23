@@ -34,8 +34,8 @@ import java.util.UUID;
 import java.util.function.IntConsumer;
 
 /**
- * Executa efeitos sem servidor, em uma ilha de pedra, com o {@link RecordingBackend}. Chame {@link #install()}
- * antes de {@link #run}.
+ * Runs effects without a server, on a stone island, with the {@link RecordingBackend}. Call {@link #install()}
+ * before {@link #run}.
  */
 public final class Headless {
 
@@ -52,7 +52,7 @@ public final class Headless {
         if (backend == null) {
             backend = new RecordingBackend();
             if (Bukkit.getServer() == null) Bukkit.setServer(HeadlessServer.create());
-            // O WorldServer depende dos registros de blocos e itens.
+            // WorldServer depends on the block and item registries.
             DispenserRegistry.c();
         }
         backend.clear();
@@ -62,15 +62,15 @@ public final class Headless {
     }
 
     /**
-     * @param ticks    ticks do servidor que a cena levou
-     * @param finished {@code true} se a cena acabou dentro do limite
-     * @param errors   exceções que o efeito jogou (a engine as pega e para a cena)
+     * @param ticks    server ticks the scene took
+     * @param finished {@code true} if the scene ended within the limit
+     * @param errors   exceptions thrown by the effect (the engine catches them and stops the scene)
      */
     public record Run(int ticks, boolean finished, List<Throwable> errors, FxStats stats, long packets) {
     }
 
     /**
-     * Para a cena se ela passar de {@code limit} ticks.
+     * Stops the scene if it exceeds {@code limit} ticks.
      */
     public static Run run(FxAnimation animation, FxContext context, int limit) {
         return run(animation, context, limit, tick -> {});
@@ -131,7 +131,7 @@ public final class Headless {
     }
 
     /**
-     * Implementa só o que os efeitos usam.
+     * Only implements what the effects use.
      */
     static final class HeadlessWorld extends CraftWorld {
 
@@ -186,7 +186,7 @@ public final class Headless {
 
         @Override
         public Chunk getChunkAt(int x, int z) {
-            // Força o envio bloco a bloco.
+            // Forces blocks to be sent one by one.
             throw new UnsupportedOperationException("mundo sem servidor não tem pedaços");
         }
 
@@ -333,7 +333,7 @@ public final class Headless {
     }
 
     /**
-     * Cria uma instância sem chamar o construtor.
+     * Creates an instance without calling the constructor.
      */
     public static Object blank(Class<?> type) {
         try {

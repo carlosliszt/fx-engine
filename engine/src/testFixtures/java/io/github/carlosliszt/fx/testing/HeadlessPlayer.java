@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * {@link CraftPlayer} sem entidade nem conexão. Ignora mensagens, sons e velocidade.
+ * {@link CraftPlayer} without an entity or connection. Ignores messages, sounds and velocity.
  */
 final class HeadlessPlayer extends CraftPlayer {
 

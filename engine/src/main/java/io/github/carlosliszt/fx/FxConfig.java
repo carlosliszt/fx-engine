@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Configuração do {@code fx.yml}: orçamento e valores de cada efeito.
+ * Settings in {@code fx.yml}: the budget and the values of each effect.
  *
  * <pre>
  * budget:
@@ -27,7 +27,7 @@ public final class FxConfig {
 
     private static File file;
     /**
-     * Última modificação já lida, para detectar edições feitas fora do plugin.
+     * Last modification already read, used to detect edits made outside the plugin.
      */
     private static long knownModified;
     private static YamlConfiguration yaml = new YamlConfiguration();
@@ -43,7 +43,7 @@ public final class FxConfig {
             try {
                 loaded.load(file);
             } catch (Exception exception) {
-                // YAML inválido: mantém os valores atuais e não sobrescreve o arquivo.
+                // Invalid YAML: keeps the current values and leaves the file untouched.
                 FxEngine.log(exception);
                 knownModified = file.lastModified();
                 return false;
@@ -57,7 +57,7 @@ public final class FxConfig {
     }
 
     /**
-     * Devolve {@code false} se o arquivo não puder ser lido; os valores anteriores são mantidos.
+     * Returns {@code false} if the file can't be read; the previous values are kept.
      */
     public static synchronized boolean reload() {
         return load(file);

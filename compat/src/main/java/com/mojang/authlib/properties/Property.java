@@ -1,6 +1,6 @@
 package com.mojang.authlib.properties;
 
-/** Substituto da classe da Mojang, que só vem com o servidor. */
+/** Stand-in for the Mojang class, which only ships with the server. */
 public class Property {
 
     private final String value;

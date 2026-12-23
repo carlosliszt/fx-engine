@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Partícula com os nomes de cada versão. O primeiro que existir no servidor é usado.
+ * Particle with its names in each version. The first one the server knows is used.
  *
  * <pre>{@code
  * FxParticle SOUL = FxParticle.of("SOUL_FIRE_FLAME", "FLAME");
@@ -45,11 +45,11 @@ public final class FxParticle {
     public static final FxParticle SNOW_SHOVEL = of("SNOW_SHOVEL", "ITEM_SNOWBALL", "SNOWFLAKE");
     public static final FxParticle SLIME = of("SLIME", "ITEM_SLIME");
     public static final FxParticle HEART = of("HEART");
-    /** Pedaços de item; {@code data} = id e dado numéricos do item. */
+    /** Item pieces; {@code data} = numeric item id and data. */
     public static final FxParticle ITEM_CRACK = of("ITEM_CRACK", "ITEM");
-    /** Pedaços de bloco; {@code data} = {@link FxBlock#particleData()}. */
+    /** Block pieces; {@code data} = {@link FxBlock#particleData()}. */
     public static final FxParticle BLOCK_CRACK = of("BLOCK_CRACK", "BLOCK");
-    /** Poeira de bloco; {@code data} = {@link FxBlock#particleData()}. */
+    /** Block dust; {@code data} = {@link FxBlock#particleData()}. */
     public static final FxParticle BLOCK_DUST = of("BLOCK_DUST", "BLOCK");
 
     private final List<String> names;
@@ -59,8 +59,8 @@ public final class FxParticle {
     }
 
     /**
-     * @param names nomes da partícula ({@code org.bukkit.Particle}, ou {@code EnumParticle} no 1.8), na ordem de
-     *              preferência; os seguintes também servem de substituto em servidores que não têm a primeira
+     * @param names particle names ({@code org.bukkit.Particle}, or {@code EnumParticle} on 1.8), in order of
+     *              preference; later names also act as fallbacks on servers without the first one
      */
     public static FxParticle of(String... names) {
         if (names.length == 0) throw new IllegalArgumentException("FxParticle precisa de um nome");

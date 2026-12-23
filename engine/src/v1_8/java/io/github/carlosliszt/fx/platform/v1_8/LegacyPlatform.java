@@ -46,7 +46,7 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/** Implementação por pacotes para a v1_8_R3. */
+/** Packet implementation for v1_8_R3. */
 @SuppressWarnings("deprecation")
 public final class LegacyPlatform implements Platform {
 
@@ -89,7 +89,7 @@ public final class LegacyPlatform implements Platform {
 
     @Override
     public Consumer<Player> dust(Location location, Color color) {
-        // Com vermelho 0, o cliente usa a cor padrão.
+        // With red at 0, the client uses the default color.
         float red = Math.max(0.001F, color.getRed() / 255F);
         return particle(location, EnumParticle.REDSTONE, 0, red, color.getGreen() / 255F, color.getBlue() / 255F, 1F);
     }
@@ -123,7 +123,7 @@ public final class LegacyPlatform implements Platform {
                     firework.remove();
                 }
             };
-            // A entidade é real: precisa ser removida mesmo se a cena parar.
+            // The entity is real: it must be removed even if the scene stops.
             Bukkit.getScheduler().runTaskLater(FxEngine.plugin(), explode, 1L);
             return;
         }

@@ -35,7 +35,7 @@ final class EntityRegistry {
     }
 
     /**
-     * Identifica entidades que sobraram de uma queda do servidor (até a 1.12).
+     * Identifies entities left behind by a server crash (up to 1.12).
      */
     String tag() {
         return tag;

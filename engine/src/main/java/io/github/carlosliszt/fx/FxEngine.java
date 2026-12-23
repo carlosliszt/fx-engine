@@ -29,7 +29,7 @@ import java.util.function.Predicate;
 import java.util.logging.Level;
 
 /**
- * Executa as cenas, uma atualização por tick do servidor.
+ * Runs the scenes, updating them once per server tick.
  */
 public final class FxEngine implements Listener {
 
@@ -49,7 +49,7 @@ public final class FxEngine implements Listener {
     }
 
     /**
-     * Deve ser chamado uma vez, no {@code onEnable}.
+     * Must be called once, in {@code onEnable}.
      */
     public static void init(Plugin owner) {
         plugin = owner;
@@ -73,14 +73,14 @@ public final class FxEngine implements Listener {
     }
 
     /**
-     * {@code null} volta ao backend da plataforma.
+     * {@code null} restores the platform backend.
      */
     public static void useBackend(FxBackend replacement) {
         backend = replacement;
     }
 
     /**
-     * Recebe as exceções dos efeitos, além do log.
+     * Receives exceptions thrown by effects, in addition to the log.
      */
     public static void onError(Consumer<Throwable> listener) {
         errorListener = listener;
@@ -118,7 +118,7 @@ public final class FxEngine implements Listener {
     }
 
     /**
-     * O tick 0 roda dentro desta chamada.
+     * Tick 0 runs inside this call.
      */
     public Scene play(FxAnimation animation, FxContext context) {
         Scene scene = new Scene(animation, context);
@@ -157,7 +157,7 @@ public final class FxEngine implements Listener {
     }
 
     /**
-     * Para todas as cenas.
+     * Stops every scene.
      */
     public static void shutdown() {
         if (instance != null) {
@@ -193,11 +193,11 @@ public final class FxEngine implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         PersistentActors.forget(player);
-        // Ninguém mais vê a cena.
+        // Nobody sees the scene anymore.
         stop(scene -> scene.context().viewers() != null && scene.context().viewers().stream().allMatch(viewer -> viewer == player));
     }
 
-    /* O cliente perdeu as entidades falsas: o próximo refresh manda de novo os atores persistentes. */
+    /* The client lost the fake entities: the next refresh sends the persistent actors again. */
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onRespawn(PlayerRespawnEvent event) {
@@ -211,7 +211,7 @@ public final class FxEngine implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onTeleport(PlayerTeleportEvent event) {
-        // O cliente descarta as entidades ao mudar de chunk.
+        // The client discards entities when changing chunks.
         if (event.getFrom().getWorld() != event.getTo().getWorld()
                 || event.getFrom().distanceSquared(event.getTo()) > 64 * 64) {
             PersistentActors.forget(event.getPlayer());

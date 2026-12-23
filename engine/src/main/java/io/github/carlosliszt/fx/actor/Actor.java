@@ -1,7 +1,7 @@
 package io.github.carlosliszt.fx.actor;
 
 /**
- * Algo que a cena mostra ao jogador e remove ao terminar. {@link #despawn()} pode ser chamado mais de uma vez.
+ * Something a scene shows to players and removes when it ends. {@link #despawn()} may be called more than once.
  */
 public interface Actor {
 

@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Limites de partículas (por tick), entidades e blocos (por cena). O excedente é descartado e contado em {@link
+ * Limits for particles (per tick), entities and blocks (per scene). The excess is dropped and counted in {@link
  * FxStats#dropped()}.
  */
 @Accessors(fluent = true)
@@ -44,7 +44,7 @@ public final class FxBudget {
     }
 
     /**
-     * Devolve {@code false} se o jogador passar do limite neste tick.
+     * Returns {@code false} if the player would exceed the limit this tick.
      */
     static boolean takePlayerParticles(Player player, int cost) {
         UUID id = player.getUniqueId();

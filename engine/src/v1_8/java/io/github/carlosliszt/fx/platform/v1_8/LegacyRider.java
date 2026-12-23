@@ -11,7 +11,7 @@ import java.util.Collection;
 import java.util.Collections;
 
 /**
- * Itens e blocos caindo ficam parados quando montados em um armor stand.
+ * Falling blocks and items stay still while riding an armor stand.
  */
 abstract class LegacyRider<E extends Entity> implements FakeEntity {
 

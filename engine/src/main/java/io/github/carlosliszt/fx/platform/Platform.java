@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 /**
- * Operações que dependem da versão do servidor. Ver {@link Platforms}.
+ * Operations that depend on the server version. See {@link Platforms}.
  */
 public interface Platform {
 
@@ -40,7 +40,7 @@ public interface Platform {
     FxSkin skin(Player player);
 
     /**
-     * {@code null} se a partícula não existir nesta versão.
+     * {@code null} if the particle doesn't exist in this version.
      */
     Consumer<Player> particle(Location location, FxParticle particle, int count, float spreadX, float spreadY,
                               float spreadZ, float speed, int... data);
@@ -54,33 +54,33 @@ public interface Platform {
     void lightning(Collection<Player> viewers, Location location);
 
     /**
-     * @param viewers quem vê; {@code null} para todos em volta
+     * @param viewers who sees it; {@code null} for everyone around
      */
     void firework(Collection<Player> viewers, Location location, FireworkEffect effect);
 
     /**
-     * Aplica na hora o horário de {@code setPlayerTime}.
+     * Applies the {@code setPlayerTime} time immediately.
      */
     void syncTime(Collection<Player> viewers, World world, long time);
 
-    // As entidades só aparecem depois de FakeEntity.show.
+    // Entities only show up after FakeEntity.show.
 
     FakeStand stand(Location location);
 
     /**
-     * {@code null} se o tipo não for uma criatura.
+     * {@code null} if the type isn't a creature.
      */
     FakeEntity mob(Location location, EntityType type);
 
     FakeItem item(Location location, ItemStack item);
 
     /**
-     * @param base centro da face de baixo do bloco
+     * @param base center of the block's bottom face
      */
     FakeEntity block(Location base, FxBlock block);
 
     /**
-     * @param armor botas, calças, peitoral e capacete; itens podem ser nulos
+     * @param armor boots, leggings, chestplate and helmet; items may be null
      */
     FakeBody body(Location location, FxVictim victim, ItemStack[] armor);
 
@@ -89,19 +89,19 @@ public interface Platform {
     }
 
     /**
-     * Textura em base64.
+     * Base64 texture.
      */
     ItemStack skull(String texture);
 
     /**
-     * {@code null} se o bloco não existir.
+     * {@code null} if the block doesn't exist.
      */
     ItemStack blockItem(FxBlock block);
 
     boolean occluding(FxBlock block);
 
     /**
-     * {@code null} se o bloco não existir.
+     * {@code null} if the block doesn't exist.
      */
     Object blockState(FxBlock block);
 
@@ -110,21 +110,21 @@ public interface Platform {
     int minHeight(World world);
 
     /**
-     * Envia blocos de um mesmo chunk.
+     * Sends blocks of a single chunk.
      *
-     * @param states posição ({@link BlockKey}) e estado de cada bloco
+     * @param states position ({@link BlockKey}) and state of each block
      */
     void sendBlocks(World world, Collection<Player> viewers, int chunkX, int chunkZ, Map<Long, Object> states);
 
     boolean supportsSections();
 
     /**
-     * Envia seções inteiras de um chunk, com {@code fakes} por cima dos blocos reais.
+     * Sends whole chunk sections, with {@code fakes} on top of the real blocks.
      *
-     * @param mask      um bit por fatia
-     * @param fakes     blocos falsos deste chunk; pode ser nulo
-     * @param withTiles também manda placas, caveiras e afins dessas fatias
-     * @return {@code false} se não deu para montar as fatias (nada foi enviado)
+     * @param mask      one bit per section
+     * @param fakes     fake blocks in this chunk; may be null
+     * @param withTiles also sends signs, skulls and other tile entities in these sections
+     * @return {@code false} if the sections couldn't be built (nothing was sent)
      */
     boolean sendSections(World world, Collection<Player> viewers, int chunkX, int chunkZ, int mask,
                          Map<Long, Object> fakes, boolean withTiles);

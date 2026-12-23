@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Valores de um efeito no {@code fx.yml}. O padrão é gravado no arquivo na primeira leitura. Cores usam {@code
+ * Values of an effect in {@code fx.yml}. Defaults are written to the file when first read. Colors use {@code
  * "#RRGGBB"}.
  */
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
@@ -76,9 +76,9 @@ public final class FxParams {
     }
 
     /**
-     * Altera um valor já registrado e salva o arquivo.
+     * Changes a registered value and saves the file.
      *
-     * @throws IllegalArgumentException quando a chave não existe ou o valor não serve para o tipo dela
+     * @throws IllegalArgumentException if the key doesn't exist or the value doesn't match its type
      */
     public void set(String key, String value) {
         synchronized (FxConfig.class) {

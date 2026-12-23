@@ -16,13 +16,13 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * Linha do tempo de uma cena, em ticks.
+ * Timeline of a scene, in ticks.
  */
 @RequiredArgsConstructor
 public final class Timeline {
 
     /**
-     * {@code progress} vai de 0 (exclusivo) a 1.
+     * {@code progress} goes from 0 (exclusive) to 1.
      */
     @FunctionalInterface
     public interface Step {
@@ -45,14 +45,14 @@ public final class Timeline {
     }
 
     /**
-     * {@code to} é exclusivo.
+     * {@code to} is exclusive.
      */
     public Phase during(int from, int to, Step step) {
         return add(from, to, 1, step);
     }
 
     /**
-     * Aplica a curva ao progresso.
+     * Applies the curve to the progress.
      */
     public Phase during(int from, int to, Ease ease, Step step) {
         return add(from, to, 1, (s, p) -> step.run(s, ease.apply(p)));
@@ -63,7 +63,7 @@ public final class Timeline {
     }
 
     /**
-     * {@code delay} ticks depois do fim de {@code phase}.
+     * {@code delay} ticks after the end of {@code phase}.
      */
     public Phase after(Phase phase, int delay, Consumer<Scene> action) {
         return at(phase.end() + delay, action);
@@ -74,10 +74,10 @@ public final class Timeline {
     }
 
     /**
-     * Sem definir, a cena dura até o último trecho.
+     * If not set, the scene lasts until its last segment.
      */
     /**
-     * O mesmo nome devolve sempre o mesmo valor.
+     * The same name always returns the same value.
      */
     public <T> Ref<T> ref(String name) {
         return scene.ref(name);
@@ -95,7 +95,7 @@ public final class Timeline {
     }
 
     /**
-     * Mantém a cena ativa até ser parada, e reenvia os atores a quem chegar depois.
+     * Keeps the scene active until stopped, and sends its actors to anyone who arrives later.
      */
     public Timeline persist() {
         scene.persist();
@@ -107,7 +107,7 @@ public final class Timeline {
     }
 
     /**
-     * Blocos restaurados no fim da cena.
+     * Blocks restored when the scene ends.
      */
     public FakeBlocks blocks() {
         return scene.track(scene.fx().fakeBlocks(scene.context().anchor().getWorld()));

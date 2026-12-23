@@ -16,7 +16,7 @@ import java.util.logging.Logger;
 final class HeadlessServer {
 
     private static final Logger LOGGER = Logger.getLogger("headless");
-    // Usado pelo CraftEntity ao carregar.
+    // Used by CraftEntity while loading.
     private static final PluginManager PLUGINS = (PluginManager) Proxy.newProxyInstance(
             HeadlessServer.class.getClassLoader(), new Class<?>[]{PluginManager.class},
             (manager, method, args) -> Headless.defaultValue(method));

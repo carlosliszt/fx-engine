@@ -8,7 +8,7 @@ import java.util.Collection;
 public interface FakeBody extends FakeEntity {
 
     /**
-     * Remove da lista de jogadores.
+     * Removes it from the player list.
      */
     void unlist(Collection<Player> viewers);
 

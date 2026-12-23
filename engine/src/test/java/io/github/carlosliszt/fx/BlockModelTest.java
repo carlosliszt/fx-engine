@@ -16,8 +16,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class BlockModelTest {
 
     /**
-     * Schematic mínimo: 3 de largura (x), 1 de altura, 2 de comprimento (z). Pedra em (0,0,0) e uma escada virada
-     * para o norte (dado 3) em (2,0,1).
+     * Minimal schematic: 3 wide (x), 1 high, 2 long (z). Stone at (0,0,0) and a stair facing
+     * north (data 3) at (2,0,1).
      */
     private static InputStream tiny() throws IOException {
         int width = 3, height = 1, length = 2;
@@ -66,12 +66,12 @@ class BlockModelTest {
     @Test
     void rotatesPositionsAndFacing() throws IOException {
         BlockModel turned = BlockModel.load(tiny()).rotate(1);
-        // Largura e comprimento trocam.
+        // Width and length are swapped.
         assertEquals(2, turned.width());
         assertEquals(3, turned.length());
-        // (x, z) -> (comprimento - 1 - z, x): (0,0) vai para (1,0); (2,1) vai para (0,2).
+        // (x, z) -> (length - 1 - z, x): (0,0) goes to (1,0); (2,1) goes to (0,2).
         assertTrue(turned.cells().contains(new BlockModel.Cell(1, 0, 0, 1, 0)));
-        // A escada virada para o norte (3) passa a apontar para o leste (0).
+        // The stair facing north (3) now faces east (0).
         assertTrue(turned.cells().contains(new BlockModel.Cell(0, 0, 2, 134, 0)));
     }
 
@@ -85,15 +85,15 @@ class BlockModelTest {
 
     @Test
     void picksTheQuarterThatFacesADirection() {
-        assertEquals(0, BlockModel.quartersToFace(0, -1));   // norte
-        assertEquals(1, BlockModel.quartersToFace(1, 0));    // leste
-        assertEquals(2, BlockModel.quartersToFace(0.2, 1));  // sul
-        assertEquals(3, BlockModel.quartersToFace(-1, 0.3)); // oeste
+        assertEquals(0, BlockModel.quartersToFace(0, -1));   // north
+        assertEquals(1, BlockModel.quartersToFace(1, 0));    // east
+        assertEquals(2, BlockModel.quartersToFace(0.2, 1));  // south
+        assertEquals(3, BlockModel.quartersToFace(-1, 0.3)); // west
     }
 
     @Test
     void replacesLightSourcesWithoutLosingBlocks() throws IOException {
-        // Cubo de pedra 5x5x5 com lava parada no centro.
+        // 5x5x5 stone cube with still lava in the center.
         byte[] blocks = filled(125);
         blocks[62] = 11;
         BlockModel cube = BlockModel.load(schematic(5, 5, 5, blocks, new byte[125]));
@@ -116,7 +116,7 @@ class BlockModelTest {
     @Test
     void lightSourcesAreReplacedInPlace() throws IOException {
         BlockModel model = BlockModel.load(tiny());
-        // O modelo pequeno não tem fonte de luz: continua igual.
+        // The small model has no light source: it stays the same.
         assertEquals(model.cells(), model.withoutLightSources().cells());
         assertTrue(BlockModel.emitsLight(90));
         assertTrue(BlockModel.emitsLight(11));

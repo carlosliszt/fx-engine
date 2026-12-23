@@ -12,14 +12,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Dados de uma execução do efeito.
+ * Data for one run of an effect.
  *
- * @param anchor  posição de referência; {@link #anchor()} devolve uma cópia
- * @param owner   dono do efeito; pode ser nulo
- * @param color   cor principal
- * @param viewers quem vê; {@code null} para todos por perto
- * @param victim  jogador representado no efeito; pode ser nulo
- * @param hooks   ações para cada sinal, como {@code "meteor.impact"}
+ * @param anchor  reference position; {@link #anchor()} returns a copy
+ * @param owner   owner of the effect; may be null
+ * @param color   main color
+ * @param viewers who sees it; {@code null} for everyone nearby
+ * @param victim  player shown in the effect; may be null
+ * @param hooks   actions for each signal, such as {@code "meteor.impact"}
  */
 @Desugar
 public record FxContext(Location anchor, Player owner, Color color, Collection<Player> viewers,
@@ -50,7 +50,7 @@ public record FxContext(Location anchor, Player owner, Color color, Collection<P
     }
 
     /**
-     * Olhos do dono. Sem dono, 1,62 acima da âncora.
+     * The owner's eyes, or 1.62 above the anchor without an owner.
      */
     public Location eye() {
         return owner != null ? owner.getEyeLocation() : anchor().add(0, 1.62, 0);
@@ -61,7 +61,7 @@ public record FxContext(Location anchor, Player owner, Color color, Collection<P
     }
 
     /**
-     * Posição aproximada da mão direita.
+     * Approximate position of the right hand.
      */
     public Location hand() {
         Location eye = eye();

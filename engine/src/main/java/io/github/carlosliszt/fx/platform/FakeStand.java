@@ -6,7 +6,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Collection;
 
-/** Nasce invisível e sem gravidade. */
+/** Spawns invisible and without gravity. */
 public interface FakeStand extends FakeEntity {
 
     enum Flag {
@@ -16,14 +16,14 @@ public interface FakeStand extends FakeEntity {
     void flag(Collection<Player> viewers, Flag flag, boolean value);
 
     /**
-     * Ângulos em graus.
+     * Angles in degrees.
      */
     void pose(Collection<Player> viewers, StandActor.Part part, double x, double y, double z);
 
     void equip(Collection<Player> viewers, StandActor.Slot slot, ItemStack item);
 
     /**
-     * Nome flutuante; {@code null} ou vazio esconde.
+     * Floating name; {@code null} or empty hides it.
      */
     void name(Collection<Player> viewers, String name);
 }

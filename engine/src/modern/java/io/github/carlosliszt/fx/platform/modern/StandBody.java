@@ -15,7 +15,7 @@ import java.util.Collection;
 import java.util.Collections;
 
 /**
- * Armor stand com a cabeça da vítima, usado até a 1.21.8. Some ao cair e senta para dormir.
+ * Armor stand with the victim's head, used up to 1.21.8. Disappears when falling and sits down to sleep.
  */
 final class StandBody implements FakeBody {
 
@@ -85,7 +85,7 @@ final class StandBody implements FakeBody {
     }
 
     /**
-     * Alterna a pose do braço.
+     * Alternates the arm pose.
      */
     @Override
     public void swing(Collection<Player> viewers) {

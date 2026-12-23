@@ -38,7 +38,7 @@ final class FxCommand implements CommandExecutor, TabCompleter {
     private static final class Bench {
         private Scene scene;
         private double speed = 1;
-        /** Invalida o laço anterior. */
+        /** Invalidates the previous loop. */
         private int session;
     }
 

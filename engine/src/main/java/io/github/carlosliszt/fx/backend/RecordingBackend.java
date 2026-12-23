@@ -10,12 +10,12 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Guarda os envios em vez de mandá-los. Para testes.
+ * Records what would be sent instead of sending it. For tests.
  */
 public final class RecordingBackend implements FxBackend {
 
     /**
-     * @param sound o {@link Sound} ou a chave do som; {@code null} para pacotes
+     * @param sound the {@link Sound} or the sound key; {@code null} for packets
      */
     @Desugar
     public record Sent(Player player, Object packet, Object sound, Location location, float volume, float pitch) {

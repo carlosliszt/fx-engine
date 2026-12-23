@@ -21,13 +21,13 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 /**
- * Blocos falsos, visíveis só para o público do efeito.
+ * Fake blocks, visible only to the effect's audience.
  */
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 public final class FakeBlocks implements Actor {
 
     /**
-     * Quantidade a partir da qual a restauração é feita por seções.
+     * Number of blocks from which they are restored by section.
      */
     public static final int SECTION_RESTORE_THRESHOLD = 512;
 
@@ -36,12 +36,12 @@ public final class FakeBlocks implements Actor {
     private final Supplier<Collection<Player>> audience;
 
     /**
-     * Mudanças ainda não enviadas, por chunk.
+     * Changes not sent yet, by chunk.
      */
     private final Map<Long, Map<Long, Object>> pending = new HashMap<>();
 
     /**
-     * Estado atual de cada posição, por chunk.
+     * Current state of each position, by chunk.
      */
     private final Map<Long, Map<Long, Object>> current = new HashMap<>();
 
@@ -123,7 +123,7 @@ public final class FakeBlocks implements Actor {
     }
 
     /**
-     * Restaura os blocos por seções, já com a luz do servidor. Fora da 1.8, restaura bloco a bloco.
+     * Restores the blocks by section, with the server's light. Outside 1.8, restores them one by one.
      */
     public FakeBlocks restoreSections() {
         Platform platform = effects.platform();
@@ -145,7 +145,7 @@ public final class FakeBlocks implements Actor {
         masks.forEach((chunk, mask) -> {
             int chunkX = (int) (chunk >> 32), chunkZ = (int) (long) chunk;
             if (platform.sendSections(world, viewers, chunkX, chunkZ, mask, null, true)) return;
-            // Chunk descarregado ou formato desconhecido.
+            // Unloaded chunk or unknown format.
             boolean loaded = world.isChunkLoaded(chunkX, chunkZ);
             for (long key : keys) {
                 if (chunkOf(key) == chunk) queue(key, loaded ? realState(key) : platform.blockState(FxBlock.of(Material.AIR)));
@@ -156,8 +156,8 @@ public final class FakeBlocks implements Actor {
     }
 
     /**
-     * Envia seções inteiras, para o cliente não recalcular a luz de cada bloco. Indicado para milhares de
-     * blocos. Fora da 1.8, equivale a {@link #flush()}.
+     * Sends whole sections, so the client doesn't recalculate the light of each block. Meant for thousands of
+     * blocks. Outside 1.8, same as {@link #flush()}.
      */
     public void flushAsSections() {
         Platform platform = effects.platform();

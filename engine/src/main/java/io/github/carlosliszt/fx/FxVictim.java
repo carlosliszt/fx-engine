@@ -4,13 +4,13 @@ import com.github.bsideup.jabel.Desugar;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Aparência do jogador usado em {@link Corpse}.
+ * Appearance of the player used in {@link Corpse}.
  *
- * @param skin    {@code null} usa a padrão
- * @param armor   na ordem de {@code getArmorContents()}; itens podem ser nulos
- * @param hand    pode ser nulo
- * @param nameTag nome acima do modelo; vazio para ocultar
- * @param name    nome do jogador; vazio se não houver
+ * @param skin    {@code null} uses the default one
+ * @param armor   in {@code getArmorContents()} order; items may be null
+ * @param hand    may be null
+ * @param nameTag name above the model; empty to hide it
+ * @param name    player name; empty if there is none
  */
 @Desugar
 public record FxVictim(FxSkin skin, ItemStack[] armor, ItemStack hand, String nameTag, String name) {

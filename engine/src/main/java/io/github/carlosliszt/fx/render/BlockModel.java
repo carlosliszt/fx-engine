@@ -24,14 +24,14 @@ import java.util.zip.GZIPInputStream;
 
 
 /**
- * Estrutura de um {@code .schematic} do MCEdit. Entidades e tile entities são ignoradas.
+ * Structure from an MCEdit {@code .schematic}. Entities and tile entities are ignored.
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 @Accessors(fluent = true)
 public final class BlockModel {
 
     /**
-     * Bloco em coordenadas locais, já giradas.
+     * Block in local coordinates, already rotated.
      */
     @Desugar
     public record Cell(int x, int y, int z, int id, int data) {
@@ -39,7 +39,7 @@ public final class BlockModel {
 
     @Getter
     private final int width, height, length;
-    /** Sem ar, de baixo para cima. */
+    /** Without air, from bottom to top. */
     @Getter
     private final List<Cell> cells;
 
@@ -77,7 +77,7 @@ public final class BlockModel {
     }
 
     /**
-     * Gira em passos de 90° no sentido horário.
+     * Rotates clockwise in 90° steps.
      */
     public BlockModel rotate(int quarters) {
         int turns = Math.floorMod(quarters, 4);
@@ -90,14 +90,14 @@ public final class BlockModel {
     private BlockModel rotateOnce() {
         List<Cell> rotated = new ArrayList<>(cells.size());
         for (Cell cell : cells) {
-            // (x, z) -> (comprimento - 1 - z, x): a borda norte vira a borda leste.
+            // (x, z) -> (length - 1 - z, x): the north edge becomes the east edge.
             rotated.add(new Cell(length - 1 - cell.z(), cell.y(), cell.x(), cell.id(), rotateData(cell.id(), cell.data())));
         }
         return new BlockModel(length, height, width, Collections.unmodifiableList(rotated));
     }
 
     /**
-     * Na 1.8, cada um faz o cliente recalcular a luz em volta.
+     * On 1.8, each of these makes the client recalculate the light around it.
      */
     public static boolean emitsLight(int id) {
         return switch (id) {
@@ -107,7 +107,7 @@ public final class BlockModel {
     }
 
     /**
-     * Troca blocos que emitem luz por parecidos, para o cliente não travar em estruturas grandes.
+     * Swaps light-emitting blocks for similar ones, so large structures don't freeze the client.
      */
     public BlockModel withoutLightSources() {
         List<Cell> result = new ArrayList<>(cells.size());
@@ -117,17 +117,17 @@ public final class BlockModel {
                 continue;
             }
             int[] substitute = switch (cell.id()) {
-                case 90 -> new int[]{95, 10};           // portal -> vidro roxo
-                case 10, 11 -> new int[]{152, 0};       // lava -> bloco de redstone
-                case 89, 169 -> new int[]{159, 4};      // pedra luminosa / lanterna do mar -> argila amarela
-                case 91 -> new int[]{86, cell.data()};  // abóbora acesa -> abóbora
-                case 124 -> new int[]{123, 0};          // lâmpada acesa -> apagada
-                case 62 -> new int[]{61, cell.data()};  // fornalha acesa -> apagada
-                case 74 -> new int[]{73, 0};            // minério de redstone aceso -> apagado
-                case 76 -> new int[]{75, cell.data()};  // tocha de redstone acesa -> apagada
-                case 94 -> new int[]{93, cell.data()};  // repetidor ligado -> desligado
-                case 138 -> new int[]{20, 0};           // sinalizador -> vidro
-                default -> null;                        // tocha, fogo, portal do fim, baú do fim: some
+                case 90 -> new int[]{95, 10};           // portal -> purple glass
+                case 10, 11 -> new int[]{152, 0};       // lava -> redstone block
+                case 89, 169 -> new int[]{159, 4};      // glowstone / sea lantern -> yellow clay
+                case 91 -> new int[]{86, cell.data()};  // jack o'lantern -> pumpkin
+                case 124 -> new int[]{123, 0};          // lit lamp -> unlit
+                case 62 -> new int[]{61, cell.data()};  // lit furnace -> unlit
+                case 74 -> new int[]{73, 0};            // lit redstone ore -> unlit
+                case 76 -> new int[]{75, cell.data()};  // lit redstone torch -> unlit
+                case 94 -> new int[]{93, cell.data()};  // powered repeater -> unpowered
+                case 138 -> new int[]{20, 0};           // beacon -> glass
+                default -> null;                        // torch, fire, end portal, ender chest: removed
             };
             if (substitute != null) result.add(new Cell(cell.x(), cell.y(), cell.z(), substitute[0], substitute[1]));
         }
@@ -135,7 +135,7 @@ public final class BlockModel {
     }
 
     /**
-     * Remove os blocos cercados por blocos opacos nos seis lados.
+     * Removes blocks surrounded by opaque blocks on all six sides.
      */
     public BlockModel withoutHiddenCells() {
         Platform platform = FxEngine.platform();
@@ -160,7 +160,7 @@ public final class BlockModel {
     }
 
     /**
-     * Giros necessários para o lado norte apontar para {@code (dx, dz)}.
+     * Turns needed for the north side to face {@code (dx, dz)}.
      */
     public static int quartersToFace(double dx, double dz) {
         if (Math.abs(dx) > Math.abs(dz)) return dx > 0 ? 1 : 3;
@@ -168,31 +168,31 @@ public final class BlockModel {
     }
 
     /**
-     * Dado do bloco após um giro de 90°.
+     * Block data after a 90° turn.
      */
     static int rotateData(int id, int data) {
         return switch (id) {
-            // Escadas: 0 leste, 1 oeste, 2 sul, 3 norte; bit 4 = de cabeça para baixo.
+            // Stairs: 0 east, 1 west, 2 south, 3 north; bit 4 = upside down.
             case 53, 67, 108, 109, 114, 128, 134, 135, 136, 156, 163, 164, 180 ->
                     (data & 0x4) | switch (data & 0x3) {
-                        case 0 -> 2;   // leste -> sul
-                        case 2 -> 1;   // sul -> oeste
-                        case 1 -> 3;   // oeste -> norte
-                        default -> 0;  // norte -> leste
+                        case 0 -> 2;   // east -> south
+                        case 2 -> 1;   // south -> west
+                        case 1 -> 3;   // west -> north
+                        default -> 0;  // north -> east
                     };
-            // Portões: 0 sul, 1 oeste, 2 norte, 3 leste (no sentido horário); resto são bits de aberto.
+            // Fence gates: 0 south, 1 west, 2 north, 3 east (clockwise); the other bits mean open.
             case 107, 183, 184, 185, 186, 187 -> (data & ~0x3) | ((data + 1) & 0x3);
-            // Alçapões: 0 sul, 1 norte, 2 leste, 3 oeste; bits 4 e 8 são aberto e metade de cima.
+            // Trapdoors: 0 south, 1 north, 2 east, 3 west; bits 4 and 8 are open and top half.
             case 96, 167 -> (data & ~0x3) | switch (data & 0x3) {
-                case 0 -> 3;   // sul -> oeste
-                case 3 -> 1;   // oeste -> norte
-                case 1 -> 2;   // norte -> leste
-                default -> 0;  // leste -> sul
+                case 0 -> 3;   // south -> west
+                case 3 -> 1;   // west -> north
+                case 1 -> 2;   // north -> east
+                default -> 0;  // east -> south
             };
-            // Presos na parede (escada de mão, placa, fornalha, baú, caveira na parede, funil): 2 norte, 3 sul,
-            // 4 oeste, 5 leste.
+            // Wall-mounted (ladder, sign, furnace, chest, wall skull, hopper): 2 north, 3 south,
+            // 4 west, 5 east.
             case 65, 68, 61, 62, 23, 54, 130, 146, 158, 144, 154 -> (data & ~0x7) | facing(data & 0x7);
-            // Tochas: 1 leste, 2 oeste, 3 sul, 4 norte.
+            // Torches: 1 east, 2 west, 3 south, 4 north.
             case 50, 75, 76 -> switch (data) {
                 case 1 -> 3;
                 case 3 -> 2;
@@ -200,15 +200,15 @@ public final class BlockModel {
                 case 4 -> 1;
                 default -> data;
             };
-            // Placa no chão: 16 posições.
+            // Standing sign: 16 positions.
             case 63 -> (data + 4) & 0xF;
-            // Troncos: eixo nos bits 4/8 (x/z) trocam.
+            // Logs: swaps the axis in bits 4/8 (x/z).
             case 17, 162 -> switch (data & 0xC) {
                 case 0x4 -> (data & 0x3) | 0x8;
                 case 0x8 -> (data & 0x3) | 0x4;
                 default -> data;
             };
-            // Portal: 1 eixo x, 2 eixo z.
+            // Portal: 1 x axis, 2 z axis.
             case 90 -> data == 2 ? 1 : 2;
             default -> data;
         };
@@ -216,10 +216,10 @@ public final class BlockModel {
 
     private static int facing(int value) {
         return switch (value) {
-            case 2 -> 5;   // norte -> leste
-            case 5 -> 3;   // leste -> sul
-            case 3 -> 4;   // sul -> oeste
-            case 4 -> 2;   // oeste -> norte
+            case 2 -> 5;   // north -> east
+            case 5 -> 3;   // east -> south
+            case 3 -> 4;   // south -> west
+            case 4 -> 2;   // west -> north
             default -> value;
         };
     }

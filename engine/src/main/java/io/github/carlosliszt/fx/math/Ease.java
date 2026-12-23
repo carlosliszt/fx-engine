@@ -3,7 +3,7 @@ package io.github.carlosliszt.fx.math;
 import java.util.function.DoubleUnaryOperator;
 
 /**
- * Curvas de aceleração, de 0 a 1.
+ * Easing curves, from 0 to 1.
  */
 public enum Ease {
 
@@ -14,7 +14,7 @@ public enum Ease {
     IN_CUBIC(t -> t * t * t),
     OUT_CUBIC(t -> 1 - Math.pow(1 - t, 3)),
     IN_OUT_CUBIC(t -> t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
-    /** Ultrapassa o fim e volta. */
+    /** Overshoots the end and comes back. */
     BACK(t -> 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2)),
     BOUNCE(Ease::bounce);
 

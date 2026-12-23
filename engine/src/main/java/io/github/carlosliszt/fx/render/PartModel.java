@@ -11,22 +11,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Modelo de blocos e cabeças em armor stands. As peças giram juntas em {@link #place}.
+ * Model made of blocks and heads on armor stands. All parts rotate together in {@link #place}.
  */
 public final class PartModel implements Actor {
 
     /**
-     * Altura do pescoço em um stand normal; o pequeno tem a metade.
+     * Neck height of a normal stand; a small one has half of it.
      */
     private static final double NECK = 1.44;
 
     /**
-     * Peça do modelo.
+     * Part of the model.
      *
-     * @param right posição no eixo da direita
-     * @param up    posição no eixo de cima
-     * @param front posição no eixo da frente
-     * @param small stand pequeno (peça com metade do tamanho)
+     * @param right position on the right axis
+     * @param up    position on the up axis
+     * @param front position on the front axis
+     * @param small small stand (half-size part)
      */
     @Desugar
     public record Part(double right, double up, double front, ItemStack item, boolean small) {
@@ -40,7 +40,7 @@ public final class PartModel implements Actor {
         }
 
         /**
-         * Distância do pescoço ao centro do item.
+         * Distance from the neck to the center of the item.
          */
         double lift() {
             double lift = isSkull(item.getType()) ? 0.3 : 0.25;
@@ -62,14 +62,14 @@ public final class PartModel implements Actor {
     }
 
     /**
-     * Peças que passarem do orçamento são ignoradas.
+     * Parts over the budget are skipped.
      */
     public static PartModel spawn(Effects effects, Location origin, List<Part> parts) {
         return spawn(effects, origin, origin, parts);
     }
 
     /**
-     * O público é definido por {@code anchor}, e não por {@code origin}.
+     * The audience is based on {@code anchor}, not on {@code origin}.
      */
     public static PartModel spawn(Effects effects, Location anchor, Location origin, List<Part> parts) {
         PartModel model = new PartModel();
@@ -89,7 +89,7 @@ public final class PartModel implements Actor {
     }
 
     /**
-     * {@code yaw} em graus, {@code pitch} em radianos.
+     * {@code yaw} in degrees, {@code pitch} in radians.
      */
     public PartModel place(Location origin, double yaw, double pitch) {
         if (removed) return this;

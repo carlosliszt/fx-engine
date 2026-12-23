@@ -11,7 +11,7 @@ import org.bukkit.entity.Player;
 import java.util.Collection;
 
 /**
- * Criatura sem IA, som ou colisão.
+ * Creature without AI, sound or collision.
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class MobActor implements Actor {
@@ -22,7 +22,7 @@ public final class MobActor implements Actor {
     private boolean removed;
 
     /**
-     * {@code null} se o tipo não for uma criatura.
+     * {@code null} if the type isn't a creature.
      */
     static MobActor spawn(Effects effects, Location location, EntityType type) {
         FakeEntity entity = effects.platform().mob(location, type);
@@ -33,7 +33,7 @@ public final class MobActor implements Actor {
     }
 
     /**
-     * Id da entidade no cliente; {@code -1} se ela não existir agora.
+     * Entity id on the client; {@code -1} if it doesn't exist right now.
      */
     public int entityId() {
         return entity.entityId();

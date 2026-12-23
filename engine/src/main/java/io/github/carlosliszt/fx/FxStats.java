@@ -5,7 +5,7 @@ import lombok.experimental.Accessors;
 import org.bukkit.entity.Player;
 
 /**
- * Consumo de uma cena.
+ * Resource usage of a scene.
  */
 @Accessors(fluent = true)
 public final class FxStats {
@@ -62,7 +62,7 @@ public final class FxStats {
     }
 
     /**
-     * Limite de blocos desta cena; negativo usa o do {@link FxBudget}.
+     * Block limit for this scene; a negative value uses the one from {@link FxBudget}.
      */
     public void limitBlocks(int max) {
         blockLimit = max;

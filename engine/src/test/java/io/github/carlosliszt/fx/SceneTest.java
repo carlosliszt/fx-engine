@@ -49,7 +49,7 @@ class SceneTest {
 
         int ticks = Fakes.runToEnd(scene, 100);
 
-        // Seis ticks (0 a 5): cinco updates seguem a cena, o sexto a encerra.
+        // Six ticks (0 to 5): five updates continue the scene, the sixth ends it.
         assertEquals(5, ticks);
         assertEquals(List.of("at0", "every0", "during2:0.5", "during3:1.0", "every3"), log);
     }
@@ -130,7 +130,7 @@ class SceneTest {
     void legacyRepeatRunsOnSceneClockAndStopsWithScene() {
         AtomicInteger steps = new AtomicInteger();
         Scene scene = scene(Fakes.animation("legacy", (t, c) -> {
-            // Usa repeat, sem linha do tempo.
+            // Uses repeat, without a timeline.
             Effects fx = Effects.of(c.viewers());
             fx.repeat(1, 1000, step -> {
                 steps.incrementAndGet();

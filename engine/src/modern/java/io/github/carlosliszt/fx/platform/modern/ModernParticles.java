@@ -22,7 +22,7 @@ final class ModernParticles {
     private static final Class<?> SPELL = Api.type("org.bukkit.Particle$Spell");
     private static final Class<?> BLOCK_DATA = Api.type("org.bukkit.block.data.BlockData");
     /**
-     * A partir da 1.21.4, o envio normal só alcança 32 blocos.
+     * Since 1.21.4, the normal call only reaches 32 blocks.
      */
     private static final Api.Call FORCED = Api.method(Player.class, "spawnParticle", Particle.class, Location.class,
             int.class, double.class, double.class, double.class, double.class, Object.class, boolean.class);
@@ -56,7 +56,7 @@ final class ModernParticles {
     static Consumer<Player> dust(Location location, Color color) {
         Particle particle = find(FxParticle.REDSTONE);
         if (DUST_OPTIONS != null) return send(location, particle, 1, 0, 0, 0, 0, create(DUST_OPTIONS, color, 1F));
-        // Com vermelho 0, o cliente usa a cor padrão.
+        // With red at 0, the client uses the default color.
         return send(location, particle, 0, Math.max(0.001, color.getRed() / 255D), color.getGreen() / 255D, color.getBlue() / 255D, 1, null);
     }
 
@@ -72,7 +72,7 @@ final class ModernParticles {
     }
 
     /**
-     * {@code null} se o dado exigido não puder ser criado.
+     * {@code null} if the required data can't be created.
      */
     @SuppressWarnings("deprecation")
     private static Optional<Object> payload(Class<?> type, Color color, int[] data) {

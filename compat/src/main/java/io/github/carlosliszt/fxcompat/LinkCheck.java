@@ -25,7 +25,7 @@ import java.util.jar.JarFile;
 import java.util.stream.Collectors;
 
 /**
- * Verifica se as classes, métodos e campos do Bukkit usados nos JARs existem na versão.
+ * Checks that the Bukkit classes, methods and fields used by the JARs exist in each version.
  */
 public final class LinkCheck {
 
@@ -77,7 +77,7 @@ public final class LinkCheck {
         }
     }
 
-    /** {@code member} é nulo quando o uso é da própria classe. */
+    /** {@code member} is null when the class itself is used. */
     private static final class Use {
 
         final String owner, member, from;
@@ -169,7 +169,7 @@ public final class LinkCheck {
         List<Use> uses = new ArrayList<>();
         for (ClassReader reader : classes(jar)) {
             String from = reader.getClassName().substring(reader.getClassName().lastIndexOf('/') + 1);
-            // O Spigot 1.13 a 1.16 não carrega bytecode mais novo que o do Java 8.
+            // Spigot 1.13 to 1.16 can't load bytecode newer than Java 8.
             if (reader.readShort(6) > Opcodes.V1_8) throw new IOException(from + " não é bytecode do Java 8");
             reader.accept(new ClassVisitor(Opcodes.ASM9) {
                 @Override

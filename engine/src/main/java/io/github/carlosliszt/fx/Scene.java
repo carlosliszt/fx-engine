@@ -23,13 +23,13 @@ import java.util.Set;
 import java.util.function.IntPredicate;
 
 /**
- * Execução de um {@link FxAnimation}. Termina quando a linha do tempo acaba e não há mais tarefas.
+ * A run of an {@link FxAnimation}. Ends when the timeline is over and no tasks are left.
  */
 @Accessors(fluent = true)
 public final class Scene {
 
     /**
-     * Cena em execução; {@link Effects} criados durante ela são associados a ela.
+     * Scene being updated; any {@link Effects} created meanwhile is bound to it.
      */
     @Getter
     private static Scene current;
@@ -100,7 +100,7 @@ public final class Scene {
     }
 
     /**
-     * Devolve {@code false} quando a cena termina.
+     * Returns {@code false} when the scene ends.
      */
     public boolean update() {
         if (stopped) return false;
@@ -172,7 +172,7 @@ public final class Scene {
     }
 
     /**
-     * O primeiro passo roda no próximo tick da cena.
+     * The first step runs on the next scene tick.
      */
     public void ticker(int period, int duration, IntPredicate step) {
         if (!stopped) tickers.add(new Ticker(period, duration, tick, step));
@@ -183,7 +183,7 @@ public final class Scene {
     }
 
     /**
-     * Cada sinal é disparado uma única vez.
+     * Each signal is fired only once.
      */
     public void signal(String signal) {
         if (!fired.add(signal)) return;
@@ -198,7 +198,7 @@ public final class Scene {
     }
 
     /**
-     * Remove os atores e dispara os sinais pendentes.
+     * Removes the actors and fires the pending signals.
      */
     public void stop() {
         if (stopped) return;
@@ -230,7 +230,7 @@ public final class Scene {
     }
 
     /**
-     * Valor compartilhado entre os passos da cena.
+     * Value shared between the steps of a scene.
      */
     @SuppressWarnings("unchecked")
     public <T> Ref<T> ref(String name) {
@@ -242,7 +242,7 @@ public final class Scene {
     }
 
     /**
-     * {@code null} se não houver valor.
+     * {@code null} if there is no value.
      */
     @SuppressWarnings("unchecked")
     public <T> T get(String name) {
@@ -263,7 +263,7 @@ public final class Scene {
     }
 
     /**
-     * Em cenas persistentes, o ator só é reenviado ao público de {@code Effects}.
+     * In persistent scenes, the actor is only sent again to the audience of {@code Effects}.
      */
     public <A extends Actor> A track(A actor, Effects effects) {
         if (actor == null) return null;
@@ -279,7 +279,7 @@ public final class Scene {
     }
 
     /**
-     * Se a cena já terminou, chama na hora.
+     * Called right away if the scene has already ended.
      */
     public void onEnd(Runnable listener) {
         if (stopped) {
@@ -307,7 +307,7 @@ public final class Scene {
     }
 
     /**
-     * A cena fica ativa até ser parada, e os atores são reenviados a quem chegar depois.
+     * The scene stays active until stopped, and its actors are sent to anyone who arrives later.
      */
     public void persist() {
         if (persistent) return;

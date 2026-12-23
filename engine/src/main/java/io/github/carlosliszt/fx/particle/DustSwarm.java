@@ -15,8 +15,8 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Function;
 
 /**
- * Partículas coloridas com física simulada no servidor. O pó da 1.8 não se move, então cada partícula é
- * reenviada a cada {@link #emitEvery(int)} ticks.
+ * Colored particles with physics simulated on the server. Dust doesn't move on 1.8, so each particle is
+ * sent again every {@link #emitEvery(int)} ticks.
  */
 public final class DustSwarm {
 
@@ -58,13 +58,13 @@ public final class DustSwarm {
         this.world = world;
     }
 
-    /** Em blocos/tick². */
+    /** In blocks/tick². */
     public DustSwarm gravity(double gravity) {
         this.gravity = gravity;
         return this;
     }
 
-    /** Fração da velocidade mantida a cada tick. */
+    /** Fraction of the velocity kept each tick. */
     public DustSwarm drag(double drag) {
         this.drag = drag;
         return this;
@@ -97,7 +97,7 @@ public final class DustSwarm {
     }
 
     /**
-     * Fica parada em {@code position} até {@link #release}.
+     * Stays at {@code position} until {@link #release}.
      */
     public Mote add(Vector position, Color color, int bornAt) {
         Mote mote = new Mote(position, color, bornAt);
@@ -106,7 +106,7 @@ public final class DustSwarm {
     }
 
     /**
-     * Partículas com velocidade {@code null} continuam paradas.
+     * Particles given a {@code null} velocity stay in place.
      */
     public void release(Function<Mote, Vector> velocity) {
         for (Mote mote : motes) {
@@ -119,7 +119,7 @@ public final class DustSwarm {
     }
 
     /**
-     * Remove cada partícula com a chance dada.
+     * Removes each particle with the given probability.
      */
     public void fade(double chance) {
         ThreadLocalRandom random = ThreadLocalRandom.current();

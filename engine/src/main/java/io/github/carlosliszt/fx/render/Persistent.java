@@ -4,7 +4,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 /**
- * Ator que pode ser reenviado a quem se afastou, renasceu ou trocou de mundo.
+ * Actor that can be sent again to players who walked away, respawned or changed worlds.
  */
 interface Persistent {
 
@@ -17,7 +17,7 @@ interface Persistent {
     void hideFrom(Player player);
 
     /**
-     * O cliente já descartou o ator; não envia nada.
+     * The client has already discarded the actor; sends nothing.
      */
     void forget(Player player);
 

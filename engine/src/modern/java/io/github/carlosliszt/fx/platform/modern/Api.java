@@ -7,7 +7,7 @@ import java.util.Arrays;
 import java.util.function.Consumer;
 
 /**
- * Acesso por reflexão ao que não existe na API 1.9.4.
+ * Reflective access to whatever is missing from the 1.9.4 API.
  */
 final class Api {
 
@@ -27,7 +27,7 @@ final class Api {
         }
 
         /**
-         * Devolve {@code null} se o método não existir.
+         * Returns {@code null} if the method doesn't exist.
          */
         Object on(Object target, Object... args) {
             if (method == null) return null;
@@ -61,7 +61,7 @@ final class Api {
     }
 
     /**
-     * Método que recebe um {@code Consumer}, do Bukkit ou do Java conforme a versão.
+     * Method that takes a {@code Consumer}, from Bukkit or Java depending on the version.
      */
     static Call configurable(Class<?> owner, String name, Class<?>... parameters) {
         for (String consumer : new String[]{"java.util.function.Consumer", "org.bukkit.util.Consumer"}) {

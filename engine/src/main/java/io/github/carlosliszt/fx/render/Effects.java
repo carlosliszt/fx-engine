@@ -38,14 +38,14 @@ import java.util.function.IntPredicate;
 import java.util.function.Predicate;
 
 /**
- * Partículas, sons e atores de um efeito.
- * Dentro de uma {@link Scene}, segue o relógio e o orçamento dela, e tudo é removido no final. Fora de uma
- * cena, usa o agendador do Bukkit.
+ * Particles, sounds and actors of an effect.
+ * Inside a {@link Scene}, it follows the scene's clock and budget, and everything is removed at the end. Outside
+ * one, it uses the Bukkit scheduler.
  */
 public final class Effects {
 
     /**
-     * Noites ativas por jogador; o horário só volta quando a última terminar.
+     * Active nights per player; the time is only restored when the last one ends.
      */
     private static final Map<UUID, Integer> NIGHTS = new HashMap<>();
 
@@ -73,7 +73,7 @@ public final class Effects {
     }
 
     /**
-     * @param viewers quem vê os efeitos; {@code null} para todos perto de cada efeito
+     * @param viewers who sees the effects; {@code null} for everyone near each effect
      */
     public static Effects of(Collection<Player> viewers) {
         return new Effects(viewers, Scene.current(), null);
@@ -84,7 +84,7 @@ public final class Effects {
     }
 
     /**
-     * Restringe o público aos jogadores aceitos por {@code filter}. Filtros encadeados se somam.
+     * Limits the audience to players accepted by {@code filter}. Chained filters add up.
      */
     public Effects only(Predicate<Player> filter) {
         if (filter == null) return this;
@@ -92,7 +92,7 @@ public final class Effects {
     }
 
     /**
-     * Inverso de {@link #only}.
+     * Opposite of {@link #only}.
      */
     public Effects except(Predicate<Player> filter) {
         return filter == null ? this : only(filter.negate());
@@ -137,7 +137,7 @@ public final class Effects {
         World world = location.getWorld();
         Audience audience = audienceByWorld.computeIfAbsent(world, this::scanAudience);
         Location anchor = audience.anchor();
-        // Lista já consultada para a âncora.
+        // List already looked up for the anchor.
         if (anchor.getWorld() != world || anchor.distanceSquared(location) > AUDIENCE_MARGIN * AUDIENCE_MARGIN) {
             return audience.worldPlayers();
         }
@@ -235,7 +235,7 @@ public final class Effects {
     }
 
     /**
-     * Um ponto a cada {@code spacing} blocos.
+     * One point every {@code spacing} blocks.
      */
     public void dustLine(Location from, Location to, double spacing, Color color) {
         if (from == null || to == null) return;
@@ -262,8 +262,8 @@ public final class Effects {
     }
 
     /**
-     * Animação de bloco, como a tampa de um baú ({@code action = 1}, {@code value = 1} abre). Fora da 1.8, só
-     * funciona em baús reais a partir da 1.16 e é vista por todos.
+     * Block animation, such as a chest lid ({@code action = 1}, {@code value = 1} opens it). Outside 1.8, it only
+     * works on real chests, since 1.16, and everyone sees it.
      */
     public void blockAction(Location location, Material block, int action, int value) {
         if (location == null || location.getWorld() == null) return;
@@ -271,7 +271,7 @@ public final class Effects {
     }
 
     /**
-     * Os nomes mudam entre versões; prefira {@link FxSound}.
+     * Names change between versions; prefer {@link FxSound}.
      */
     public void sound(Location location, Sound sound, float volume, float pitch) {
         eachListener(location, player -> FxEngine.backend().sound(player, location, sound, volume, pitch));
@@ -293,7 +293,7 @@ public final class Effects {
     public void lightning(Location location) {
         if (location == null || location.getWorld() == null) return;
 
-        // O raio do Bukkit aparece para todos.
+        // Bukkit lightning is visible to everyone.
         if (viewers == null && filter == null) {
             location.getWorld().strikeLightningEffect(location);
             return;
@@ -314,12 +314,12 @@ public final class Effects {
     }
 
     /**
-     * Muda o horário do público para a noite e o restaura depois.
+     * Turns the audience's time to night and restores it later.
      */
     public void night(Location location, int durationTicks) {
         if (location == null || location.getWorld() == null) return;
         World world = location.getWorld();
-        // O servidor reenvia o horário a cada segundo, por isso usa setPlayerTime.
+        // The server sends the time again every second, hence setPlayerTime.
         List<Player> players = new ArrayList<>(viewersAt(location));
         for (Player player : players) {
             if (NIGHTS.merge(player.getUniqueId(), 1, Integer::sum) == 1) player.setPlayerTime(18000L, false);
@@ -344,7 +344,7 @@ public final class Effects {
     }
 
     /**
-     * {@code null} se não houver vítima ou orçamento.
+     * {@code null} without a victim or budget.
      */
     public Corpse corpse(FxVictim victim, Location location, Color teamColor, int durationTicks) {
         if (victim == null || location == null || location.getWorld() == null || !takeEntities(1)) {
@@ -356,7 +356,7 @@ public final class Effects {
     }
 
     /**
-     * {@code null} se passar do limite de entidades.
+     * {@code null} if over the entity limit.
      */
     public HeadModel heads(Location anchor, Location center, String texture, double[][] offsets) {
         if (anchor == null || anchor.getWorld() == null || center == null || center.getWorld() == null
@@ -367,8 +367,8 @@ public final class Effects {
     }
 
     /**
-     * Cubos de {@link HeadModel#CUBE} de aresta. {@code null} se passar do limite de entidades ou se o bloco
-     * não existir.
+     * Cubes with {@link HeadModel#CUBE} long edges. {@code null} if over the entity limit or if the block
+     * doesn't exist.
      */
     public HeadModel cubes(Location anchor, Location center, FxBlock block, double[][] offsets) {
         if (anchor == null || anchor.getWorld() == null || center == null || center.getWorld() == null) return null;
@@ -386,7 +386,7 @@ public final class Effects {
     }
 
     /**
-     * O público é definido por {@code audienceAt}, e não pela posição do stand.
+     * The audience is based on {@code audienceAt}, not on the stand's position.
      */
     public StandActor stand(Location location, Location audienceAt) {
         if (location == null || location.getWorld() == null || audienceAt == null || !takeEntities(1)) return null;
@@ -394,7 +394,7 @@ public final class Effects {
     }
 
     /**
-     * {@code null} se o tipo não for uma criatura.
+     * {@code null} if the type isn't a creature.
      */
     public MobActor mob(Location location, EntityType type) {
         if (location == null || location.getWorld() == null || type == null || !takeEntities(1)) return null;
@@ -412,7 +412,7 @@ public final class Effects {
     }
 
     /**
-     * {@code base} é o centro da face de baixo.
+     * {@code base} is the center of the bottom face.
      */
     public BlockActor block(Location base, FxBlock look) {
         if (base == null || base.getWorld() == null || platform().blockState(look) == null || !takeEntities(BlockActor.ENTITIES)) {
@@ -426,7 +426,7 @@ public final class Effects {
     }
 
     /**
-     * A primeira linha fica em cima.
+     * The first line is at the top.
      */
     public Hologram hologram(Location location, String... lines) {
         if (location == null || location.getWorld() == null || !takeEntities(Math.max(1, lines.length))) return null;
@@ -442,7 +442,7 @@ public final class Effects {
     }
 
     /**
-     * Para quando {@code step} devolver {@code false} ou a duração acabar.
+     * Stops when {@code step} returns {@code false} or the duration is over.
      */
     public void repeat(int period, int durationTicks, IntPredicate step) {
         if (scene != null) {

@@ -12,7 +12,7 @@ import java.util.Collection;
 import java.util.function.Consumer;
 
 /**
- * Block display a partir da 1.19.4; bloco caindo nas anteriores.
+ * Block display since 1.19.4; falling block before that.
  */
 final class ModernBlock extends ModernEntity<Entity> {
 
@@ -60,13 +60,13 @@ final class ModernBlock extends ModernEntity<Entity> {
             return;
         }
         SET_BLOCK.on(block, state);
-        // A origem do display é o canto do bloco.
+        // The display's origin is the corner of the block.
         SET_TRANSFORMATION.on(block, translation(-0.5F, 0F, -0.5F));
         SET_TELEPORT_DURATION.on(block, 2);
     }
 
     /**
-     * A JOML só existe em servidores com displays.
+     * JOML only exists on servers with displays.
      */
     private static Object translation(float x, float y, float z) {
         try {
@@ -87,7 +87,7 @@ final class ModernBlock extends ModernEntity<Entity> {
     @Override
     void maintain(Entity block) {
         if (!(block instanceof FallingBlock)) return;
-        // Blocos caindo somem depois de 30 segundos.
+        // Falling blocks disappear after 30 seconds.
         block.setTicksLived(1);
         hold(block);
     }

@@ -21,7 +21,7 @@ import org.bukkit.util.Vector;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Itens que orbitam um texto e viram poeira. */
+/** Items that orbit a text and turn into dust. */
 public final class RelicsEffect implements FxAnimation {
 
     private static final Material[] RELICS = {

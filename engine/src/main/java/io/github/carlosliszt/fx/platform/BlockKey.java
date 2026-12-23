@@ -1,6 +1,6 @@
 package io.github.carlosliszt.fx.platform;
 
-/** Posição em um {@code long}: 26 bits para x e z, 12 para y. */
+/** Position packed in a {@code long}: 26 bits for x and z, 12 for y. */
 public final class BlockKey {
 
     private BlockKey() {

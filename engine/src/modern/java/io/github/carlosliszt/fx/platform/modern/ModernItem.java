@@ -13,7 +13,7 @@ import java.util.function.Consumer;
 final class ModernItem extends ModernEntity<Item> implements FakeItem {
 
     /**
-     * Valor que impede o item de ser pego ou agrupado.
+     * Value that keeps the item from being picked up or merged.
      */
     private static final int NEVER = Short.MAX_VALUE;
 
@@ -38,7 +38,7 @@ final class ModernItem extends ModernEntity<Item> implements FakeItem {
 
     @Override
     void maintain(Item entity) {
-        // Itens somem depois de cinco minutos.
+        // Items disappear after five minutes.
         entity.setTicksLived(1);
         hold(entity);
     }

@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Busca materiais pelos nomes de cada versão. */
+/** Looks up materials by their names in each version. */
 public final class FxMaterials {
 
     private static final Map<String, Material> BY_NAME = new HashMap<>();
@@ -19,9 +19,9 @@ public final class FxMaterials {
     }
 
     /**
-     * Primeiro nome que existir no servidor.
+     * First name that exists on this server.
      *
-     * @throws IllegalArgumentException se nenhum existir
+     * @throws IllegalArgumentException if none exists
      */
     public static Material of(String... names) {
         for (String name : names) {
@@ -32,7 +32,7 @@ public final class FxMaterials {
     }
 
     /**
-     * Devolve {@code null} se nenhum existir.
+     * Returns {@code null} if none exists.
      */
     public static Material find(String name) {
         return BY_NAME.get(name);

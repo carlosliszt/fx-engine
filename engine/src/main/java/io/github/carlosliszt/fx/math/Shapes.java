@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Pontos relativos ao centro de cada forma.
+ * Points relative to the center of each shape.
  */
 public final class Shapes {
 
@@ -24,7 +24,7 @@ public final class Shapes {
     }
 
     /**
-     * Espiral de Fibonacci.
+     * Fibonacci spiral.
      */
     public static List<Vector> sphere(double radius, int points) {
         List<Vector> result = new ArrayList<>(points);
@@ -49,7 +49,7 @@ public final class Shapes {
     }
 
     /**
-     * Rosa polar deitada, {@code r = radius·cos(k·θ)}: k par dá 2k pétalas, k ímpar dá k.
+     * Flat polar rose, {@code r = radius·cos(k·θ)}: even k gives 2k petals, odd k gives k.
      */
     public static List<Vector> rose(double radius, int k, int points) {
         List<Vector> result = new ArrayList<>(points);
@@ -62,7 +62,7 @@ public final class Shapes {
     }
 
     /**
-     * Cada quebra é desviada em até {@code jitter} blocos.
+     * Each bend is shifted by up to {@code jitter} blocks.
      */
     public static List<Vector> bolt(Vector from, Vector to, int segments, double jitter, Random random) {
         List<Vector> points = new ArrayList<>(segments + 1);
@@ -89,7 +89,7 @@ public final class Shapes {
     }
 
     /**
-     * Centro, 6 pontos nos eixos e 8 nas diagonais.
+     * The center, 6 points on the axes and 8 on the diagonals.
      */
     public static double[][] headBall(double axis, double corner) {
         return new double[][]{

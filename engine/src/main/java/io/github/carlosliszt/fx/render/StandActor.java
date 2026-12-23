@@ -13,7 +13,7 @@ import java.util.Collection;
 import java.util.Collections;
 
 /**
- * Armor stand com pose e equipamento. Nasce invisível e sem gravidade; ângulos em graus.
+ * Armor stand with pose and equipment. Spawns invisible and without gravity; angles in degrees.
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class StandActor implements Actor, Persistent {
@@ -23,7 +23,7 @@ public final class StandActor implements Actor, Persistent {
     }
 
     /**
-     * Na ordem do pacote da 1.8.
+     * In 1.8 packet order.
      */
     public enum Slot {
         HAND, BOOTS, LEGGINGS, CHESTPLATE, HELMET
@@ -40,7 +40,7 @@ public final class StandActor implements Actor, Persistent {
     }
 
     /**
-     * @param audienceAt quem estiver perto deste ponto vê o stand (para modelos que nascem longe, no céu)
+     * @param audienceAt players near this point see the stand (for models that spawn far away, in the sky)
      */
     static StandActor spawn(Effects effects, Location location, Location audienceAt) {
         StandActor actor = new StandActor(effects, effects.audience(audienceAt), effects.platform().stand(location));
@@ -49,7 +49,7 @@ public final class StandActor implements Actor, Persistent {
     }
 
     /**
-     * Id da entidade no cliente; {@code -1} se ela não existir agora.
+     * Entity id on the client; {@code -1} if it doesn't exist right now.
      */
     public int entityId() {
         return stand.entityId();
@@ -82,7 +82,7 @@ public final class StandActor implements Actor, Persistent {
     }
 
     /**
-     * Sem caixa de colisão; o nome fica na altura dos pés.
+     * No collision box; the name sits at foot height.
      */
     public StandActor marker(boolean marker) {
         return flag(FakeStand.Flag.MARKER, marker);
@@ -94,7 +94,7 @@ public final class StandActor implements Actor, Persistent {
     }
 
     /**
-     * {@code null} esconde o nome.
+     * {@code null} hides the name.
      */
     public StandActor name(String name) {
         if (!removed) stand.name(viewers, name);

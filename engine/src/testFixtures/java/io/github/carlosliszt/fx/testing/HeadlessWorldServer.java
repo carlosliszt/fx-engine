@@ -16,7 +16,7 @@ import java.lang.reflect.Proxy;
 import java.util.Random;
 
 /**
- * Mínimo necessário para criar entidades NMS.
+ * The minimum needed to create NMS entities.
  */
 final class HeadlessWorldServer extends WorldServer {
 

@@ -45,13 +45,13 @@ import java.util.function.Consumer;
 import java.util.logging.Logger;
 
 /**
- * Servidor simulado com as interfaces do Bukkit. Registra as chamadas e as entidades criadas.
+ * Simulated server built on the Bukkit interfaces. Records calls and spawned entities.
  */
 final class FakeServer {
 
     static final int GROUND = 63;
 
-    /** Chamadas por "Tipo.metodo". */
+    /** Calls by "Type.method". */
     final Map<String, Integer> calls = new TreeMap<>();
     final List<Entity> alive = new ArrayList<>();
     final Map<UUID, Set<UUID>> visible = new HashMap<>();
@@ -312,7 +312,7 @@ final class FakeServer {
         return stub(type, (method, args) -> method.getName().equals("getTextures") ? stub(method.getReturnType(), (inner, ignored) -> null) : null);
     }
 
-    /** A API recente consulta registros do servidor ao carregar. */
+    /** Recent APIs query the server registries while loading. */
     private Object registry(Class<?> registryType, Class<?> elementType) {
         return stub(registryType, (method, args) -> {
             String name = method.getName();

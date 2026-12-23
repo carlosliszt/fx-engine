@@ -4,7 +4,7 @@ import org.bukkit.Location;
 import org.bukkit.util.Vector;
 
 /**
- * Posição em função de {@code t}, de 0 a 1.
+ * Position as a function of {@code t}, from 0 to 1.
  */
 @FunctionalInterface
 public interface Path {
@@ -17,7 +17,7 @@ public interface Path {
     }
 
     /**
-     * Bézier quadrática com {@code height} blocos de altura.
+     * Quadratic Bézier, {@code height} blocks high.
      */
     static Path arc(Location from, Location to, double height) {
         Location a = from.clone(), b = to.clone();
@@ -36,7 +36,7 @@ public interface Path {
     }
 
     /**
-     * Ângulo em radianos.
+     * Angle in radians.
      */
     static Vector horizontal(double angle, double distance) {
         return new Vector(Math.cos(angle) * distance, 0, Math.sin(angle) * distance);

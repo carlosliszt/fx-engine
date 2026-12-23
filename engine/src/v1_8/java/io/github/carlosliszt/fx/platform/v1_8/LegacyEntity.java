@@ -11,7 +11,7 @@ import org.bukkit.entity.Player;
 import java.util.Collection;
 
 /**
- * Entidade NMS que não é adicionada ao mundo.
+ * NMS entity that is never added to the world.
  */
 abstract class LegacyEntity<E extends Entity> implements FakeEntity {
 

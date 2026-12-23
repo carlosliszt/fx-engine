@@ -6,12 +6,12 @@ import org.bukkit.entity.Player;
 import java.util.Collection;
 
 /**
- * Entidade de um efeito. Guarda o próprio estado para ser mostrada a outros jogadores depois.
+ * Entity of an effect. Keeps its own state so it can be shown to other players later.
  */
 public interface FakeEntity {
 
     /**
-     * Id da entidade no cliente; {@code -1} se ela não existir agora.
+     * Entity id on the client; {@code -1} if it doesn't exist right now.
      */
     int entityId();
 

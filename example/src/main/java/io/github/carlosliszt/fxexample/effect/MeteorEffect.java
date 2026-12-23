@@ -19,7 +19,7 @@ import java.util.Collections;
 import java.util.Set;
 
 /**
- * Meteoro que queima o chão ao cair. Use {@link #IMPACT} para reagir ao impacto.
+ * Meteor that burns the ground when it lands. Use {@link #IMPACT} to react to the impact.
  */
 public final class MeteorEffect implements FxAnimation {
 
