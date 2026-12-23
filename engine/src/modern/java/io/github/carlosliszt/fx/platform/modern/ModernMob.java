@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import org.bukkit.Location;
@@ -7,6 +11,12 @@ import org.bukkit.entity.Player;
 
 import java.util.function.Consumer;
 
+/**
+ * Creature without AI or collision.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 final class ModernMob extends ModernEntity<LivingEntity> {
 
     private final Class<? extends LivingEntity> type;

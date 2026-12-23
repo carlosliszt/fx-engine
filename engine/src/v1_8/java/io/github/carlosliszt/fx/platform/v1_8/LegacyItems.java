@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.v1_8;
 
 import com.mojang.authlib.GameProfile;
@@ -14,6 +18,12 @@ import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
 
 import java.util.UUID;
 
+/**
+ * Items and block actions that need NMS on 1.8.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 final class LegacyItems {
 
     private LegacyItems() {

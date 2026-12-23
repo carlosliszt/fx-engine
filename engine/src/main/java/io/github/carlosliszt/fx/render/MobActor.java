@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.render;
 
 import io.github.carlosliszt.fx.actor.Actor;
@@ -12,6 +16,9 @@ import java.util.Collection;
 
 /**
  * Creature without AI, sound or collision.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class MobActor implements Actor {

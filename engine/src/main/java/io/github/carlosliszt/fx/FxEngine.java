@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import io.github.carlosliszt.fx.backend.FxBackend;
@@ -30,6 +34,9 @@ import java.util.logging.Level;
 
 /**
  * Runs the scenes, updating them once per server tick.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public final class FxEngine implements Listener {
 

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import com.github.bsideup.jabel.Desugar;
@@ -14,12 +18,14 @@ import java.util.Map;
 /**
  * Data for one run of an effect.
  *
+ * @author Carlos Miguel
  * @param anchor  reference position; {@link #anchor()} returns a copy
  * @param owner   owner of the effect; may be null
  * @param color   main color
  * @param viewers who sees it; {@code null} for everyone nearby
  * @param victim  player shown in the effect; may be null
  * @param hooks   actions for each signal, such as {@code "meteor.impact"}
+ * @since 1.0.0
  */
 @Desugar
 public record FxContext(Location anchor, Player owner, Color color, Collection<Player> viewers,

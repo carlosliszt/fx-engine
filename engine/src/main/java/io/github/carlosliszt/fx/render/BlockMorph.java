@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.render;
 
 import com.github.bsideup.jabel.Desugar;
@@ -16,6 +20,9 @@ import java.util.function.Predicate;
 
 /**
  * Changes blocks from the center outwards and later restores them, on the client only.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class BlockMorph {

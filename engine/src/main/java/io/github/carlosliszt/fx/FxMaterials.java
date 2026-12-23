@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import org.bukkit.Material;
@@ -6,7 +10,12 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Looks up materials by their names in each version. */
+/**
+ * Looks up materials by their names in each version.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 public final class FxMaterials {
 
     private static final Map<String, Material> BY_NAME = new HashMap<>();

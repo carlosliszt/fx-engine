@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import lombok.Getter;
@@ -6,6 +10,9 @@ import org.bukkit.entity.Player;
 
 /**
  * Resource usage of a scene.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @Accessors(fluent = true)
 public final class FxStats {

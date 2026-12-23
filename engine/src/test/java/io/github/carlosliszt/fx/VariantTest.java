@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import io.github.carlosliszt.fx.backend.RecordingBackend;
@@ -18,6 +22,12 @@ import java.util.function.Predicate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Effects that look different to each viewer.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 class VariantTest {
 
     private RecordingBackend backend;

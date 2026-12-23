@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.v1_8;
 
 import com.mojang.authlib.GameProfile;
@@ -46,7 +50,12 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/** Packet implementation for v1_8_R3. */
+/**
+ * Packet implementation for v1_8_R3.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 @SuppressWarnings("deprecation")
 public final class LegacyPlatform implements Platform {
 

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fxexample.effect;
 
 import io.github.carlosliszt.fx.FxAnimation;
@@ -20,6 +24,9 @@ import java.util.Set;
 
 /**
  * Meteor that burns the ground when it lands. Use {@link #IMPACT} to react to the impact.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public final class MeteorEffect implements FxAnimation {
 

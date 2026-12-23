@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.math;
 
 import com.github.bsideup.jabel.Desugar;
@@ -6,6 +10,9 @@ import org.bukkit.util.Vector;
 
 /**
  * Axes relative to a horizontal direction.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @Desugar
 public record Frame(Vector forward, Vector right, Vector up) {

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.testing;
 
 import com.mojang.authlib.GameProfile;
@@ -23,6 +27,9 @@ import java.util.UUID;
 
 /**
  * {@link CraftPlayer} without an entity or connection. Ignores messages, sounds and velocity.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 final class HeadlessPlayer extends CraftPlayer {
 

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fxcompat;
 
 import org.bukkit.Bukkit;
@@ -46,6 +50,9 @@ import java.util.logging.Logger;
 
 /**
  * Simulated server built on the Bukkit interfaces. Records calls and spawned entities.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 final class FakeServer {
 

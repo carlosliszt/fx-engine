@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fxcompat;
 
 import org.objectweb.asm.ClassReader;
@@ -26,6 +30,9 @@ import java.util.stream.Collectors;
 
 /**
  * Checks that the Bukkit classes, methods and fields used by the JARs exist in each version.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public final class LinkCheck {
 

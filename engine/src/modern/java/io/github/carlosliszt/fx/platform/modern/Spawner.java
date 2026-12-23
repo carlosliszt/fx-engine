@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import org.bukkit.Location;
@@ -10,6 +14,9 @@ import java.util.function.Consumer;
 
 /**
  * Spawns entities already configured when the version allows it.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 final class Spawner {
 

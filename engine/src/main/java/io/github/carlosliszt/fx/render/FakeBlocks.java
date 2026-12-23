@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.render;
 
 import io.github.carlosliszt.fx.FxBlock;
@@ -22,6 +26,9 @@ import java.util.function.Supplier;
 
 /**
  * Fake blocks, visible only to the effect's audience.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 public final class FakeBlocks implements Actor {

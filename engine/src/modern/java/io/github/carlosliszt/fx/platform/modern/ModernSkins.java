@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import io.github.carlosliszt.fx.FxMaterials;
@@ -20,6 +24,9 @@ import java.util.regex.Pattern;
 
 /**
  * Head textures and skins. Before 1.18.1, uses the {@code GameProfile}.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 final class ModernSkins {
 

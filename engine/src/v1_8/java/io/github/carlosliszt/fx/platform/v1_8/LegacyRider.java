@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.v1_8;
 
 import io.github.carlosliszt.fx.platform.FakeEntity;
@@ -12,6 +16,9 @@ import java.util.Collections;
 
 /**
  * Falling blocks and items stay still while riding an armor stand.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 abstract class LegacyRider<E extends Entity> implements FakeEntity {
 

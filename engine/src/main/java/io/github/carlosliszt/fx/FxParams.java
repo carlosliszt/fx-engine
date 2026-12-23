@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import lombok.AccessLevel;
@@ -14,6 +18,9 @@ import java.util.Locale;
 /**
  * Values of an effect in {@code fx.yml}. Defaults are written to the file when first read. Colors use {@code
  * "#RRGGBB"}.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 public final class FxParams {

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fxexample;
 
 import io.github.carlosliszt.fx.FxAnimation;
@@ -20,6 +24,12 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Runs the example effects without a server.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 class ExampleEffectsTest {
 
     private FxContext context;

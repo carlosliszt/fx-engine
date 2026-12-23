@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import io.github.carlosliszt.fx.FxBlock;
@@ -18,6 +22,9 @@ import java.util.Map;
 
 /**
  * Uses {@code BlockData} since 1.13 and {@link LegacyState} before that.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @SuppressWarnings("deprecation")
 final class ModernBlocks {

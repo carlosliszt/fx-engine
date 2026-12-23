@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import lombok.Getter;
@@ -11,6 +15,9 @@ import java.util.UUID;
 /**
  * Limits for particles (per tick), entities and blocks (per scene). The excess is dropped and counted in {@link
  * FxStats#dropped()}.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @Accessors(fluent = true)
 public final class FxBudget {

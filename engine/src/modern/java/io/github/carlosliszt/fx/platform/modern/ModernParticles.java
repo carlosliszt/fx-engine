@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import io.github.carlosliszt.fx.FxBlock;
@@ -16,6 +20,12 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
 
+/**
+ * Sends particles through the Bukkit API, with the data each version expects.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 final class ModernParticles {
 
     private static final Class<?> DUST_OPTIONS = Api.type("org.bukkit.Particle$DustOptions");

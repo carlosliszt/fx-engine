@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import io.github.carlosliszt.fx.FxVictim;
@@ -16,6 +20,9 @@ import java.util.Collections;
 
 /**
  * Armor stand with the victim's head, used up to 1.21.8. Disappears when falling and sits down to sleep.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 final class StandBody implements FakeBody {
 

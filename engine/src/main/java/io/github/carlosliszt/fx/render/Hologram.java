@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.render;
 
 import io.github.carlosliszt.fx.actor.Actor;
@@ -10,6 +14,9 @@ import java.util.List;
 
 /**
  * Floating text. Its position is that of the first line.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public final class Hologram implements Actor, Persistent {
 

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import io.github.carlosliszt.fx.platform.FakeItem;
@@ -10,6 +14,12 @@ import org.bukkit.util.Vector;
 import java.util.Collection;
 import java.util.function.Consumer;
 
+/**
+ * Dropped item that can't be picked up and doesn't disappear.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 final class ModernItem extends ModernEntity<Item> implements FakeItem {
 
     /**

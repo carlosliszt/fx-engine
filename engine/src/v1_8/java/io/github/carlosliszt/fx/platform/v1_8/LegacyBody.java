@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.v1_8;
 
 import com.mojang.authlib.GameProfile;
@@ -33,6 +37,12 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Collection;
 import java.util.UUID;
 
+/**
+ * Dead player, sent as a player entity with its own profile.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 final class LegacyBody extends LegacyEntity<EntityPlayer> implements FakeBody {
 
     /** In packet order. */

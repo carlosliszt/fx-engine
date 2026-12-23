@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.render;
 
 import io.github.carlosliszt.fx.actor.Actor;
@@ -16,6 +20,9 @@ import java.util.List;
 
 /**
  * Model made of heads on armor stands, rotating around its center.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class HeadModel implements Actor, Persistent {

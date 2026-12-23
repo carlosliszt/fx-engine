@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.testing;
 
 import net.minecraft.server.v1_8_R3.DedicatedServer;
@@ -13,6 +17,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
 
+/**
+ * Creates a {@code CraftServer} with only the fields that effects use.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 final class HeadlessServer {
 
     private static final Logger LOGGER = Logger.getLogger("headless");

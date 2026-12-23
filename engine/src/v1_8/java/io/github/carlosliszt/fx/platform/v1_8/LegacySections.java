@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.v1_8;
 
 import io.github.carlosliszt.fx.FxEngine;
@@ -20,6 +24,12 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Sends many block changes at once, in block change and chunk packets.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 final class LegacySections {
 
     private static final Field CHUNK_FIELD;

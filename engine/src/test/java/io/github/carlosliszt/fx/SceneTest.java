@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import io.github.carlosliszt.fx.actor.Actor;
@@ -15,6 +19,12 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Timing, pausing, errors and cleanup of scenes.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 class SceneTest {
 
     private World world;

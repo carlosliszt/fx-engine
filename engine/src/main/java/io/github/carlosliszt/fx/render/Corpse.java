@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.render;
 
 import io.github.carlosliszt.fx.FxVictim;
@@ -17,6 +21,9 @@ import java.util.Collection;
 
 /**
  * Model of a dead player, with their skin and equipment.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Corpse implements Actor {

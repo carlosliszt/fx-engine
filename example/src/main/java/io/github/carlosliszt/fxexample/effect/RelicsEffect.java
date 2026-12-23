@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fxexample.effect;
 
 import io.github.carlosliszt.fx.FxAnimation;
@@ -21,7 +25,12 @@ import org.bukkit.util.Vector;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Items that orbit a text and turn into dust. */
+/**
+ * Items that orbit a text and turn into dust.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 public final class RelicsEffect implements FxAnimation {
 
     private static final Material[] RELICS = {

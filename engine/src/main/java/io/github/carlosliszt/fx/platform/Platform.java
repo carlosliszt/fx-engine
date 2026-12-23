@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform;
 
 import io.github.carlosliszt.fx.FxBlock;
@@ -23,6 +27,9 @@ import java.util.function.Consumer;
 
 /**
  * Operations that depend on the server version. See {@link Platforms}.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public interface Platform {
 

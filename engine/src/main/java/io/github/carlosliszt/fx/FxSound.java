@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import com.github.bsideup.jabel.Desugar;
@@ -5,9 +9,11 @@ import com.github.bsideup.jabel.Desugar;
 /**
  * Sound with its 1.8, 1.9 and 1.13 keys.
  *
+ * @author Carlos Miguel
  * @param modern key since 1.13 ({@code block.note_block.pling})
  * @param middle key from 1.9 to 1.12 ({@code block.note.pling})
  * @param legacy 1.8 key ({@code note.pling})
+ * @since 1.0.0
  */
 @Desugar
 public record FxSound(String modern, String middle, String legacy) {

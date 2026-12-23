@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.testing;
 
 import net.minecraft.server.v1_8_R3.Block;
@@ -17,6 +21,9 @@ import java.util.Random;
 
 /**
  * The minimum needed to create NMS entities.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 final class HeadlessWorldServer extends WorldServer {
 

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.backend;
 
 import com.github.bsideup.jabel.Desugar;
@@ -11,6 +15,9 @@ import java.util.List;
 
 /**
  * Records what would be sent instead of sending it. For tests.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public final class RecordingBackend implements FxBackend {
 

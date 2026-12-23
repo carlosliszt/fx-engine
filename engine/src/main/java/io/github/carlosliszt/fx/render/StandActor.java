@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.render;
 
 import io.github.carlosliszt.fx.actor.Actor;
@@ -14,6 +18,9 @@ import java.util.Collections;
 
 /**
  * Armor stand with pose and equipment. Spawns invisible and without gravity; angles in degrees.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class StandActor implements Actor, Persistent {

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import java.util.Arrays;
@@ -10,6 +14,9 @@ import java.util.List;
  * <pre>{@code
  * FxParticle SOUL = FxParticle.of("SOUL_FIRE_FLAME", "FLAME");
  * }</pre>
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public final class FxParticle {
 

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import org.bukkit.Color;
@@ -12,6 +16,12 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Reading and writing {@code fx.yml}.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 class ConfigTest {
 
     @TempDir

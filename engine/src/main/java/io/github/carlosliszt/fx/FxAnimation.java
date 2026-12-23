@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import io.github.carlosliszt.fx.timeline.Timeline;
@@ -14,6 +18,9 @@ import java.util.Set;
  *     t.after(rise, 5, scene -> scene.fx().sound(c.anchor(), FxSound.LEVEL_UP, 1F, 1F));
  * }
  * }</pre>
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public interface FxAnimation {
 

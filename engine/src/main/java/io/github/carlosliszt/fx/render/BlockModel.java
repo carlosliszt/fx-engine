@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.render;
 
 import com.github.bsideup.jabel.Desugar;
@@ -25,6 +29,9 @@ import java.util.zip.GZIPInputStream;
 
 /**
  * Structure from an MCEdit {@code .schematic}. Entities and tile entities are ignored.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 @Accessors(fluent = true)

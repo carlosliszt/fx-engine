@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fxcompat;
 
 import io.github.carlosliszt.fx.FxAnimation;
@@ -47,7 +51,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.BiConsumer;
 
-/** Runs the effects against the API of each version. */
+/**
+ * Runs the effects against the API of each version.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 public final class RunCheck {
 
     private static final String TEXTURE = Base64.getEncoder().encodeToString(

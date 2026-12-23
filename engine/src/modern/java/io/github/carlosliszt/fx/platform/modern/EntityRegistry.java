@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import org.bukkit.Bukkit;
@@ -15,6 +19,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * Effect entities that are alive. Also removes the ones left behind by a server crash.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 final class EntityRegistry {
 
     private static final Api.Call TAGS = Api.method(Entity.class, "getScoreboardTags");

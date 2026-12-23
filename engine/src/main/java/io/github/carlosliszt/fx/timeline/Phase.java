@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.timeline;
 
 import lombok.AccessLevel;
@@ -7,6 +11,9 @@ import lombok.experimental.Accessors;
 
 /**
  * Interval in ticks, with an exclusive {@code end}.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 @Accessors(fluent = true)

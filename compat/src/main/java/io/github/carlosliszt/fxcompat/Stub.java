@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fxcompat;
 
 import org.objectweb.asm.ClassWriter;
@@ -13,6 +17,9 @@ import java.util.Map;
 
 /**
  * Replaces {@code Proxy}: up to 1.11, Player has two methods that differ only in return type.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 final class Stub {
 

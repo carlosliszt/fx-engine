@@ -1,5 +1,15 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform;
 
+/**
+ * Finds the {@link Platform} for the running server version.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 public final class Platforms {
 
     private Platforms() {

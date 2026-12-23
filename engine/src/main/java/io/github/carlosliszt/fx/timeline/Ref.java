@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.timeline;
 
 import lombok.Getter;
@@ -7,6 +11,9 @@ import java.util.function.UnaryOperator;
 
 /**
  * Value shared between the steps of a scene, visible in {@code /fx stats}.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public final class Ref<T> {
 

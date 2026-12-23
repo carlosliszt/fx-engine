@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import org.bukkit.configuration.ConfigurationSection;
@@ -22,6 +26,9 @@ import java.util.Map;
  *     height: 26.0
  *     fall-ticks: 20
  * </pre>
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public final class FxConfig {
 

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.render;
 
 import io.github.carlosliszt.fx.FxBlock;
@@ -14,6 +18,9 @@ import java.util.Collections;
 
 /**
  * Floating block. Its position is the center of the bottom face.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class BlockActor implements Actor, Persistent {

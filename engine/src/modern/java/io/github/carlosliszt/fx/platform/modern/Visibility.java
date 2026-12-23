@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import io.github.carlosliszt.fx.FxEngine;
@@ -10,6 +14,9 @@ import java.util.Collection;
 
 /**
  * Per-player entity visibility. Entities can't be hidden before 1.18.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 final class Visibility {
 

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform;
 
 import io.github.carlosliszt.fx.render.StandActor;
@@ -6,7 +10,12 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Collection;
 
-/** Spawns invisible and without gravity. */
+/**
+ * Spawns invisible and without gravity.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 public interface FakeStand extends FakeEntity {
 
     enum Flag {

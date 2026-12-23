@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import io.github.carlosliszt.fx.backend.RecordingBackend;
@@ -16,6 +20,12 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Particle and entity limits.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 class BudgetTest {
 
     private RecordingBackend backend;

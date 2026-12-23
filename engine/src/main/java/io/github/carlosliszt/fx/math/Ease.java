@@ -1,9 +1,16 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.math;
 
 import java.util.function.DoubleUnaryOperator;
 
 /**
  * Easing curves, from 0 to 1.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public enum Ease {
 

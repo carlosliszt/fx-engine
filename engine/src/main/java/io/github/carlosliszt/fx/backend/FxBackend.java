@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.backend;
 
 import org.bukkit.Location;
@@ -6,6 +10,9 @@ import org.bukkit.entity.Player;
 
 /**
  * Sends sounds and, on 1.8, packets.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public interface FxBackend {
 

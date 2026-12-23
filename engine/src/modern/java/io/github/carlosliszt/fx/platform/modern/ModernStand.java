@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import io.github.carlosliszt.fx.platform.FakeStand;
@@ -14,6 +18,12 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Consumer;
 
+/**
+ * Armor stand that keeps its flags, poses and equipment to be spawned again.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 final class ModernStand extends ModernEntity<ArmorStand> implements FakeStand {
 
     private final Map<Flag, Boolean> flags = new EnumMap<>(Flag.class);

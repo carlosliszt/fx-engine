@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.particle;
 
 import io.github.carlosliszt.fx.render.Effects;
@@ -17,6 +21,9 @@ import java.util.function.Function;
 /**
  * Colored particles with physics simulated on the server. Dust doesn't move on 1.8, so each particle is
  * sent again every {@link #emitEvery(int)} ticks.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public final class DustSwarm {
 

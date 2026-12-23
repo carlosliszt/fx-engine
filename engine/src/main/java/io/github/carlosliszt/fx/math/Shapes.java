@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.math;
 
 import org.bukkit.util.Vector;
@@ -8,6 +12,9 @@ import java.util.Random;
 
 /**
  * Points relative to the center of each shape.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public final class Shapes {
 

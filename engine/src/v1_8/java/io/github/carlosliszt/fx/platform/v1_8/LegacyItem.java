@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.v1_8;
 
 import io.github.carlosliszt.fx.platform.FakeItem;
@@ -11,6 +15,12 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Collection;
 
+/**
+ * Floating item, sent as a dropped item.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 final class LegacyItem extends LegacyRider<EntityItem> implements FakeItem {
 
     LegacyItem(Location location, ItemStack item) {

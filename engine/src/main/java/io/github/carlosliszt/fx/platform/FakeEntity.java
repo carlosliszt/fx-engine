@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform;
 
 import org.bukkit.Location;
@@ -7,6 +11,9 @@ import java.util.Collection;
 
 /**
  * Entity of an effect. Keeps its own state so it can be shown to other players later.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public interface FakeEntity {
 

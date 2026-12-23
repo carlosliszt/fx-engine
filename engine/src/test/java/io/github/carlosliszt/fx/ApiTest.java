@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import io.github.carlosliszt.fx.backend.RecordingBackend;
@@ -15,6 +19,12 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Refs, phases and body points.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 class ApiTest {
 
     private World world;

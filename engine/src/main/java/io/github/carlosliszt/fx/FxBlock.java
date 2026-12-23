@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import com.github.bsideup.jabel.Desugar;
@@ -6,9 +10,11 @@ import org.bukkit.Material;
 /**
  * Fake block, by {@link Material} or by its numeric 1.8 id.
  *
+ * @author Carlos Miguel
  * @param material block type; {@code null} when created by id
  * @param id       numeric id; only used without {@code material}
  * @param data     1.8 block data (color, direction...); 0 is the default state
+ * @since 1.0.0
  */
 @Desugar
 public record FxBlock(Material material, int id, int data) {

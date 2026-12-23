@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.v1_8;
 
 import io.github.carlosliszt.fx.platform.FakeStand;
@@ -11,6 +15,12 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Collection;
 
+/**
+ * Armor stand sent in packets, with its equipment.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 final class LegacyStand extends LegacyEntity<EntityArmorStand> implements FakeStand {
 
     private final ItemStack[] equipment = new ItemStack[StandActor.Slot.values().length];

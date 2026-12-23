@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fxexample;
 
 import io.github.carlosliszt.fx.FxEngine;
@@ -6,6 +10,12 @@ import io.github.carlosliszt.fxexample.effect.MeteorEffect;
 import io.github.carlosliszt.fxexample.effect.RelicsEffect;
 import org.bukkit.plugin.java.JavaPlugin;
 
+/**
+ * Registers the example effects and the {@code /fx} command.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 public final class FxExamplePlugin extends JavaPlugin {
 
     @Override

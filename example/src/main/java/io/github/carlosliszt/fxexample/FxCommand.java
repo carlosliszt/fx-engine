@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fxexample;
 
 import io.github.carlosliszt.fx.FxAnimation;
@@ -29,6 +33,12 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+/**
+ * The {@code /fx} command, which plays and controls the effects.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 final class FxCommand implements CommandExecutor, TabCompleter {
 
     private static final String PREFIX = "§6[fx] §7";

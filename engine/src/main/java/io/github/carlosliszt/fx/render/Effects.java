@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.render;
 
 import com.github.bsideup.jabel.Desugar;
@@ -41,6 +45,9 @@ import java.util.function.Predicate;
  * Particles, sounds and actors of an effect.
  * Inside a {@link Scene}, it follows the scene's clock and budget, and everything is removed at the end. Outside
  * one, it uses the Bukkit scheduler.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public final class Effects {
 

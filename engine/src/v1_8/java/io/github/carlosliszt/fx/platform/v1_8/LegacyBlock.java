@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.v1_8;
 
 import net.minecraft.server.v1_8_R3.Block;
@@ -8,6 +12,12 @@ import org.bukkit.entity.Player;
 
 import java.util.Collection;
 
+/**
+ * Floating block, sent as a falling block.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 final class LegacyBlock extends LegacyRider<EntityFallingBlock> {
 
     private final int combined;

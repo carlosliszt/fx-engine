@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.testing;
 
 import io.github.carlosliszt.fx.FxAnimation;
@@ -36,6 +40,9 @@ import java.util.function.IntConsumer;
 /**
  * Runs effects without a server, on a stone island, with the {@link RecordingBackend}. Call {@link #install()}
  * before {@link #run}.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public final class Headless {
 

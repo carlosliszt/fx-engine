@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import org.bukkit.Location;
@@ -13,6 +17,9 @@ import java.util.function.Consumer;
 
 /**
  * Block display since 1.19.4; falling block before that.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 final class ModernBlock extends ModernEntity<Entity> {
 

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.v1_8;
 
 import io.netty.buffer.Unpooled;
@@ -6,6 +10,12 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Contents of the 1.8 chunk packet.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 class MapPacketTest {
 
     @Test

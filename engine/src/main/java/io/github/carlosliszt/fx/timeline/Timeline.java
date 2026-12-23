@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.timeline;
 
 import io.github.carlosliszt.fx.FxContext;
@@ -17,6 +21,9 @@ import java.util.function.Consumer;
 
 /**
  * Timeline of a scene, in ticks.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @RequiredArgsConstructor
 public final class Timeline {

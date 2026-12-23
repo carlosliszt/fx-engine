@@ -1,6 +1,15 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform;
 
-/** Position packed in a {@code long}: 26 bits for x and z, 12 for y. */
+/**
+ * Position packed in a {@code long}: 26 bits for x and z, 12 for y.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 public final class BlockKey {
 
     private BlockKey() {

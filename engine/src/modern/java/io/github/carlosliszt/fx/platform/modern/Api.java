@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import java.lang.reflect.InvocationTargetException;
@@ -8,6 +12,9 @@ import java.util.function.Consumer;
 
 /**
  * Reflective access to whatever is missing from the 1.9.4 API.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 final class Api {
 

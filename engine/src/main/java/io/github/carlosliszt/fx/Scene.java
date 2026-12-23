@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import com.github.bsideup.jabel.Desugar;
@@ -24,6 +28,9 @@ import java.util.function.IntPredicate;
 
 /**
  * A run of an {@link FxAnimation}. Ends when the timeline is over and no tasks are left.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @Accessors(fluent = true)
 public final class Scene {

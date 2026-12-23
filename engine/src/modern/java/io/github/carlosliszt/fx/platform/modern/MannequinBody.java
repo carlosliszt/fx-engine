@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import io.github.carlosliszt.fx.FxVictim;
@@ -14,7 +18,12 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Collection;
 import java.util.function.Consumer;
 
-/** Uses the mannequin, available since 1.21.9. */
+/**
+ * Uses the mannequin, available since 1.21.9.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 final class MannequinBody extends ModernEntity<LivingEntity> implements FakeBody {
 
     private static final Class<?> MANNEQUIN = Api.type("org.bukkit.entity.Mannequin");

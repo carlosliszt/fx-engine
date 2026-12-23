@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx;
 
 import io.github.carlosliszt.fx.render.Effects;
@@ -13,6 +17,12 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * What {@link io.github.carlosliszt.fx.testing.Headless} reports about an effect.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 class HeadlessTest {
 
     private FxContext context;

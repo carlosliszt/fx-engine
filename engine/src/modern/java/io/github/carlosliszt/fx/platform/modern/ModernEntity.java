@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import io.github.carlosliszt.fx.platform.FakeEntity;
@@ -13,6 +17,9 @@ import java.util.function.Consumer;
 
 /**
  * Real entity, protected by {@link EntityGuard}. Spawned again with the same state if its chunk is unloaded.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 abstract class ModernEntity<E extends Entity> implements FakeEntity {
 

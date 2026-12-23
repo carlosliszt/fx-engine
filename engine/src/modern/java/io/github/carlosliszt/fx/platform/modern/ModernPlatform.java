@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import io.github.carlosliszt.fx.FxBlock;
@@ -38,6 +42,9 @@ import java.util.function.Consumer;
 
 /**
  * Bukkit API implementation, for 1.9 and later.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 public final class ModernPlatform implements Platform {
 

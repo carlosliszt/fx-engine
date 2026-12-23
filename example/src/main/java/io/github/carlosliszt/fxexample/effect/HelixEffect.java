@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fxexample.effect;
 
 import io.github.carlosliszt.fx.FxAnimation;
@@ -15,7 +19,12 @@ import org.bukkit.util.Vector;
 
 import java.util.List;
 
-/** Two helices that end in rings. */
+/**
+ * Two helices that end in rings.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
+ */
 public final class HelixEffect implements FxAnimation {
 
     @Override

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.platform.modern;
 
 import org.bukkit.entity.Entity;
@@ -22,6 +26,9 @@ import java.util.Arrays;
 
 /**
  * Keeps players, hoppers and damage from affecting effect entities.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 final class EntityGuard implements Listener {
 

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Carlos Miguel
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.carlosliszt.fx.math;
 
 import org.bukkit.Location;
@@ -5,6 +9,9 @@ import org.bukkit.util.Vector;
 
 /**
  * Position as a function of {@code t}, from 0 to 1.
+ *
+ * @author Carlos Miguel
+ * @since 1.0.0
  */
 @FunctionalInterface
 public interface Path {
