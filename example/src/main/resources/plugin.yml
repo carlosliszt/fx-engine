@@ -1,6 +1,7 @@
 name: FxExample
 version: ${version}
 main: io.github.carlosliszt.fxexample.FxExamplePlugin
+api-version: "1.13"
 description: Efeitos de exemplo da fx-engine
 commands:
   fx:

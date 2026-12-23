@@ -3,19 +3,19 @@ package io.github.carlosliszt.fxexample.effect;
 import io.github.carlosliszt.fx.FxAnimation;
 import io.github.carlosliszt.fx.FxColors;
 import io.github.carlosliszt.fx.FxContext;
+import io.github.carlosliszt.fx.FxParticle;
+import io.github.carlosliszt.fx.FxSound;
 import io.github.carlosliszt.fx.math.Ease;
 import io.github.carlosliszt.fx.math.Shapes;
 import io.github.carlosliszt.fx.timeline.Phase;
 import io.github.carlosliszt.fx.timeline.Timeline;
-import net.minecraft.server.v1_8_R3.EnumParticle;
 import org.bukkit.Color;
 import org.bukkit.Location;
-import org.bukkit.Sound;
 import org.bukkit.util.Vector;
 
 import java.util.List;
 
-/** Duas hélices de pó sobem e se abrem em anéis no topo. O exemplo mais simples: só linha do tempo e partículas. */
+/** Duas hélices que terminam em anéis. */
 public final class HelixEffect implements FxAnimation {
 
     @Override
@@ -42,12 +42,12 @@ public final class HelixEffect implements FxAnimation {
             }
         }).named("subida");
         t.every(0, riseTicks, 5, (scene, progress) ->
-                scene.fx().sound(base, Sound.NOTE_PLING, 0.6F, (float) (0.6 + progress)));
+                scene.fx().sound(base, FxSound.NOTE_PLING, 0.6F, (float) (0.6 + progress)));
 
         Location top = base.clone().add(0, height, 0);
         t.after(rise, 0, scene -> {
-            scene.fx().burst(top, EnumParticle.FIREWORKS_SPARK, 40, 0.2F, 0.15F);
-            scene.fx().sound(top, Sound.LEVEL_UP, 1F, 1.4F);
+            scene.fx().burst(top, FxParticle.FIREWORKS_SPARK, 40, 0.2F, 0.15F);
+            scene.fx().sound(top, FxSound.LEVEL_UP, 1F, 1.4F);
         });
         t.during(rise.end(), rise.end() + 10, Ease.OUT_CUBIC, (scene, progress) ->
                 scene.fx().dustRing(top, 0.3 + progress * 2.5, 36, progress < 0.5 ? first : second)).named("anel");

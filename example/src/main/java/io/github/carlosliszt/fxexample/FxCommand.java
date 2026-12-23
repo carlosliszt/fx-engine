@@ -18,25 +18,27 @@ import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
-/** Bancada de teste: toca um efeito no bloco para onde você olha, em laço, devagar ou tick a tick. */
 final class FxCommand implements CommandExecutor, TabCompleter {
 
     private static final String PREFIX = "§6[fx] §7";
-    private static final List<String> ACTIONS = List.of(
+    private static final List<String> ACTIONS = Arrays.asList(
             "list", "play", "loop", "stop", "pause", "resume", "step", "speed", "set", "stats", "reload");
 
     private static final class Bench {
         private Scene scene;
         private double speed = 1;
-        /** Muda a cada play, loop e stop, para uma volta antiga do laço não recomeçar. */
+        /** Invalida o laço anterior. */
         private int session;
     }
 
@@ -114,7 +116,6 @@ final class FxCommand implements CommandExecutor, TabCompleter {
                 + " §7blocos §f" + stats.blocks() + " §7cortado §f" + stats.dropped());
     }
 
-    /** {@code /fx set <efeito>} lista os valores; com chave e valor, troca um deles. */
     private void set(Player player, String[] args) {
         FxAnimation animation = args.length > 1 ? FxEngine.get(args[1]) : null;
         if (animation == null) {
@@ -128,7 +129,7 @@ final class FxCommand implements CommandExecutor, TabCompleter {
             return;
         }
         try {
-            params.set(args[2], String.join(" ", List.of(args).subList(3, args.length)));
+            params.set(args[2], String.join(" ", Arrays.asList(args).subList(3, args.length)));
             player.sendMessage(PREFIX + args[2] + ": §f" + params.raw(args[2]));
         } catch (IllegalArgumentException exception) {
             player.sendMessage(PREFIX + "§c" + exception.getMessage());
@@ -156,7 +157,6 @@ final class FxCommand implements CommandExecutor, TabCompleter {
         if (scene != null) FxEngine.getInstance().stop(candidate -> candidate == scene);
     }
 
-    /** Em cima do bloco para onde o jogador olha, ou nos pés dele se não houver bloco perto. */
     private static Location target(Player player) {
         Block block = player.getTargetBlock((Set<Material>) null, 40);
         return block == null || block.getType() == Material.AIR ? player.getLocation() : block.getLocation().add(0.5, 1, 0.5);
@@ -167,7 +167,6 @@ final class FxCommand implements CommandExecutor, TabCompleter {
             double number = value == null ? Double.NaN : Double.parseDouble(value.replace(',', '.'));
             if (Double.isFinite(number)) return number;
         } catch (NumberFormatException ignored) {
-            // Cai na mensagem abaixo.
         }
         player.sendMessage(PREFIX + "§cInforme um número.");
         return null;
@@ -176,16 +175,16 @@ final class FxCommand implements CommandExecutor, TabCompleter {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) return matching(ACTIONS, args[0]);
-        if (args.length == 2 && List.of("play", "loop", "set").contains(args[0].toLowerCase(Locale.ROOT))) {
+        if (args.length == 2 && Arrays.asList("play", "loop", "set").contains(args[0].toLowerCase(Locale.ROOT))) {
             return matching(FxEngine.ids(), args[1]);
         }
         if (args.length == 3 && args[0].equalsIgnoreCase("set") && FxEngine.get(args[1]) != null) {
             return matching(FxConfig.params(FxEngine.get(args[1]).id()).keys(), args[2]);
         }
-        return List.of();
+        return Collections.emptyList();
     }
 
     private static List<String> matching(Collection<String> options, String prefix) {
-        return options.stream().filter(option -> option.startsWith(prefix.toLowerCase(Locale.ROOT))).toList();
+        return options.stream().filter(option -> option.startsWith(prefix.toLowerCase(Locale.ROOT))).collect(Collectors.toList());
     }
 }

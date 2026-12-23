@@ -4,10 +4,10 @@ base {
 
 dependencies {
     implementation project(':engine')
-    compileOnly(spigot) { transitive = false }
+    compileOnly('org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT')
 
     testImplementation testFixtures(project(':engine'))
-    testImplementation(spigot) { transitive = false }
+    testImplementation(spigotServer) { transitive = false }
 }
 
 processResources {
@@ -16,9 +16,19 @@ processResources {
     filesMatching('plugin.yml') { expand values }
 }
 
-// A engine é uma biblioteca, não um plugin: entra no JAR do plugin que a usa.
+// Inclui a engine no JAR do plugin.
 jar {
     dependsOn ':engine:jar'
     from { configurations.runtimeClasspath.collect { zipTree(it) } }
     exclude 'META-INF/MANIFEST.MF'
 }
+
+targetJava8(sourceSets.main)
+
+// Usado pelo módulo compat.
+tasks.register('plainJar', Jar) {
+    archiveClassifier = 'plain'
+    from sourceSets.main.output
+}
+configurations.consumable('plain')
+artifacts { plain tasks.named('plainJar') }

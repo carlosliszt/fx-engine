@@ -3,6 +3,8 @@ package io.github.carlosliszt.fxexample.effect;
 import io.github.carlosliszt.fx.FxAnimation;
 import io.github.carlosliszt.fx.FxColors;
 import io.github.carlosliszt.fx.FxContext;
+import io.github.carlosliszt.fx.FxMaterials;
+import io.github.carlosliszt.fx.FxSound;
 import io.github.carlosliszt.fx.math.Ease;
 import io.github.carlosliszt.fx.math.Shapes;
 import io.github.carlosliszt.fx.particle.DustSwarm;
@@ -13,18 +15,18 @@ import io.github.carlosliszt.fx.timeline.Timeline;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.Sound;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** Itens orbitam um texto e se desfazem em poeira. Mostra itens e hologramas falsos e partículas com física. */
+/** Itens que orbitam um texto e viram poeira. */
 public final class RelicsEffect implements FxAnimation {
 
     private static final Material[] RELICS = {
-            Material.DIAMOND_SWORD, Material.GOLDEN_APPLE, Material.NETHER_STAR, Material.BLAZE_ROD, Material.EYE_OF_ENDER};
+            Material.DIAMOND_SWORD, Material.GOLDEN_APPLE, Material.NETHER_STAR, Material.BLAZE_ROD,
+            FxMaterials.of("ENDER_EYE", "EYE_OF_ENDER")};
 
     @Override
     public String id() {
@@ -58,7 +60,7 @@ public final class RelicsEffect implements FxAnimation {
             if (text[0] != null) text[0].despawn();
             for (Vector point : Shapes.sphere(0.6, 80)) swarm.add(center.toVector().add(point), dust, 0);
             swarm.release(mote -> mote.position().subtract(center.toVector()).multiply(0.35));
-            scene.fx().sound(center, Sound.GLASS, 1F, 1.2F);
+            scene.fx().sound(center, FxSound.GLASS_BREAK, 1F, 1.2F);
         });
         t.during(orbit.end() + 1, orbit.end() + 50, (scene, progress) -> {
             if (progress > 0.6) swarm.fade(0.15);
